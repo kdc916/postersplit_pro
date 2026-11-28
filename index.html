@@ -3,47 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PosterSplit Pro - 분할 인쇄용 이미지 분할기</title>
+  <title>PosterSplit Pro v2.0 - 분할 인쇄용 이미지 분할 스튜디오</title>
   <style>
     /* ==========================================================================
-       PosterSplit Pro - Zero-Dependency Dark Mode Studio UI
+       PosterSplit Pro v2.0 — Zero-Dependency 100% Offline Dark Studio Theme
        ========================================================================== */
     :root {
-      --bg-app: #0f1115;
-      --bg-panel: #171a21;
-      --bg-surface: #1e222b;
-      --bg-surface-hover: #262b36;
-      --bg-input: #12151b;
-      --border: #2a2f3a;
-      --border-light: #373e4d;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --cyan: #06b6d4;
-      --amber: #f59e0b;
+      --bg-app: #090b10;
+      --bg-panel: #11141c;
+      --bg-surface: #181c27;
+      --bg-surface-hover: #212635;
+      --bg-input: #0d1017;
+      --border: #252b3b;
+      --border-light: #343d52;
+
+      --text-primary: #f4f6fb;
+      --text-secondary: #9aa4b8;
+      --text-muted: #647087;
+
+      --indigo: #6366f1;
+      --indigo-hover: #4f46e5;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
       --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --cyan: #06b6d4;
+
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
-      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-      --sidebar-w: 368px;
-      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --sidebar-w: 386px;
+      --font-sans: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
-      background-color: var(--bg-app);
+      background: var(--bg-app);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 13px;
@@ -52,23 +53,12 @@
       overflow: hidden;
     }
 
-    /* Custom Scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2f3542;
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #434b5c;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2c3345; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #414b63; }
 
-    /* App Shell Layout */
+    /* App Layout */
     .app-shell {
       display: flex;
       height: 100vh;
@@ -89,17 +79,17 @@
     }
 
     .brand-header {
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
-      background: linear-gradient(180deg, rgba(59,130,246,0.06) 0%, rgba(23,26,33,0) 100%);
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, rgba(17, 20, 28, 0) 100%);
     }
 
-    .brand-title-wrap {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -109,33 +99,32 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      background: linear-gradient(135deg, #6366f1, #10b981);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
       flex-shrink: 0;
     }
 
     .brand-title {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .brand-badge {
+    .v-badge {
       font-size: 10px;
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 99px;
-      background: var(--accent-soft);
-      color: #60a5fa;
-      letter-spacing: 0.03em;
+      background: var(--indigo-soft);
+      color: #a5b4fc;
+      letter-spacing: 0.02em;
     }
 
     .brand-sub {
@@ -147,21 +136,21 @@
     .sidebar-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px 24px;
+      padding: 12px 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* Section Cards */
+    /* Cards */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .card-header {
@@ -181,44 +170,27 @@
       letter-spacing: -0.01em;
     }
 
-    .card-title svg {
-      color: #60a5fa;
-      flex-shrink: 0;
-    }
+    .card-title svg { color: #818cf8; flex-shrink: 0; }
 
     /* Form Controls */
-    .field-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .row { display: flex; align-items: center; gap: 7px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
 
-    .field-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .field-col {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-
-    label.field-label {
+    label.lbl {
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .val-tag {
       font-size: 11px;
       font-weight: 700;
-      color: #93c5fd;
+      color: #a5b4fc;
       font-variant-numeric: tabular-nums;
     }
 
@@ -229,8 +201,8 @@
       border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
-      padding: 7px 9px;
-      font-size: 12.5px;
+      padding: 6px 8px;
+      font-size: 12px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
@@ -238,8 +210,8 @@
 
     input[type="number"]:focus,
     select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.22);
     }
 
     input[type="range"] {
@@ -248,7 +220,7 @@
       width: 100%;
       height: 5px;
       border-radius: 99px;
-      background: #2b313e;
+      background: #272e40;
       outline: none;
       cursor: pointer;
     }
@@ -256,26 +228,24 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--indigo);
       border: 2px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       transition: transform 0.12s;
     }
 
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 
     input[type="color"] {
       -webkit-appearance: none;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      width: 34px;
-      height: 28px;
+      width: 32px;
+      height: 26px;
       background: var(--bg-input);
       padding: 2px;
       cursor: pointer;
@@ -287,10 +257,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: #242936;
+      background: #222736;
       color: var(--text-primary);
       font-size: 12px;
       font-weight: 600;
@@ -302,53 +272,47 @@
     }
 
     .btn:hover:not(:disabled) {
-      background: #2e3545;
+      background: #2b3246;
       border-color: var(--border-light);
     }
 
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-sm {
-      padding: 5px 8px;
-      font-size: 11.5px;
-    }
-
-    .btn-icon {
-      padding: 7px;
-      flex: 1;
-    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-sm { padding: 4px 8px; font-size: 11px; }
+    .btn-icon { padding: 6px; flex: 1; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      border-color: #3b82f6;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: #6366f1;
       color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
-
     .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #4f91ff, #2563eb);
-      border-color: #60a5fa;
+      background: linear-gradient(135deg, #7477ff, #4f46e5);
+      border-color: #818cf8;
     }
 
-    .btn-secondary {
-      background: #1f2633;
-      border-color: #334155;
-      color: #cbd5e1;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #283142;
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
       color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, #22c58e, #059669);
+      border-color: #34d399;
     }
 
-    /* Segmented Tabs */
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    /* Segmented Controls */
     .segmented {
       display: flex;
       background: var(--bg-input);
@@ -365,30 +329,21 @@
       color: var(--text-secondary);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 6px;
+      padding: 5px 5px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s;
       font-family: inherit;
     }
-
-    .seg-btn:hover {
-      color: var(--text-primary);
-    }
-
+    .seg-btn:hover { color: var(--text-primary); }
     .seg-btn.active {
-      background: var(--accent);
+      background: var(--indigo);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
     }
 
-    /* Quick Preset Pills */
-    .pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
+    /* Pills */
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 5px; }
     .pill {
       padding: 4px 8px;
       border-radius: 6px;
@@ -401,25 +356,20 @@
       transition: all 0.15s;
       font-family: inherit;
     }
-
-    .pill:hover {
-      border-color: var(--accent);
-      color: var(--text-primary);
-    }
-
+    .pill:hover { border-color: var(--indigo); color: var(--text-primary); }
     .pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #93c5fd;
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #c7d2fe;
     }
 
-    /* Toggle Switch */
+    /* Switches */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 3px 0;
+      padding: 2px 0;
       cursor: pointer;
       user-select: none;
     }
@@ -430,111 +380,79 @@
       display: flex;
       flex-direction: column;
     }
+    .toggle-sub { font-size: 10.5px; color: var(--text-muted); }
 
-    .toggle-sub {
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
-    .switch {
-      position: relative;
-      width: 36px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .switch { position: relative; width: 34px; height: 19px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute;
       inset: 0;
-      background-color: #2b313e;
+      background: #272e40;
       border: 1px solid var(--border);
       border-radius: 99px;
       transition: 0.2s;
     }
-
     .slider:before {
       content: "";
       position: absolute;
-      height: 14px;
-      width: 14px;
+      height: 13px;
+      width: 13px;
       left: 2px;
       bottom: 2px;
-      background-color: #cbd5e1;
+      background: #cbd5e1;
       border-radius: 50%;
       transition: 0.2s;
     }
-
     .switch input:checked + .slider {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background: var(--indigo);
+      border-color: var(--indigo);
     }
-
     .switch input:checked + .slider:before {
-      transform: translateX(16px);
-      background-color: #fff;
+      transform: translateX(15px);
+      background: #fff;
     }
 
-    /* Upload Mini Box in Sidebar */
+    /* Dropzone Mini */
     .upload-mini {
       border: 1.5px dashed var(--border-light);
       border-radius: var(--radius-sm);
-      padding: 10px;
+      padding: 9px 10px;
       text-align: center;
-      background: rgba(18, 21, 27, 0.6);
+      background: rgba(13, 16, 23, 0.7);
       cursor: pointer;
       transition: all 0.15s;
     }
-
     .upload-mini:hover, .upload-mini.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
     }
+    .upload-mini-text { font-size: 12px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .upload-mini-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
 
-    .upload-mini-text {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .upload-mini-sub {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Live Info Box */
     .info-banner {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.28);
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.28);
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-size: 11.5px;
-      color: #bfdbfe;
+      color: #c7d2fe;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
+    .info-banner strong { color: #fff; font-weight: 700; }
 
-    .info-banner strong {
-      color: #fff;
-      font-weight: 700;
-    }
+    .divider { border-top: 1px solid var(--border); padding-top: 8px; }
 
-    /* Sidebar Footer Export Actions */
+    /* Sidebar Footer */
     .sidebar-footer {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-top: 1px solid var(--border);
-      background: #14171d;
+      background: #0d1017;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
@@ -543,7 +461,6 @@
       font-size: 10.5px;
       color: var(--text-muted);
       padding-top: 2px;
-      letter-spacing: 0.01em;
     }
 
     /* Right Preview Workspace */
@@ -554,62 +471,71 @@
       height: 100%;
       min-width: 0;
       background-color: var(--bg-app);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: 20px 20px;
       position: relative;
     }
 
-    /* Preview Top Toolbar */
     .preview-toolbar {
-      height: 50px;
-      padding: 0 18px;
-      background: rgba(23, 26, 33, 0.88);
+      min-height: 50px;
+      padding: 6px 16px;
+      background: rgba(17, 20, 28, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       flex-shrink: 0;
-      overflow-x: auto;
     }
 
     .toolbar-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .chip-toggle {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
       user-select: none;
     }
-
     .chip-toggle.active {
-      background: var(--accent-soft);
-      border-color: rgba(59, 130, 246, 0.5);
-      color: #93c5fd;
+      background: var(--indigo-soft);
+      border-color: rgba(99, 102, 241, 0.55);
+      color: #c7d2fe;
     }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; }
 
-    .chip-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+    /* DPI Badge */
+    .dpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
     }
+    .dpi-safe { background: var(--emerald-soft); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .dpi-ok   { background: var(--amber-soft); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .dpi-warn { background: var(--rose-soft); color: #fb7185; border-color: rgba(244, 63, 94, 0.4); }
 
-    /* Stage Container */
+    /* Stage */
     .stage-container {
       flex: 1;
       position: relative;
@@ -617,7 +543,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
     }
 
     #previewCanvas {
@@ -627,18 +553,16 @@
       cursor: grab;
       touch-action: none;
     }
+    #previewCanvas.dragging { cursor: grabbing; }
+    #previewCanvas.pointer { cursor: pointer; }
 
-    #previewCanvas.dragging {
-      cursor: grabbing;
-    }
-
-    /* Empty State Overlay */
+    /* Empty State */
     .empty-state {
       position: absolute;
-      inset: 24px;
+      inset: 22px;
       border: 2px dashed var(--border-light);
       border-radius: var(--radius-lg);
-      background: rgba(23, 26, 33, 0.72);
+      background: rgba(17, 20, 28, 0.78);
       backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
@@ -650,51 +574,32 @@
       z-index: 5;
       transition: all 0.2s;
     }
-
-    .empty-state.dragover {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.12);
-    }
-
-    .empty-state.hidden {
-      display: none;
-    }
+    .empty-state.dragover { border-color: var(--indigo); background: rgba(99, 102, 241, 0.14); }
+    .empty-state.hidden { display: none; }
 
     .empty-icon {
       width: 64px;
       height: 64px;
       border-radius: 16px;
-      background: var(--accent-soft);
-      color: #60a5fa;
+      background: var(--indigo-soft);
+      color: #818cf8;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .empty-title { font-size: 18px; font-weight: 800; }
+    .empty-desc { font-size: 13px; color: var(--text-secondary); max-width: 440px; line-height: 1.6; }
 
-    .empty-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .empty-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      max-width: 420px;
-      line-height: 1.6;
-    }
-
-    /* Hint Pill floating on stage */
     .stage-hint {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 17, 21, 0.85);
+      background: rgba(9, 11, 16, 0.88);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       font-size: 11px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 99px;
       pointer-events: none;
       backdrop-filter: blur(6px);
@@ -704,25 +609,19 @@
 
     /* Bottom Status Bar */
     .status-bar {
-      height: 44px;
-      padding: 0 18px;
+      min-height: 44px;
+      padding: 6px 16px;
       background: var(--bg-panel);
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-shrink: 0;
-      overflow-x: auto;
-    }
-
-    .stat-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
+    .stat-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .stat-item {
       display: flex;
       align-items: center;
@@ -731,40 +630,21 @@
       color: var(--text-secondary);
       white-space: nowrap;
     }
-
-    .stat-item strong {
-      color: var(--text-primary);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .dpi-badge {
-      padding: 2px 7px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .dpi-good { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-    .dpi-ok { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .dpi-low { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    .stat-item strong { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 10, 14, 0.78);
+      background: rgba(6, 8, 12, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 20px;
+      padding: 18px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--bg-panel);
@@ -772,33 +652,30 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
+      max-width: 740px;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .modal-header {
-      padding: 14px 18px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-
-    .modal-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .modal-title { font-size: 15px; font-weight: 700; }
 
     .modal-body {
-      padding: 18px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-footer {
@@ -808,14 +685,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     #tileModalCanvas {
       max-width: 100%;
       max-height: 58vh;
       border-radius: 6px;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
       background: #fff;
+    }
+
+    #cropCanvas {
+      max-width: 100%;
+      max-height: 56vh;
+      border-radius: 8px;
+      background: #0a0c12;
+      cursor: crosshair;
+      touch-action: none;
     }
 
     /* Progress Bar */
@@ -827,16 +714,15 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      background: linear-gradient(90deg, #6366f1, #10b981);
       border-radius: 99px;
-      transition: width 0.15s ease;
+      transition: width 0.12s ease;
     }
 
-    /* Toast Notification */
+    /* Toast */
     .toast-wrap {
       position: fixed;
       top: 16px;
@@ -847,9 +733,8 @@
       gap: 8px;
       pointer-events: none;
     }
-
     .toast {
-      background: #1e2430;
+      background: #1b202e;
       border: 1px solid var(--border-light);
       color: var(--text-primary);
       padding: 10px 14px;
@@ -857,65 +742,29 @@
       box-shadow: var(--shadow-lg);
       font-size: 12.5px;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 8px;
       animation: toastIn 0.2s ease;
     }
-
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hidden Print Container */
-    #printArea {
-      display: none;
+    #printArea { display: none; }
+
+    /* Responsive Mobile/Tablet */
+    @media (max-width: 960px) {
+      html, body { overflow: auto; height: auto; }
+      .app-shell { flex-direction: column-reverse; height: auto; min-height: 100vh; overflow: visible; }
+      .sidebar { width: 100%; min-width: 100%; height: auto; border-right: none; border-top: 1px solid var(--border); }
+      .sidebar-scroll { overflow: visible; }
+      .workspace { height: 64vh; min-height: 440px; }
     }
 
-    /* Responsive Mobile/Tablet Layout */
-    @media (max-width: 900px) {
-      html, body {
-        overflow: auto;
-        height: auto;
-      }
-      .app-shell {
-        flex-direction: column-reverse;
-        height: auto;
-        min-height: 100vh;
-        overflow: visible;
-      }
-      .sidebar {
-        width: 100%;
-        min-width: 100%;
-        height: auto;
-        border-right: none;
-        border-top: 1px solid var(--border);
-      }
-      .sidebar-scroll {
-        overflow: visible;
-      }
-      .workspace {
-        height: 62vh;
-        min-height: 420px;
-      }
-    }
-
-    /* Print Media Rules */
+    /* Print Media */
     @media print {
-      body {
-        background: #fff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-      .app-shell, .modal-backdrop, .toast-wrap {
-        display: none !important;
-      }
-      #printArea {
-        display: block !important;
-        width: 100%;
-      }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+      .app-shell, .modal-backdrop, .toast-wrap { display: none !important; }
+      #printArea { display: block !important; width: 100%; }
       .print-page {
         width: 100vw;
         height: 100vh;
@@ -925,19 +774,9 @@
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        margin: 0;
-        padding: 0;
       }
-      .print-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-      .print-page img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-      }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+      .print-page img { width: 100%; height: 100%; object-fit: contain; display: block; }
     }
   </style>
   <style id="dynamicPrintStyle"></style>
@@ -949,7 +788,7 @@
          ====================================================================== -->
     <aside class="sidebar">
       <div class="brand-header">
-        <div class="brand-title-wrap">
+        <div class="brand-left">
           <div class="brand-icon">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2"></rect>
@@ -961,59 +800,64 @@
           <div>
             <div class="brand-title">
               PosterSplit Pro
-              <span class="brand-badge">OFFLINE</span>
+              <span class="v-badge">v2.0</span>
             </div>
-            <div class="brand-sub">분할 인쇄용 이미지 분할기</div>
+            <div class="brand-sub">전문가용 분할 인쇄 스튜디오</div>
           </div>
         </div>
+        <button id="btnLoadSample" class="btn btn-sm" title="고해상도 테스트 샘플 포스터 불러오기">샘플</button>
       </div>
 
       <div class="sidebar-scroll">
-        <!-- 1. Image Input & Transform -->
+        <!-- 1. Image Input, Crop & Transform -->
         <section class="card">
           <div class="card-header">
             <div class="card-title">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              1. 이미지 불러오기 및 변형
+              1. 이미지 편집 및 변형
             </div>
-            <button id="btnLoadSample" class="btn btn-sm" title="테스트용 고화질 샘플 포스터 불러오기">샘플</button>
+            <button id="btnOpenCrop" class="btn btn-sm btn-amber" disabled title="원본 이미지 영역 자유 크롭">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+              이미지 크롭
+            </button>
           </div>
 
           <input type="file" id="fileInput" accept="image/*" hidden />
           <div id="sidebarDropZone" class="upload-mini" tabindex="0">
             <div class="upload-mini-text" id="fileNameLabel">클릭 또는 드래그하여 이미지 선택</div>
-            <div class="upload-mini-sub" id="fileMetaLabel">PNG, JPG, WEBP 지원 · Ctrl+V 붙여넣기 가능</div>
+            <div class="upload-mini-sub" id="fileMetaLabel">PNG, JPG, WEBP · Ctrl+V 클립보드 붙여넣기</div>
           </div>
 
-          <div class="field-row">
-            <button class="btn btn-icon" id="btnRotLeft" title="왼쪽 90도 회전">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              -90°
-            </button>
-            <button class="btn btn-icon" id="btnRotRight" title="오른쪽 90도 회전">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-              +90°
-            </button>
-            <button class="btn btn-icon" id="btnFlipH" title="좌우 반전">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M16 7l5 5-5 5V7z"/><path d="M8 7l-5 5 5 5V7z"/></svg>
-            </button>
-            <button class="btn btn-icon" id="btnFlipV" title="상하 반전">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M7 8l5-5 5 5H7z"/><path d="M7 16l5 5 5-5H7z"/></svg>
-            </button>
-            <button class="btn btn-icon" id="btnResetTransform" title="회전/확대/위치 초기화">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            </button>
+          <div class="row">
+            <button class="btn btn-icon" id="btnRotLeft" title="왼쪽 90도 회전">-90°</button>
+            <button class="btn btn-icon" id="btnRotRight" title="오른쪽 90도 회전">+90°</button>
+            <button class="btn btn-icon" id="btnFlipH" title="좌우 반전">좌우</button>
+            <button class="btn btn-icon" id="btnFlipV" title="상하 반전">상하</button>
+            <button class="btn btn-icon" id="btnResetTransform" title="회전·확대·위치 초기화">초기화</button>
           </div>
 
-          <div class="field-col">
-            <label class="field-label">
-              <span>확대 / 축소 (캔버스 드래그로 위치 이동)</span>
+          <!-- Fine Rotation (-45 ~ +45 deg, 0.5 step) -->
+          <div class="col">
+            <label class="lbl">
+              <span>미세 회전 (수평 보정)</span>
+              <span class="row" style="gap:4px;">
+                <input type="number" id="fineRotNum" min="-45" max="45" step="0.5" value="0" style="width:58px; padding:2px 5px; font-size:11px; text-align:right;" />
+                <span class="val-tag">°</span>
+                <button id="btnResetFineRot" class="btn btn-sm" style="padding:2px 6px;" title="미세 회전 0° 초기화">0°</button>
+              </span>
+            </label>
+            <input type="range" id="fineRotRange" min="-45" max="45" step="0.5" value="0" />
+          </div>
+
+          <div class="col">
+            <label class="lbl">
+              <span>확대 / 축소 (캔버스 드래그 이동)</span>
               <span class="val-tag" id="zoomVal">100%</span>
             </label>
             <input type="range" id="zoomRange" min="50" max="200" step="1" value="100" />
           </div>
 
-          <div class="field-row">
+          <div class="row">
             <button class="btn btn-sm" id="btnCenterImg" style="flex:1">중앙 정렬</button>
             <button class="btn btn-sm" id="btnFitImg" style="flex:1">배율 100% 맞춤</button>
           </div>
@@ -1024,55 +868,47 @@
           <div class="card-header">
             <div class="card-title">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              2. 용지 크기 및 방향
+              2. 용지 규격 및 방향
             </div>
+            <span class="val-tag" id="orientStatusTag">자동</span>
           </div>
 
-          <div class="field-col">
-            <label class="field-label">용지 규격 선택</label>
-            <select id="paperSelect">
-              <option value="A4" selected>A4 (210 × 297 mm)</option>
-              <option value="A3">A3 (297 × 420 mm)</option>
-              <option value="A5">A5 (148 × 210 mm)</option>
-              <option value="B4">B4 (250 × 353 mm)</option>
-              <option value="B5">B5 (176 × 250 mm)</option>
-              <option value="Letter">Letter (215.9 × 279.4 mm)</option>
-              <option value="Legal">Legal (215.9 × 355.6 mm)</option>
-              <option value="4x6">4×6 Photo (101.6 × 152.4 mm)</option>
-              <option value="Custom">사용자 지정 (직접 입력)</option>
-            </select>
-          </div>
+          <select id="paperSelect">
+            <option value="A4" selected>A4 (210 × 297 mm)</option>
+            <option value="A3">A3 (297 × 420 mm)</option>
+            <option value="A5">A5 (148 × 210 mm)</option>
+            <option value="B4">B4 JIS (257 × 364 mm)</option>
+            <option value="B5">B5 JIS (182 × 257 mm)</option>
+            <option value="Letter">Letter (215.9 × 279.4 mm)</option>
+            <option value="Legal">Legal (215.9 × 355.6 mm)</option>
+            <option value="4x6">4×6 Photo (101.6 × 152.4 mm)</option>
+            <option value="Custom">사용자 지정 (mm 직접 입력)</option>
+          </select>
 
-          <div id="customPaperRow" class="field-grid-2" style="display:none;">
-            <div class="field-col">
-              <label class="field-label">가로 (mm)</label>
+          <div id="customPaperRow" class="grid-2" style="display:none;">
+            <div class="col">
+              <label class="lbl">가로 (mm)</label>
               <input type="number" id="customPaperW" min="40" max="2000" step="0.1" value="210" />
             </div>
-            <div class="field-col">
-              <label class="field-label">세로 (mm)</label>
+            <div class="col">
+              <label class="lbl">세로 (mm)</label>
               <input type="number" id="customPaperH" min="40" max="2000" step="0.1" value="297" />
             </div>
           </div>
 
-          <div class="field-col">
-            <label class="field-label">
-              <span>용지 방향</span>
-              <span class="val-tag" id="orientStatusTag">세로</span>
-            </label>
-            <div class="segmented" id="orientSeg">
-              <button class="seg-btn" data-val="portrait">세로</button>
-              <button class="seg-btn" data-val="landscape">가로</button>
-              <button class="seg-btn active" data-val="auto">자동 최적화</button>
-            </div>
+          <div class="segmented" id="orientSeg">
+            <button class="seg-btn active" data-val="auto">자동 최적화</button>
+            <button class="seg-btn" data-val="portrait">세로</button>
+            <button class="seg-btn" data-val="landscape">가로</button>
           </div>
         </section>
 
-        <!-- 3. Split Modes -->
+        <!-- 3. Splitting Modes -->
         <section class="card">
           <div class="card-header">
             <div class="card-title">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              3. 분할 방식 설정
+              3. 분할 방식
             </div>
           </div>
 
@@ -1082,11 +918,11 @@
             <button class="seg-btn" data-mode="size">실제 크기</button>
           </div>
 
-          <!-- Mode B: Auto by Axis -->
-          <div id="panelAxis" class="field-col" style="gap:9px;">
-            <div class="field-grid-2">
-              <div class="field-col">
-                <label class="field-label">분할 기준</label>
+          <!-- Axis Mode -->
+          <div id="panelAxis" class="col" style="gap:8px;">
+            <div class="grid-2">
+              <div class="col">
+                <label class="lbl">분할 기준</label>
                 <select id="axisType">
                   <option value="long" selected>긴축 기준</option>
                   <option value="short">짧은축 기준</option>
@@ -1095,8 +931,8 @@
                   <option value="total">총 목표 장수 맞춤</option>
                 </select>
               </div>
-              <div class="field-col">
-                <label class="field-label" id="axisCountLabel">기준 장수</label>
+              <div class="col">
+                <label class="lbl" id="axisCountLabel">기준 장수</label>
                 <input type="number" id="axisCount" min="1" max="30" value="3" />
               </div>
             </div>
@@ -1104,70 +940,55 @@
               <button class="pill" data-axis="long" data-n="2">긴축 2장</button>
               <button class="pill active" data-axis="long" data-n="3">긴축 3장</button>
               <button class="pill" data-axis="long" data-n="4">긴축 4장</button>
-              <button class="pill" data-axis="total" data-n="4">총 4장 맞춤</button>
-              <button class="pill" data-axis="total" data-n="6">총 6장 맞춤</button>
-              <button class="pill" data-axis="total" data-n="9">총 9장 맞춤</button>
+              <button class="pill" data-axis="total" data-n="4">총 4장</button>
+              <button class="pill" data-axis="total" data-n="6">총 6장</button>
+              <button class="pill" data-axis="total" data-n="9">총 9장</button>
             </div>
           </div>
 
-          <!-- Mode A: Direct Grid -->
-          <div id="panelGrid" class="field-col" style="display:none; gap:9px;">
-            <div class="field-grid-2">
-              <div class="field-col">
-                <label class="field-label">가로 장수 (열)</label>
+          <!-- Grid Mode -->
+          <div id="panelGrid" class="col" style="display:none; gap:8px;">
+            <div class="grid-2">
+              <div class="col">
+                <label class="lbl">가로 장수 (열)</label>
                 <input type="number" id="gridCols" min="1" max="10" value="3" />
               </div>
-              <div class="field-col">
-                <label class="field-label">세로 장수 (행)</label>
+              <div class="col">
+                <label class="lbl">세로 장수 (행)</label>
                 <input type="number" id="gridRows" min="1" max="10" value="2" />
               </div>
             </div>
             <div class="pill-grid" id="gridQuickPills">
-              <button class="pill" data-c="2" data-r="2">2×2 (4장)</button>
-              <button class="pill active" data-c="3" data-r="2">3×2 (6장)</button>
-              <button class="pill" data-c="2" data-r="3">2×3 (6장)</button>
-              <button class="pill" data-c="3" data-r="3">3×3 (9장)</button>
-              <button class="pill" data-c="4" data-r="3">4×3 (12장)</button>
-              <button class="pill" data-c="4" data-r="4">4×4 (16장)</button>
+              <button class="pill" data-c="2" data-r="2">2×2</button>
+              <button class="pill active" data-c="3" data-r="2">3×2</button>
+              <button class="pill" data-c="2" data-r="3">2×3</button>
+              <button class="pill" data-c="3" data-r="3">3×3</button>
+              <button class="pill" data-c="4" data-r="3">4×3</button>
+              <button class="pill" data-c="3" data-r="4">3×4</button>
             </div>
           </div>
 
-          <!-- Mode C: Target Physical Size -->
-          <div id="panelSize" class="field-col" style="display:none; gap:9px;">
-            <div class="field-grid-2">
-              <div class="field-col">
-                <label class="field-label">크기 기준</label>
+          <!-- Size Mode -->
+          <div id="panelSize" class="col" style="display:none; gap:8px;">
+            <div class="grid-2">
+              <div class="col">
+                <label class="lbl">크기 기준</label>
                 <select id="sizeBasis">
                   <option value="width" selected>최종 가로 (cm)</option>
                   <option value="height">최종 세로 (cm)</option>
                 </select>
               </div>
-              <div class="field-col">
-                <label class="field-label">목표 치수 (cm)</label>
+              <div class="col">
+                <label class="lbl">목표 치수 (cm)</label>
                 <input type="number" id="targetCm" min="10" max="500" step="1" value="60" />
               </div>
             </div>
             <div class="pill-grid" id="sizeQuickPills">
-              <button class="pill" data-cm="40">40 cm</button>
-              <button class="pill active" data-cm="60">60 cm</button>
-              <button class="pill" data-cm="80">80 cm</button>
-              <button class="pill" data-cm="100">100 cm</button>
-              <button class="pill" data-cm="120">120 cm</button>
-            </div>
-          </div>
-
-          <div class="info-banner">
-            <span>분할 구성</span>
-            <strong id="splitSummaryText">가로 3장 × 세로 2장 = 총 6장</strong>
-          </div>
-        </section>
-
-        <!-- 4. Fit & Background -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              4. 배치 및 여백 채우기
+              <button class="pill" data-cm="40">40cm</button>
+              <button class="pill active" data-cm="60">60cm</button>
+              <button class="pill" data-cm="80">80cm</button>
+              <button class="pill" data-cm="100">100cm</button>
+              <button class="pill" data-cm="120">120cm</button>
             </div>
           </div>
 
@@ -1177,161 +998,239 @@
             <button class="seg-btn" data-fit="stretch">늘여 채우기</button>
           </div>
 
-          <div class="field-row" style="justify-content:space-between;">
-            <label class="field-label" style="margin:0;">빈 여백 배경색</label>
-            <div class="field-row">
-              <span id="bgColorHex" style="font-size:11.5px; color:var(--text-secondary); font-family:monospace;">#FFFFFF</span>
+          <div class="row" style="justify-content:space-between;">
+            <label class="lbl">빈 여백 배경색</label>
+            <div class="row">
+              <span id="bgColorHex" style="font-size:11px; color:var(--text-secondary); font-family:monospace;">#FFFFFF</span>
               <input type="color" id="bgColorPicker" value="#ffffff" />
             </div>
           </div>
+
+          <div class="info-banner">
+            <span>분할 구성</span>
+            <strong id="splitSummaryText">가로 3 × 세로 2 = 총 6장</strong>
+          </div>
         </section>
 
-        <!-- 5. Print Settings & Export Options -->
+        <!-- 4. Print Marks, Alignment & Smart Tile Selection -->
         <section class="card">
           <div class="card-header">
             <div class="card-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              5. 인쇄 여백 · 가이드 · 품질
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              4. 인쇄 여백 · 정렬 가이드 · 타일 관리
             </div>
           </div>
 
-          <div class="field-col">
-            <label class="field-label">
+          <div class="col">
+            <label class="lbl">
               <span>프린터 여백 (0mm = 무여백)</span>
-              <span class="val-tag" id="marginVal">5 mm</span>
+              <span class="val-tag" id="marginVal">8 mm</span>
             </label>
-            <input type="range" id="marginRange" min="0" max="20" step="1" value="5" />
+            <input type="range" id="marginRange" min="0" max="20" step="1" value="8" />
           </div>
 
-          <div class="field-col">
-            <label class="field-label">
-              <span>겹침 / 풀칠 여백 (이어붙이기용)</span>
-              <span class="val-tag" id="overlapVal">5 mm</span>
+          <div class="col">
+            <label class="lbl">
+              <span>겹침 / 풀칠 여백</span>
+              <span class="val-tag" id="overlapVal">8 mm</span>
             </label>
-            <input type="range" id="overlapRange" min="0" max="20" step="1" value="5" />
+            <input type="range" id="overlapRange" min="0" max="20" step="1" value="8" />
           </div>
 
-          <div style="border-top:1px solid var(--border); padding-top:8px; display:flex; flex-direction:column; gap:5px;">
+          <div class="divider col" style="gap:5px;">
             <label class="toggle-row">
-              <span class="toggle-label">재단선 (Crop Marks)<span class="toggle-sub">모서리 절단 가이드 인쇄</span></span>
+              <span class="toggle-label">재단선 (Crop Marks)<span class="toggle-sub">모서리 절단 가이드</span></span>
               <span class="switch"><input type="checkbox" id="optCropMarks" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
-              <span class="toggle-label">겹침 안내선 (풀칠 점선)<span class="toggle-sub">인접 페이지 겹침 경계선 표시</span></span>
+              <span class="toggle-label">정렬 십자선 (Registration Marks)<span class="toggle-sub">4모서리 정밀 십자+원형 마크</span></span>
+              <span class="switch"><input type="checkbox" id="optRegMarks" checked /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-label">겹침 점선 (Overlap Lines)<span class="toggle-sub">인접 페이지 겹침 경계선</span></span>
               <span class="switch"><input type="checkbox" id="optOverlapLines" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
-              <span class="toggle-label">페이지 번호 표기<span class="toggle-sub">예: R1-C1 (1/6) 여백에 인쇄</span></span>
+              <span class="toggle-label">풀칠 영역 빗금 &amp; 문구 표시<span class="toggle-sub">우측·하단 내부 겹침에 풀칠/GLUE 인쇄</span></span>
+              <span class="switch"><input type="checkbox" id="optGlueHatch" checked /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-label">페이지 번호 라벨<span class="toggle-sub">예: R1-C1 (1/6)</span></span>
               <span class="switch"><input type="checkbox" id="optPageLabels" checked /><span class="slider"></span></span>
             </label>
-          </div>
-
-          <div class="field-grid-2" style="border-top:1px solid var(--border); padding-top:9px;">
-            <div class="field-col">
-              <label class="field-label">출력 해상도 (DPI)</label>
-              <select id="exportDpi">
-                <option value="150">150 DPI (빠름/일반)</option>
-                <option value="200" selected>200 DPI (권장)</option>
-                <option value="300">300 DPI (고화질)</option>
+            <label class="toggle-row">
+              <span class="toggle-label">5cm 배율 검증 눈금자<span class="toggle-sub">실제 자로 100% 배율 확인용</span></span>
+              <span class="switch"><input type="checkbox" id="optCalibBar" checked /><span class="slider"></span></span>
+            </label>
+            <div id="calibScopeRow" class="row" style="padding-left:6px; justify-content:space-between;">
+              <span style="font-size:11px; color:var(--text-secondary);">눈금자 적용 범위</span>
+              <select id="calibScope" style="width:128px; padding:4px 7px; font-size:11px;">
+                <option value="first" selected>1페이지만 표시</option>
+                <option value="all">모든 페이지 표시</option>
               </select>
             </div>
-            <div class="field-col">
-              <label class="field-label">파일 포맷</label>
-              <select id="exportFormat">
-                <option value="png">PNG (무손실)</option>
-                <option value="jpg" selected>JPG (고화질 95%)</option>
-              </select>
+          </div>
+
+          <div class="divider col" style="gap:7px;">
+            <label class="toggle-row">
+              <span class="toggle-label">빈 페이지 자동 제외<span class="toggle-sub">흰 여백(&gt;99.5%) 타일 자동 스킵</span></span>
+              <span class="switch"><input type="checkbox" id="optSkipBlank" checked /><span class="slider"></span></span>
+            </label>
+            <div class="row">
+              <button class="btn btn-sm" id="btnSelectAllTiles" style="flex:1;">전체 선택</button>
+              <button class="btn btn-sm" id="btnDeselectAllTiles" style="flex:1;">전체 해제</button>
+            </div>
+            <div style="font-size:11px; color:var(--text-secondary); display:flex; justify-content:space-between;">
+              <span>출력 대상 타일</span>
+              <strong id="activeTileCountLabel" style="color:#34d399;">-</strong>
             </div>
           </div>
         </section>
+
+        <!-- 5. Print Color & Quality Correction -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              5. 인쇄 전용 화질 · 색감 보정
+            </div>
+            <button id="btnResetAdjust" class="btn btn-sm">보정 초기화</button>
+          </div>
+
+          <div class="col">
+            <label class="lbl"><span>밝기 (Brightness)</span><span class="val-tag" id="brightVal">0%</span></label>
+            <input type="range" id="brightRange" min="-50" max="50" step="1" value="0" />
+          </div>
+
+          <div class="col">
+            <label class="lbl"><span>감마 / 암부 보정 (Gamma)</span><span class="val-tag" id="gammaVal">1.00</span></label>
+            <input type="range" id="gammaRange" min="0.5" max="2.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="col">
+            <label class="lbl"><span>샤프닝 (Unsharp Mask)</span><span class="val-tag" id="sharpVal">0%</span></label>
+            <input type="range" id="sharpRange" min="0" max="100" step="5" value="0" />
+          </div>
+
+          <div class="col">
+            <label class="lbl">컬러 출력 모드</label>
+            <div class="segmented" id="colorModeSeg">
+              <button class="seg-btn active" data-cmode="original">원본 컬러</button>
+              <button class="seg-btn" data-cmode="grayscale">흑백</button>
+              <button class="seg-btn" data-cmode="lineart">라인아트</button>
+            </div>
+          </div>
+
+          <div id="lineArtRow" class="col" style="display:none;">
+            <label class="lbl"><span>윤곽선 감도 (Threshold)</span><span class="val-tag" id="lineThreshVal">65</span></label>
+            <input type="range" id="lineThreshRange" min="15" max="180" step="5" value="65" />
+          </div>
+        </section>
+
+        <!-- 6. Export Settings -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              6. 저장 및 출력 설정
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="col">
+              <label class="lbl">출력 해상도</label>
+              <select id="exportDpi">
+                <option value="150">150 DPI (빠름)</option>
+                <option value="300" selected>300 DPI (표준 권장)</option>
+                <option value="source">원본 해상도 기준</option>
+              </select>
+            </div>
+            <div class="col">
+              <label class="lbl">ZIP 이미지 포맷</label>
+              <select id="exportFormat">
+                <option value="png">PNG (무손실)</option>
+                <option value="jpg" selected>JPEG (고화질 92%)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span class="toggle-label">PDF 첫 페이지에 배치 안내도 포함<span class="toggle-sub">조립 지도 1장 추가</span></span>
+            <span class="switch"><input type="checkbox" id="optPdfGuide" checked /><span class="slider"></span></span>
+          </label>
+        </section>
       </div>
 
-      <!-- Sticky Footer Export Actions -->
+      <!-- Sticky Export Actions -->
       <div class="sidebar-footer">
-        <button id="btnExportZip" class="btn btn-primary" style="width:100%; padding:10px;" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          ZIP 압축파일로 저장
+        <div class="grid-2">
+          <button id="btnExportPdf" class="btn btn-emerald" style="padding:9px 8px;" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            1:1 PDF 저장
+          </button>
+          <button id="btnExportZip" class="btn btn-primary" style="padding:9px 8px;" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            ZIP 압축 저장
+          </button>
+        </div>
+        <button id="btnDirectPrint" class="btn" style="width:100%; padding:7px;" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          바로 인쇄 (선택 타일만)
         </button>
-        <button id="btnDirectPrint" class="btn btn-secondary" style="width:100%; padding:8px;" disabled>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          바로 인쇄 / PDF 저장
-        </button>
-        <div class="footer-credit">Created by max | kdc916@naver.com</div>
+        <div class="footer-credit">Created by max (kdc916@naver.com) | 100% Offline Local Processing</div>
       </div>
     </aside>
 
     <!-- ======================================================================
-         RIGHT PREVIEW STAGE
+         RIGHT INTERACTIVE PREVIEW WORKSPACE
          ====================================================================== -->
     <main class="workspace">
       <header class="preview-toolbar">
         <div class="toolbar-group">
-          <span style="font-size:12px; font-weight:700; color:var(--text-primary);">실시간 분할 미리보기</span>
-          <span style="color:var(--border-light);">|</span>
-          <button class="chip-toggle active" id="viewLabels">
-            <span class="chip-dot" style="background:#3b82f6;"></span>페이지 배지
-          </button>
-          <button class="chip-toggle active" id="viewOverlap">
-            <span class="chip-dot" style="background:#f59e0b;"></span>겹침 영역
-          </button>
-          <button class="chip-toggle active" id="viewMargins">
-            <span class="chip-dot" style="background:#06b6d4;"></span>용지/여백선
-          </button>
+          <button class="chip-toggle active" id="viewLabels"><span class="chip-dot" style="background:#6366f1;"></span>페이지 배지</button>
+          <button class="chip-toggle active" id="viewOverlap"><span class="chip-dot" style="background:#f59e0b;"></span>겹침/풀칠</button>
+          <button class="chip-toggle active" id="viewMargins"><span class="chip-dot" style="background:#06b6d4;"></span>여백/정렬선</button>
         </div>
 
         <div class="toolbar-group">
-          <button class="btn btn-sm" id="btnOpenFileTop">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            이미지 변경
-          </button>
+          <span id="topDpiBadge" class="dpi-pill dpi-safe" style="display:none;" title="원본 해상도 대비 실제 출력 물리 크기 기준 실효 DPI"></span>
+          <button class="btn btn-sm" id="btnOpenFileTop">이미지 변경</button>
         </div>
       </header>
 
       <div class="stage-container" id="stageContainer">
         <canvas id="previewCanvas"></canvas>
 
-        <!-- Empty State Dropzone -->
+        <!-- Empty Dropzone -->
         <div class="empty-state" id="emptyState">
           <div class="empty-icon">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           </div>
           <div class="empty-title">분할 인쇄할 이미지를 올려주세요</div>
           <div class="empty-desc">
-            여기에 이미지를 드래그 앤 드롭하거나, 아래 버튼으로 파일을 선택하세요.<br/>
-            클립보드에 복사한 이미지는 <strong>Ctrl + V</strong>로 바로 붙여넣을 수 있습니다.
+            이미지를 드래그 앤 드롭하거나 파일을 선택하세요. <strong>Ctrl + V</strong>로 클립보드 이미지를 바로 붙여넣을 수도 있습니다.<br/>
+            모든 처리는 서버 전송 없이 브라우저 내부에서 100% 오프라인으로 실행됩니다.
           </div>
-          <div class="field-row" style="margin-top:4px;">
+          <div class="row" style="margin-top:4px;">
             <button class="btn btn-primary" id="btnEmptySelect" style="padding:9px 18px;">이미지 파일 선택</button>
-            <button class="btn btn-secondary" id="btnEmptySample" style="padding:9px 16px;">샘플 포스터로 체험</button>
+            <button class="btn" id="btnEmptySample" style="padding:9px 16px;">샘플 포스터 불러오기</button>
           </div>
         </div>
 
         <div class="stage-hint" id="stageHint" style="display:none;">
-          드래그: 이미지 위치 이동 · 개별 페이지 클릭: 낱장 상세 미리보기 및 개별 저장
+          드래그: 이미지 이동 · 좌상단 체크박스: 출력 포함/제외 · 우상단 돋보기: 낱장 고화질 상세보기
         </div>
       </div>
 
-      <!-- Bottom Status Bar -->
       <footer class="status-bar">
         <div class="stat-group">
-          <div class="stat-item">
-            <span>완성 포스터 크기:</span>
-            <strong id="statTotalSize">-</strong>
-          </div>
-          <div class="stat-item">
-            <span>분할 매수:</span>
-            <strong id="statPageCount">-</strong>
-          </div>
-          <div class="stat-item">
-            <span>적용 용지:</span>
-            <strong id="statPaperInfo">A4</strong>
-          </div>
+          <div class="stat-item">완성 크기: <strong id="statTotalSize">-</strong></div>
+          <div class="stat-item">분할 구성: <strong id="statPageCount">-</strong></div>
+          <div class="stat-item">용지: <strong id="statPaperInfo">A4</strong></div>
         </div>
         <div class="stat-group">
-          <div class="stat-item">
-            <span>유효 인쇄 해상도:</span>
-            <strong id="statEffDpi">-</strong>
-            <span id="statDpiBadge" class="dpi-badge dpi-good" style="display:none;">우수</span>
+          <div class="stat-item" id="statLowDpiTip" style="color:#fb7185; display:none;">
+            ⚠ 저해상도: 분할 매수를 줄이거나 샤프닝 보정을 권장합니다.
           </div>
         </div>
       </footer>
@@ -1339,12 +1238,48 @@
   </div>
 
   <!-- ========================================================================
-       TILE INSPECTOR MODAL
+       FREE CROP MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="cropModal">
+    <div class="modal-box" style="max-width:780px;">
+      <div class="modal-header">
+        <div class="modal-title">원본 이미지 자유 크롭 (Free Crop)</div>
+        <div class="row">
+          <span id="cropDimsLabel" class="val-tag"></span>
+          <button class="btn btn-sm" id="btnCloseCropModal">취소</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="pill-grid" id="cropRatioPills">
+          <button class="pill active" data-ratio="free">자유 비율</button>
+          <button class="pill" data-ratio="1">1 : 1</button>
+          <button class="pill" data-ratio="1.333333">4 : 3</button>
+          <button class="pill" data-ratio="1.777778">16 : 9</button>
+          <button class="pill" data-ratio="0.70707">A4 세로</button>
+          <button class="pill" data-ratio="1.41428">A4 가로</button>
+        </div>
+        <canvas id="cropCanvas"></canvas>
+        <div style="font-size:11.5px; color:var(--text-secondary);">
+          모서리·변 핸들을 드래그하여 영역을 조절하거나, 박스 내부를 드래그해 이동하세요.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm" id="btnResetCrop">크롭 초기화 (전체)</button>
+        <div class="row">
+          <button class="btn btn-sm" id="btnCancelCrop">취소</button>
+          <button class="btn btn-primary btn-sm" id="btnApplyCrop">크롭 적용</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SINGLE TILE INSPECTOR MODAL
        ======================================================================== -->
   <div class="modal-backdrop" id="tileModal">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title" id="tileModalTitle">페이지 상세 보기</div>
+        <div class="modal-title" id="tileModalTitle">낱장 상세 미리보기</div>
         <button class="btn btn-sm" id="btnCloseTileModal">닫기</button>
       </div>
       <div class="modal-body">
@@ -1352,45 +1287,39 @@
         <div id="tileModalInfo" style="font-size:12px; color:var(--text-secondary); text-align:center;"></div>
       </div>
       <div class="modal-footer">
-        <div class="field-row">
-          <button class="btn btn-sm" id="btnPrevTile">◀ 이전 페이지</button>
-          <button class="btn btn-sm" id="btnNextTile">다음 페이지 ▶</button>
+        <div class="row">
+          <button class="btn btn-sm" id="btnPrevTile">◀ 이전</button>
+          <button class="btn btn-sm" id="btnNextTile">다음 ▶</button>
+          <button class="btn btn-sm" id="btnToggleTileModal">이 페이지 제외</button>
         </div>
         <button class="btn btn-primary btn-sm" id="btnDownloadSingleTile">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          이 페이지만 저장
+          이 페이지 PNG 저장
         </button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       EXPORT PROGRESS MODAL
+       PROGRESS MODAL
        ======================================================================== -->
   <div class="modal-backdrop" id="progressModal">
     <div class="modal-box" style="max-width:420px;">
       <div class="modal-header">
-        <div class="modal-title" id="progressTitle">고해상도 분할 이미지 생성 중...</div>
+        <div class="modal-title" id="progressTitle">고해상도 파일 생성 중...</div>
       </div>
-      <div class="modal-body" style="align-items:stretch; padding:22px 20px;">
+      <div class="modal-body" style="align-items:stretch; padding:20px;">
         <div style="display:flex; justify-content:space-between; font-size:12.5px;">
           <span id="progressStatus" style="color:var(--text-secondary);">준비 중...</span>
-          <strong id="progressPercent" style="color:#60a5fa;">0%</strong>
+          <strong id="progressPercent" style="color:#818cf8;">0%</strong>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progressBar"></div>
-        </div>
-        <div style="font-size:11px; color:var(--text-muted); text-align:center;">
-          배치 안내도(00_assembly_guide)와 모든 분할 타일을 압축합니다.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div class="toast-wrap" id="toastWrap"></div>
-
-  <!-- Hidden Print Container -->
   <div id="printArea"></div>
 
   <script>
@@ -1404,8 +1333,8 @@
         A4:     { name: 'A4',     w: 210,   h: 297 },
         A3:     { name: 'A3',     w: 297,   h: 420 },
         A5:     { name: 'A5',     w: 148,   h: 210 },
-        B4:     { name: 'B4',     w: 250,   h: 353 },
-        B5:     { name: 'B5',     w: 176,   h: 250 },
+        B4:     { name: 'B4',     w: 257,   h: 364 },
+        B5:     { name: 'B5',     w: 182,   h: 257 },
         Letter: { name: 'Letter', w: 215.9, h: 279.4 },
         Legal:  { name: 'Legal',  w: 215.9, h: 355.6 },
         '4x6':  { name: '4×6',    w: 101.6, h: 152.4 },
@@ -1413,19 +1342,22 @@
       };
 
       const state = {
-        img: null,
+        rawImg: null,
         imgName: 'poster',
-        rotation: 0,      // 0, 90, 180, 270
+        crop: { x: 0, y: 0, w: 1, h: 1 }, // normalized [0..1] on rawImg
+
+        rotation90: 0,    // 0, 90, 180, 270
+        fineRotation: 0,  // -45 .. +45 (step 0.5)
         flipH: false,
         flipV: false,
-        zoom: 100,        // 50 ~ 200 (%)
-        panX: 0,          // poster mm offset from center
+        zoom: 100,        // 50 .. 200
+        panX: 0,          // poster mm offset
         panY: 0,
 
         paperKey: 'A4',
         customW: 210,
         customH: 297,
-        orientation: 'auto', // portrait | landscape | auto
+        orientation: 'auto', // auto | portrait | landscape
 
         splitMode: 'axis',   // axis | grid | size
         gridCols: 3,
@@ -1438,30 +1370,44 @@
         fitMode: 'contain',  // contain | cover | stretch
         bgColor: '#ffffff',
 
-        margin: 5,           // mm
-        overlap: 5,          // mm
+        margin: 8,           // mm
+        overlap: 8,          // mm
         optCropMarks: true,
+        optRegMarks: true,
         optOverlapLines: true,
+        optGlueHatch: true,
         optPageLabels: true,
+        optCalibBar: true,
+        calibScope: 'first', // first | all
+        optSkipBlank: true,
 
-        exportDpi: 200,
+        // Image adjustments (non-destructive)
+        brightness: 0,       // -50 .. +50
+        gamma: 1.0,          // 0.5 .. 2.0
+        sharpen: 0,          // 0 .. 100
+        colorMode: 'original', // original | grayscale | lineart
+        lineArtThreshold: 65,
+
+        exportDpi: '300',    // '150' | '300' | 'source'
         exportFormat: 'jpg', // png | jpg
+        optPdfGuide: true,
 
-        // Preview display toggles
+        // Preview layer toggles
         viewLabels: true,
         viewOverlap: true,
         viewMargins: true,
 
-        // Cached computed layout
+        // Tile selection & blank detection
+        excludedTiles: new Set(),
+        blankTiles: new Set(),
+
+        // Cached preview source canvas & layout
+        previewSourceCanvas: null,
         layout: null,
-        // Interactive preview hit boxes & transform
         previewTransform: null,
         inspectTileIndex: 0
       };
 
-      /* ======================================================================
-         2. DOM REFERENCES
-         ====================================================================== */
       const $ = (id) => document.getElementById(id);
 
       const dom = {
@@ -1478,12 +1424,16 @@
         btnEmptySample: $('btnEmptySample'),
         btnEmptySelect: $('btnEmptySelect'),
         btnOpenFileTop: $('btnOpenFileTop'),
+        btnOpenCrop: $('btnOpenCrop'),
 
         btnRotLeft: $('btnRotLeft'),
         btnRotRight: $('btnRotRight'),
         btnFlipH: $('btnFlipH'),
         btnFlipV: $('btnFlipV'),
         btnResetTransform: $('btnResetTransform'),
+        fineRotRange: $('fineRotRange'),
+        fineRotNum: $('fineRotNum'),
+        btnResetFineRot: $('btnResetFineRot'),
         zoomRange: $('zoomRange'),
         zoomVal: $('zoomVal'),
         btnCenterImg: $('btnCenterImg'),
@@ -1510,34 +1460,64 @@
         sizeBasis: $('sizeBasis'),
         targetCm: $('targetCm'),
         sizeQuickPills: $('sizeQuickPills'),
-        splitSummaryText: $('splitSummaryText'),
-
         fitModeSeg: $('fitModeSeg'),
         bgColorPicker: $('bgColorPicker'),
         bgColorHex: $('bgColorHex'),
+        splitSummaryText: $('splitSummaryText'),
 
         marginRange: $('marginRange'),
         marginVal: $('marginVal'),
         overlapRange: $('overlapRange'),
         overlapVal: $('overlapVal'),
         optCropMarks: $('optCropMarks'),
+        optRegMarks: $('optRegMarks'),
         optOverlapLines: $('optOverlapLines'),
+        optGlueHatch: $('optGlueHatch'),
         optPageLabels: $('optPageLabels'),
+        optCalibBar: $('optCalibBar'),
+        calibScopeRow: $('calibScopeRow'),
+        calibScope: $('calibScope'),
+        optSkipBlank: $('optSkipBlank'),
+        btnSelectAllTiles: $('btnSelectAllTiles'),
+        btnDeselectAllTiles: $('btnDeselectAllTiles'),
+        activeTileCountLabel: $('activeTileCountLabel'),
+
+        btnResetAdjust: $('btnResetAdjust'),
+        brightRange: $('brightRange'),
+        brightVal: $('brightVal'),
+        gammaRange: $('gammaRange'),
+        gammaVal: $('gammaVal'),
+        sharpRange: $('sharpRange'),
+        sharpVal: $('sharpVal'),
+        colorModeSeg: $('colorModeSeg'),
+        lineArtRow: $('lineArtRow'),
+        lineThreshRange: $('lineThreshRange'),
+        lineThreshVal: $('lineThreshVal'),
+
         exportDpi: $('exportDpi'),
         exportFormat: $('exportFormat'),
+        optPdfGuide: $('optPdfGuide'),
+        btnExportPdf: $('btnExportPdf'),
+        btnExportZip: $('btnExportZip'),
+        btnDirectPrint: $('btnDirectPrint'),
 
         viewLabels: $('viewLabels'),
         viewOverlap: $('viewOverlap'),
         viewMargins: $('viewMargins'),
-
-        btnExportZip: $('btnExportZip'),
-        btnDirectPrint: $('btnDirectPrint'),
-
+        topDpiBadge: $('topDpiBadge'),
         statTotalSize: $('statTotalSize'),
         statPageCount: $('statPageCount'),
         statPaperInfo: $('statPaperInfo'),
-        statEffDpi: $('statEffDpi'),
-        statDpiBadge: $('statDpiBadge'),
+        statLowDpiTip: $('statLowDpiTip'),
+
+        cropModal: $('cropModal'),
+        cropCanvas: $('cropCanvas'),
+        cropDimsLabel: $('cropDimsLabel'),
+        cropRatioPills: $('cropRatioPills'),
+        btnCloseCropModal: $('btnCloseCropModal'),
+        btnResetCrop: $('btnResetCrop'),
+        btnCancelCrop: $('btnCancelCrop'),
+        btnApplyCrop: $('btnApplyCrop'),
 
         tileModal: $('tileModal'),
         tileModalTitle: $('tileModalTitle'),
@@ -1546,6 +1526,7 @@
         btnCloseTileModal: $('btnCloseTileModal'),
         btnPrevTile: $('btnPrevTile'),
         btnNextTile: $('btnNextTile'),
+        btnToggleTileModal: $('btnToggleTileModal'),
         btnDownloadSingleTile: $('btnDownloadSingleTile'),
 
         progressModal: $('progressModal'),
@@ -1560,7 +1541,7 @@
       };
 
       /* ======================================================================
-         3. TOAST & UTILITIES
+         2. UTILITIES
          ====================================================================== */
       function showToast(msg, duration = 2600) {
         const el = document.createElement('div');
@@ -1574,23 +1555,175 @@
         }, duration);
       }
 
-      function clamp(val, min, max) {
-        return Math.max(min, Math.min(max, val));
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function yieldFrame() { return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); }
+      function tileKey(r, c) { return `${r}-${c}`; }
+
+      function isTileSkipped(r, c) {
+        const key = tileKey(r, c);
+        if (state.excludedTiles.has(key)) return true;
+        if (state.optSkipBlank && state.blankTiles.has(key)) return true;
+        return false;
       }
 
-      function yieldFrame() {
-        return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-      }
-
-      function getEffectiveImageDims() {
-        if (!state.img) return { w: 1600, h: 1067 };
-        const swap = state.rotation % 180 !== 0;
+      function getCroppedSourceDims() {
+        if (!state.rawImg) return { w: 2400, h: 1600 };
         return {
-          w: swap ? state.img.naturalHeight : state.img.naturalWidth,
-          h: swap ? state.img.naturalWidth : state.img.naturalHeight
+          w: Math.max(1, Math.round(state.rawImg.naturalWidth * state.crop.w)),
+          h: Math.max(1, Math.round(state.rawImg.naturalHeight * state.crop.h))
         };
       }
 
+      function getTotalRotationDeg() {
+        return state.rotation90 + state.fineRotation;
+      }
+
+      function getRotatedBoundingDims() {
+        const { w, h } = getCroppedSourceDims();
+        const rad = (getTotalRotationDeg() * Math.PI) / 180;
+        const c = Math.abs(Math.cos(rad));
+        const s = Math.abs(Math.sin(rad));
+        return {
+          cw: w,
+          ch: h,
+          effW: w * c + h * s,
+          effH: w * s + h * c,
+          rad
+        };
+      }
+
+      /* ======================================================================
+         3. IMAGE PROCESSING PIPELINE (Crop + Brightness/Gamma + Unsharp + LineArt)
+         ====================================================================== */
+      function buildProcessedSourceCanvas(maxDim = 0) {
+        if (!state.rawImg) return null;
+        const nw = state.rawImg.naturalWidth;
+        const nh = state.rawImg.naturalHeight;
+        const sx = Math.round(state.crop.x * nw);
+        const sy = Math.round(state.crop.y * nh);
+        const sw = Math.max(1, Math.round(state.crop.w * nw));
+        const sh = Math.max(1, Math.round(state.crop.h * nh));
+
+        let dw = sw;
+        let dh = sh;
+        if (maxDim > 0 && Math.max(dw, dh) > maxDim) {
+          const ratio = maxDim / Math.max(dw, dh);
+          dw = Math.max(1, Math.round(dw * ratio));
+          dh = Math.max(1, Math.round(dh * ratio));
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = dw;
+        canvas.height = dh;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(state.rawImg, sx, sy, sw, sh, 0, 0, dw, dh);
+
+        const needsPixelWork =
+          state.brightness !== 0 ||
+          Math.abs(state.gamma - 1.0) > 0.001 ||
+          state.sharpen > 0 ||
+          state.colorMode !== 'original';
+
+        if (!needsPixelWork) return canvas;
+
+        const imgData = ctx.getImageData(0, 0, dw, dh);
+        const data = imgData.data;
+
+        // 1. Brightness & Gamma LUT
+        if (state.brightness !== 0 || Math.abs(state.gamma - 1.0) > 0.001) {
+          const lut = new Uint8Array(256);
+          const invGamma = 1 / state.gamma;
+          const bShift = state.brightness / 100;
+          for (let i = 0; i < 256; i++) {
+            let v = Math.pow(i / 255, invGamma) + bShift;
+            lut[i] = Math.round(clamp(v, 0, 1) * 255);
+          }
+          for (let i = 0; i < data.length; i += 4) {
+            data[i]     = lut[data[i]];
+            data[i + 1] = lut[data[i + 1]];
+            data[i + 2] = lut[data[i + 2]];
+          }
+        }
+
+        // 2. Unsharp Mask / Sharpening (3x3 Laplacian boost)
+        if (state.sharpen > 0 && dw > 2 && dh > 2) {
+          const copy = new Uint8ClampedArray(data);
+          const amt = (state.sharpen / 100) * 1.4;
+          const rowStride = dw * 4;
+          for (let y = 1; y < dh - 1; y++) {
+            const yOff = y * rowStride;
+            for (let x = 1; x < dw - 1; x++) {
+              const idx = yOff + x * 4;
+              for (let ch = 0; ch < 3; ch++) {
+                const c = copy[idx + ch];
+                const n = copy[idx - rowStride + ch] + copy[idx + rowStride + ch] +
+                          copy[idx - 4 + ch] + copy[idx + 4 + ch];
+                const val = c + amt * (4 * c - n);
+                data[idx + ch] = val < 0 ? 0 : (val > 255 ? 255 : val);
+              }
+            }
+          }
+        }
+
+        // 3. Color Modes: Grayscale / Sobel Line Art
+        if (state.colorMode === 'grayscale') {
+          for (let i = 0; i < data.length; i += 4) {
+            const y = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+            data[i] = data[i + 1] = data[i + 2] = y;
+          }
+        } else if (state.colorMode === 'lineart' && dw > 2 && dh > 2) {
+          const gray = new Float32Array(dw * dh);
+          for (let p = 0, i = 0; i < data.length; i += 4, p++) {
+            gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          }
+          const thresh = state.lineArtThreshold;
+          // Fill border white
+          data.fill(255);
+          for (let y = 1; y < dh - 1; y++) {
+            const r0 = (y - 1) * dw;
+            const r1 = y * dw;
+            const r2 = (y + 1) * dw;
+            for (let x = 1; x < dw - 1; x++) {
+              const gx =
+                -gray[r0 + x - 1] + gray[r0 + x + 1] +
+                -2 * gray[r1 + x - 1] + 2 * gray[r1 + x + 1] +
+                -gray[r2 + x - 1] + gray[r2 + x + 1];
+              const gy =
+                -gray[r0 + x - 1] - 2 * gray[r0 + x] - gray[r0 + x + 1] +
+                 gray[r2 + x - 1] + 2 * gray[r2 + x] + gray[r2 + x + 1];
+              const mag = Math.sqrt(gx * gx + gy * gy) * 0.5;
+              const out = mag > thresh ? Math.max(0, 255 - (mag - thresh) * 3.2) : 255;
+              const idx = (r1 + x) * 4;
+              data[idx] = data[idx + 1] = data[idx + 2] = out;
+              data[idx + 3] = 255;
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        return canvas;
+      }
+
+      let adjustTimer = null;
+      function rebuildPreviewSource(immediate = false) {
+        if (!state.rawImg) return;
+        const run = () => {
+          state.previewSourceCanvas = buildProcessedSourceCanvas(1500);
+          renderPreview();
+          scheduleBlankDetection();
+        };
+        if (immediate) {
+          clearTimeout(adjustTimer);
+          run();
+        } else {
+          clearTimeout(adjustTimer);
+          adjustTimer = setTimeout(run, 40);
+        }
+      }
+
+      /* ======================================================================
+         4. CORE LAYOUT & GEOMETRY ENGINE
+         ====================================================================== */
       function getBasePaperDims() {
         if (state.paperKey === 'Custom') {
           const w = clamp(parseFloat(state.customW) || 210, 40, 2000);
@@ -1601,15 +1734,11 @@
         return { name: p.name, w: p.w, h: p.h };
       }
 
-      /* ======================================================================
-         4. CORE LAYOUT & SPLIT GEOMETRY ENGINE
-         ====================================================================== */
       function evaluateLayoutForOrientation(orient) {
         const basePaper = getBasePaperDims();
         const paperW = orient === 'landscape' ? basePaper.h : basePaper.w;
         const paperH = orient === 'landscape' ? basePaper.w : basePaper.h;
 
-        // Safe margin & overlap clamping
         const maxMargin = Math.floor(Math.min(paperW, paperH) * 0.25);
         const margin = clamp(state.margin, 0, maxMargin);
         const printW = Math.max(15, paperW - 2 * margin);
@@ -1620,11 +1749,10 @@
         const stepX = Math.max(5, printW - overlap);
         const stepY = Math.max(5, printH - overlap);
 
-        const imgDim = getEffectiveImageDims();
-        const imgRatio = imgDim.w / imgDim.h;
+        const rot = getRotatedBoundingDims();
+        const imgRatio = rot.effW / rot.effH;
 
-        let cols = 1;
-        let rows = 1;
+        let cols = 1, rows = 1;
 
         if (state.splitMode === 'grid') {
           cols = clamp(parseInt(state.gridCols, 10) || 1, 1, 10);
@@ -1632,9 +1760,7 @@
         } else if (state.splitMode === 'axis') {
           const n = clamp(parseInt(state.axisCount, 10) || 1, 1, 30);
           const type = state.axisType;
-
           if (type === 'total') {
-            // Find best (cols, rows) whose product is close to n and aspect ratio matches image
             let bestScore = Infinity;
             let bestPair = [1, 1];
             const maxDim = Math.min(10, n);
@@ -1645,51 +1771,37 @@
                   const tw = c * printW - (c - 1) * overlap;
                   const th = r * printH - (r - 1) * overlap;
                   const ratioDiff = Math.abs(Math.log((tw / th) / imgRatio));
-                  const exactPenalty = total === n ? 0 : 0.35;
-                  const score = ratioDiff + exactPenalty;
-                  if (score < bestScore) {
-                    bestScore = score;
-                    bestPair = [c, r];
-                  }
+                  const score = ratioDiff + (total === n ? 0 : 0.35);
+                  if (score < bestScore) { bestScore = score; bestPair = [c, r]; }
                 }
               }
             }
-            // Fallback for numbers like 13, 17, etc.
             if (bestScore === Infinity) {
-              const approxCols = clamp(Math.round(Math.sqrt(n * imgRatio * (stepY / stepX))), 1, 10);
-              const approxRows = clamp(Math.round(n / approxCols), 1, 10);
-              bestPair = [approxCols, approxRows];
+              const approxC = clamp(Math.round(Math.sqrt(n * imgRatio * (stepY / stepX))), 1, 10);
+              const approxR = clamp(Math.round(n / approxC), 1, 10);
+              bestPair = [approxC, approxR];
             }
             [cols, rows] = bestPair;
           } else {
             const count = clamp(n, 1, 10);
-            const useColsPrimary =
+            const useCols =
               type === 'width' ||
-              (type === 'long' && imgDim.w >= imgDim.h) ||
-              (type === 'short' && imgDim.w < imgDim.h);
-
-            if (useColsPrimary) {
+              (type === 'long' && rot.effW >= rot.effH) ||
+              (type === 'short' && rot.effW < rot.effH);
+            if (useCols) {
               cols = count;
               const tw = cols * printW - (cols - 1) * overlap;
-              const idealH = tw / imgRatio;
-              rows = clamp(Math.ceil((idealH - overlap - 0.5) / stepY), 1, 10);
+              rows = clamp(Math.ceil((tw / imgRatio - overlap - 0.5) / stepY), 1, 10);
             } else {
               rows = count;
               const th = rows * printH - (rows - 1) * overlap;
-              const idealW = th * imgRatio;
-              cols = clamp(Math.ceil((idealW - overlap - 0.5) / stepX), 1, 10);
+              cols = clamp(Math.ceil((th * imgRatio - overlap - 0.5) / stepX), 1, 10);
             }
           }
         } else if (state.splitMode === 'size') {
           const targetMm = clamp((parseFloat(state.targetCm) || 60) * 10, 100, 5000);
-          let targetW, targetH;
-          if (state.sizeBasis === 'width') {
-            targetW = targetMm;
-            targetH = targetMm / imgRatio;
-          } else {
-            targetH = targetMm;
-            targetW = targetMm * imgRatio;
-          }
+          const targetW = state.sizeBasis === 'width' ? targetMm : targetMm * imgRatio;
+          const targetH = state.sizeBasis === 'width' ? targetMm / imgRatio : targetMm;
           cols = clamp(Math.ceil((targetW - overlap - 0.5) / stepX), 1, 10);
           rows = clamp(Math.ceil((targetH - overlap - 0.5) / stepY), 1, 10);
         }
@@ -1697,73 +1809,54 @@
         const totalW = cols * printW - (cols - 1) * overlap;
         const totalH = rows * printH - (rows - 1) * overlap;
 
-        // Calculate image placement inside totalW × totalH
         let baseW, baseH;
         if (state.fitMode === 'stretch') {
-          baseW = totalW;
-          baseH = totalH;
+          baseW = totalW; baseH = totalH;
         } else if (state.fitMode === 'cover') {
-          const s = Math.max(totalW / imgDim.w, totalH / imgDim.h);
-          baseW = imgDim.w * s;
-          baseH = imgDim.h * s;
+          const s = Math.max(totalW / rot.effW, totalH / rot.effH);
+          baseW = rot.effW * s; baseH = rot.effH * s;
         } else {
-          // contain
-          const s = Math.min(totalW / imgDim.w, totalH / imgDim.h);
-          baseW = imgDim.w * s;
-          baseH = imgDim.h * s;
+          const s = Math.min(totalW / rot.effW, totalH / rot.effH);
+          baseW = rot.effW * s; baseH = rot.effH * s;
         }
 
         const drawW = baseW * (state.zoom / 100);
         const drawH = baseH * (state.zoom / 100);
 
-        // Area utilization metric for Auto orientation optimization
-        const visibleW = Math.min(totalW, drawW);
-        const visibleH = Math.min(totalH, drawH);
-        const coverage = (visibleW * visibleH) / (totalW * totalH);
+        const coverage = (Math.min(totalW, drawW) * Math.min(totalH, drawH)) / (totalW * totalH);
         const aspectDiff = Math.abs(Math.log((totalW / totalH) / imgRatio));
         const totalPages = cols * rows;
 
-        // Effective print DPI
-        const effDpiX = imgDim.w / (drawW / 25.4);
-        const effDpiY = imgDim.h / (drawH / 25.4);
+        // Effective DPI = sourcePixels / physicalOutputInches
+        const effDpiX = rot.effW / (drawW / 25.4);
+        const effDpiY = rot.effH / (drawH / 25.4);
         const effectiveDpi = Math.round(Math.min(effDpiX, effDpiY));
 
         return {
           paperName: basePaper.name,
           orientation: orient,
-          paperW,
-          paperH,
-          margin,
-          overlap,
-          printW,
-          printH,
-          stepX,
-          stepY,
-          cols,
-          rows,
-          totalPages,
-          totalW,
-          totalH,
-          drawW,
-          drawH,
+          paperW, paperH,
+          margin, overlap,
+          printW, printH,
+          stepX, stepY,
+          cols, rows, totalPages,
+          totalW, totalH,
+          drawW, drawH,
+          rot,
           imgCenterX: totalW / 2 + state.panX,
           imgCenterY: totalH / 2 + state.panY,
-          coverage,
-          aspectDiff,
-          effectiveDpi
+          coverage, aspectDiff, effectiveDpi
         };
       }
 
       function computeLayout() {
         let layout;
         if (state.orientation === 'auto') {
-          const port = evaluateLayoutForOrientation('portrait');
-          const land = evaluateLayoutForOrientation('landscape');
-
-          // Prefer higher coverage & closer aspect ratio; slight tiebreaker for fewer pages in size mode
-          const scorePort = port.aspectDiff - port.coverage * 0.5 + (state.splitMode === 'size' ? port.totalPages * 0.04 : 0);
-          const scoreLand = land.aspectDiff - land.coverage * 0.5 + (state.splitMode === 'size' ? land.totalPages * 0.04 : 0);
-          layout = scoreLand < scorePort ? land : port;
+          const p = evaluateLayoutForOrientation('portrait');
+          const l = evaluateLayoutForOrientation('landscape');
+          const sp = p.aspectDiff - p.coverage * 0.5 + (state.splitMode === 'size' ? p.totalPages * 0.04 : 0);
+          const sl = l.aspectDiff - l.coverage * 0.5 + (state.splitMode === 'size' ? l.totalPages * 0.04 : 0);
+          layout = sl < sp ? l : p;
         } else {
           layout = evaluateLayoutForOrientation(state.orientation);
         }
@@ -1772,66 +1865,167 @@
         return layout;
       }
 
+      function getActiveTilesList() {
+        const L = state.layout;
+        if (!L) return [];
+        const list = [];
+        for (let r = 0; r < L.rows; r++) {
+          for (let c = 0; c < L.cols; c++) {
+            if (!isTileSkipped(r, c)) {
+              list.push({ r, c, index: r * L.cols + c });
+            }
+          }
+        }
+        return list;
+      }
+
       function updateStatusUI() {
         const L = state.layout;
         if (!L) return;
 
         const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
         dom.orientStatusTag.textContent = state.orientation === 'auto' ? `자동 (${orientKo})` : orientKo;
-
-        dom.splitSummaryText.textContent = `가로 ${L.cols}장 × 세로 ${L.rows}장 = 총 ${L.totalPages}장`;
-        dom.statTotalSize.textContent = `${(L.totalW / 10).toFixed(1)} × ${(L.totalH / 10).toFixed(1)} cm (${Math.round(L.totalW)}×${Math.round(L.totalH)}mm)`;
+        dom.splitSummaryText.textContent = `가로 ${L.cols} × 세로 ${L.rows} = 총 ${L.totalPages}장`;
+        dom.statTotalSize.textContent = `${(L.totalW / 10).toFixed(1)} × ${(L.totalH / 10).toFixed(1)} cm`;
         dom.statPageCount.textContent = `${L.totalPages}장 (${L.cols}×${L.rows})`;
         dom.statPaperInfo.textContent = `${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)`;
 
-        if (state.img) {
-          dom.statEffDpi.textContent = `${L.effectiveDpi} DPI`;
-          dom.statDpiBadge.style.display = 'inline-block';
-          if (L.effectiveDpi >= 180) {
-            dom.statDpiBadge.className = 'dpi-badge dpi-good';
-            dom.statDpiBadge.textContent = '우수';
-          } else if (L.effectiveDpi >= 110) {
-            dom.statDpiBadge.className = 'dpi-badge dpi-ok';
-            dom.statDpiBadge.textContent = '양호';
+        const activeCount = getActiveTilesList().length;
+        const blankCount = state.optSkipBlank ? state.blankTiles.size : 0;
+        dom.activeTileCountLabel.textContent = `${activeCount} / ${L.totalPages}장${blankCount > 0 ? ` (빈 페이지 ${blankCount}장 제외)` : ''}`;
+
+        if (state.rawImg) {
+          dom.topDpiBadge.style.display = 'inline-flex';
+          if (L.effectiveDpi >= 300) {
+            dom.topDpiBadge.className = 'dpi-pill dpi-safe';
+            dom.topDpiBadge.textContent = `고화질 안전 (${L.effectiveDpi} DPI)`;
+            dom.statLowDpiTip.style.display = 'none';
+          } else if (L.effectiveDpi >= 150) {
+            dom.topDpiBadge.className = 'dpi-pill dpi-ok';
+            dom.topDpiBadge.textContent = `일반 인쇄 양호 (${L.effectiveDpi} DPI)`;
+            dom.statLowDpiTip.style.display = 'none';
           } else {
-            dom.statDpiBadge.className = 'dpi-badge dpi-low';
-            dom.statDpiBadge.textContent = '저해상도 주의';
+            dom.topDpiBadge.className = 'dpi-pill dpi-warn';
+            dom.topDpiBadge.textContent = `저해상도 경고 (${L.effectiveDpi} DPI)`;
+            dom.statLowDpiTip.style.display = 'flex';
           }
         } else {
-          dom.statEffDpi.textContent = '-';
-          dom.statDpiBadge.style.display = 'none';
+          dom.topDpiBadge.style.display = 'none';
+          dom.statLowDpiTip.style.display = 'none';
         }
       }
 
       /* ======================================================================
-         5. IMAGE DRAWING HELPER (Shared between Preview & Tile Exporter)
+         5. TRANSFORMED IMAGE DRAWER & BLANK PAGE DETECTOR
          ====================================================================== */
-      function drawTransformedImage(ctx, cx, cy, drawW, drawH) {
-        if (!state.img) return;
+      function drawTransformedSource(ctx, srcCanvas, cx, cy, drawW, drawH, rot) {
+        if (!srcCanvas) return;
         ctx.save();
         ctx.translate(cx, cy);
-        const rad = (state.rotation * Math.PI) / 180;
-        ctx.rotate(rad);
+        ctx.scale(drawW / rot.effW, drawH / rot.effH);
+        ctx.rotate(rot.rad);
         ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
-
-        const swap = state.rotation % 180 !== 0;
-        const w = swap ? drawH : drawW;
-        const h = swap ? drawW : drawH;
-        ctx.drawImage(state.img, -w / 2, -h / 2, w, h);
+        ctx.drawImage(srcCanvas, -rot.cw / 2, -rot.ch / 2, rot.cw, rot.ch);
         ctx.restore();
+      }
+
+      let blankTimer = null;
+      function scheduleBlankDetection() {
+        clearTimeout(blankTimer);
+        blankTimer = setTimeout(detectBlankTiles, 80);
+      }
+
+      function detectBlankTiles() {
+        state.blankTiles.clear();
+        const L = state.layout;
+        const src = state.previewSourceCanvas;
+        if (!L || !src) return;
+
+        // Low-res offscreen analysis per tile (fast & accurate)
+        const sampleSize = 56;
+        const cnv = document.createElement('canvas');
+        cnv.width = sampleSize;
+        cnv.height = sampleSize;
+        const ctx = cnv.getContext('2d', { willReadFrequently: true });
+
+        for (let r = 0; r < L.rows; r++) {
+          for (let c = 0; c < L.cols; c++) {
+            ctx.fillStyle = state.bgColor;
+            ctx.fillRect(0, 0, sampleSize, sampleSize);
+
+            const sx = sampleSize / L.printW;
+            const sy = sampleSize / L.printH;
+            const tilePosterX = c * L.stepX;
+            const tilePosterY = r * L.stepY;
+
+            ctx.save();
+            ctx.scale(sx, sy);
+            drawTransformedSource(
+              ctx,
+              src,
+              L.imgCenterX - tilePosterX,
+              L.imgCenterY - tilePosterY,
+              L.drawW,
+              L.drawH,
+              L.rot
+            );
+            ctx.restore();
+
+            const pixels = ctx.getImageData(0, 0, sampleSize, sampleSize).data;
+            const totalPx = sampleSize * sampleSize;
+            let nearWhite = 0;
+            for (let i = 0; i < pixels.length; i += 4) {
+              if (pixels[i] >= 248 && pixels[i + 1] >= 248 && pixels[i + 2] >= 248) {
+                nearWhite++;
+              }
+            }
+            if (nearWhite / totalPx > 0.995) {
+              state.blankTiles.add(tileKey(r, c));
+            }
+          }
+        }
+        updateStatusUI();
+        renderPreview(false);
       }
 
       /* ======================================================================
          6. REAL-TIME INTERACTIVE PREVIEW RENDERER
          ====================================================================== */
-      function renderPreview() {
-        const L = computeLayout();
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawHatching(ctx, x, y, w, h, step = 7, color = 'rgba(245, 158, 11, 0.35)') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        const maxD = w + h;
+        ctx.beginPath();
+        for (let d = -h; d < maxD; d += step) {
+          ctx.moveTo(x + d, y);
+          ctx.lineTo(x + d - h, y + h);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderPreview(recompute = true) {
+        const L = recompute ? computeLayout() : (state.layout || computeLayout());
         const canvas = dom.previewCanvas;
         const rect = dom.stageContainer.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
 
-        const cssW = Math.max(200, Math.floor(rect.width - 40));
-        const cssH = Math.max(200, Math.floor(rect.height - 40));
+        const cssW = Math.max(200, Math.floor(rect.width - 36));
+        const cssH = Math.max(200, Math.floor(rect.height - 36));
 
         if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
           canvas.width = Math.floor(cssW * dpr);
@@ -1843,28 +2037,26 @@
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, cssW, cssH);
 
-        if (!state.img) {
+        if (!state.rawImg || !state.previewSourceCanvas) {
           ctx.restore();
           return;
         }
 
-        // Total visual bounding box including outer printer margins on the outer edges
         const outerMargin = state.viewMargins ? L.margin : 0;
         const fullVisW = L.totalW + outerMargin * 2;
         const fullVisH = L.totalH + outerMargin * 2;
 
-        const padPx = 24;
+        const padPx = 28;
         const scale = Math.min((cssW - padPx * 2) / fullVisW, (cssH - padPx * 2) / fullVisH);
-
         const originX = (cssW - L.totalW * scale) / 2;
         const originY = (cssH - L.totalH * scale) / 2;
 
         state.previewTransform = { scale, originX, originY, tiles: [] };
 
-        // 1. Outer paper shadow & background
+        // Outer sheet backing
         ctx.save();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-        ctx.shadowBlur = 24;
+        ctx.shadowColor = 'rgba(0,0,0,0.6)';
+        ctx.shadowBlur = 28;
         ctx.shadowOffsetY = 10;
         ctx.fillStyle = state.viewMargins ? '#e2e8f0' : state.bgColor;
         ctx.fillRect(
@@ -1875,40 +2067,45 @@
         );
         ctx.restore();
 
-        // 2. Printable Poster Area Clipping & Image
+        // Printable Poster Content
         ctx.save();
         ctx.beginPath();
         ctx.rect(originX, originY, L.totalW * scale, L.totalH * scale);
         ctx.clip();
 
-        // Background fill
         ctx.fillStyle = state.bgColor;
         ctx.fillRect(originX, originY, L.totalW * scale, L.totalH * scale);
 
-        // Draw user image
-        drawTransformedImage(
+        drawTransformedSource(
           ctx,
+          state.previewSourceCanvas,
           originX + L.imgCenterX * scale,
           originY + L.imgCenterY * scale,
           L.drawW * scale,
-          L.drawH * scale
+          L.drawH * scale,
+          L.rot
         );
 
-        // 3. Overlap Shading (amber translucent strips where adjacent tiles share content)
+        // Overlap & Glue Strips Preview
         if (state.viewOverlap && L.overlap > 0) {
-          ctx.fillStyle = 'rgba(245, 158, 11, 0.24)';
           for (let c = 1; c < L.cols; c++) {
             const ox = originX + c * L.stepX * scale;
-            ctx.fillRect(ox, originY, L.overlap * scale, L.totalH * scale);
+            const ow = L.overlap * scale;
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+            ctx.fillRect(ox, originY, ow, L.totalH * scale);
+            if (state.optGlueHatch) drawHatching(ctx, ox, originY, ow, L.totalH * scale, 7, 'rgba(245, 158, 11, 0.45)');
           }
           for (let r = 1; r < L.rows; r++) {
             const oy = originY + r * L.stepY * scale;
-            ctx.fillRect(originX, oy, L.totalW * scale, L.overlap * scale);
+            const oh = L.overlap * scale;
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+            ctx.fillRect(originX, oy, L.totalW * scale, oh);
+            if (state.optGlueHatch) drawHatching(ctx, originX, oy, L.totalW * scale, oh, 7, 'rgba(245, 158, 11, 0.45)');
           }
         }
         ctx.restore();
 
-        // 4. Outer Margin Border (Cyan dashed)
+        // Outer Margin Border
         if (state.viewMargins && L.margin > 0) {
           ctx.save();
           ctx.strokeStyle = 'rgba(6, 182, 212, 0.85)';
@@ -1918,7 +2115,7 @@
           ctx.restore();
         }
 
-        // 5. Individual Tile Boundaries, Cut/Overlap Lines, and Page Badges
+        // Individual Tiles, Interactive Controls & Skipped Overlays
         let pageIdx = 0;
         for (let r = 0; r < L.rows; r++) {
           for (let c = 0; c < L.cols; c++) {
@@ -1927,74 +2124,132 @@
             const ty = originY + r * L.stepY * scale;
             const tw = L.printW * scale;
             const th = L.printH * scale;
+            const key = tileKey(r, c);
+            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(key);
+            const isManualEx = state.excludedTiles.has(key);
+            const skipped = isBlankAuto || isManualEx;
 
-            state.previewTransform.tiles.push({ r, c, index: pageIdx - 1, x: tx, y: ty, w: tw, h: th });
+            const btnSize = Math.max(18, Math.min(24, Math.min(tw, th) * 0.22));
+            const checkBox = { x: tx + 6, y: ty + 6, w: btnSize, h: btnSize };
+            const zoomBox  = { x: tx + tw - btnSize - 6, y: ty + 6, w: btnSize, h: btnSize };
 
-            // Tile boundary line
+            state.previewTransform.tiles.push({
+              r, c, index: pageIdx - 1, key, x: tx, y: ty, w: tw, h: th, checkBox, zoomBox
+            });
+
+            // Skipped Dim Overlay
+            if (skipped) {
+              ctx.save();
+              ctx.fillStyle = 'rgba(9, 11, 16, 0.62)';
+              ctx.fillRect(tx, ty, tw, th);
+              drawHatching(ctx, tx, ty, tw, th, 12, 'rgba(244, 63, 94, 0.25)');
+              ctx.restore();
+            }
+
+            // Tile Border
             ctx.save();
-            ctx.strokeStyle = 'rgba(59, 130, 246, 0.92)';
+            ctx.strokeStyle = skipped ? 'rgba(244, 63, 94, 0.7)' : 'rgba(99, 102, 241, 0.92)';
             ctx.lineWidth = 1.5;
             ctx.strokeRect(tx, ty, tw, th);
 
-            // Dashed overlap guide lines
-            if (state.viewOverlap && L.overlap > 0) {
-              ctx.strokeStyle = 'rgba(245, 158, 11, 0.9)';
+            // Registration Marks Preview at 4 corners
+            if (state.viewMargins && state.optRegMarks) {
+              ctx.strokeStyle = 'rgba(6, 182, 212, 0.85)';
               ctx.lineWidth = 1;
-              ctx.setLineDash([4, 3]);
-              if (c > 0) {
-                const lx = tx + L.overlap * scale;
-                ctx.beginPath(); ctx.moveTo(lx, ty); ctx.lineTo(lx, ty + th); ctx.stroke();
-              }
-              if (r > 0) {
-                const ly = ty + L.overlap * scale;
-                ctx.beginPath(); ctx.moveTo(tx, ly); ctx.lineTo(tx + tw, ly); ctx.stroke();
+              const corners = [[tx, ty], [tx + tw, ty], [tx, ty + th], [tx + tw, ty + th]];
+              for (const [px, py] of corners) {
+                ctx.beginPath();
+                ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+                ctx.moveTo(px - 6, py); ctx.lineTo(px + 6, py);
+                ctx.moveTo(px, py - 6); ctx.lineTo(px, py + 6);
+                ctx.stroke();
               }
             }
             ctx.restore();
 
-            // Page Badge Overlay
-            if (state.viewLabels) {
+            // Center Label Badge
+            if (state.viewLabels && tw >= 46 && th >= 36) {
               const cx = tx + tw / 2;
               const cy = ty + th / 2;
-              const labelMain = `${r + 1}-${c + 1}`;
-              const labelSub = `${pageIdx}/${L.totalPages}`;
+              const badgeW = Math.min(tw * 0.78, skipped ? 96 : 66);
+              const badgeH = Math.min(th * 0.48, 40);
 
-              const badgeW = Math.min(tw * 0.72, 68);
-              const badgeH = Math.min(th * 0.48, 42);
-              if (badgeW >= 26 && badgeH >= 20) {
-                ctx.save();
-                ctx.fillStyle = 'rgba(15, 17, 21, 0.76)';
-                ctx.strokeStyle = 'rgba(96, 165, 250, 0.85)';
-                ctx.lineWidth = 1.2;
-                roundRect(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 8);
-                ctx.fill();
-                ctx.stroke();
+              ctx.save();
+              ctx.fillStyle = skipped ? 'rgba(30, 14, 22, 0.88)' : 'rgba(13, 16, 23, 0.82)';
+              ctx.strokeStyle = skipped ? 'rgba(244, 63, 94, 0.85)' : 'rgba(129, 140, 248, 0.85)';
+              ctx.lineWidth = 1.2;
+              roundRect(ctx, cx - badgeW / 2, cy - badgeH / 2, badgeW, badgeH, 7);
+              ctx.fill();
+              ctx.stroke();
 
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `700 ${Math.max(10, Math.min(15, badgeH * 0.38))}px ${getComputedStyle(document.body).fontFamily}`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(labelMain, cx, cy - (badgeH >= 34 ? 6 : 0));
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#fff';
+              ctx.font = `700 ${Math.max(10, Math.min(13, badgeH * 0.34))}px sans-serif`;
+              ctx.fillText(`R${r + 1}-C${c + 1}`, cx, cy - (badgeH >= 32 ? 6 : 0));
 
-                if (badgeH >= 34) {
-                  ctx.fillStyle = '#93c5fd';
-                  ctx.font = `600 10px ${getComputedStyle(document.body).fontFamily}`;
-                  ctx.fillText(labelSub, cx, cy + 10);
-                }
-                ctx.restore();
+              if (badgeH >= 32) {
+                ctx.fillStyle = skipped ? '#fda4af' : '#a5b4fc';
+                ctx.font = '600 9.5px sans-serif';
+                ctx.fillText(isBlankAuto ? '빈 페이지 제외' : (isManualEx ? '제외됨' : `${pageIdx}/${L.totalPages}`), cx, cy + 9);
               }
+              ctx.restore();
+            }
+
+            // Interactive Checkbox (top-left) & Zoom Icon (top-right)
+            if (tw >= 56 && th >= 44) {
+              // Checkbox
+              ctx.save();
+              ctx.fillStyle = skipped ? 'rgba(17, 20, 28, 0.85)' : '#10b981';
+              ctx.strokeStyle = skipped ? '#647087' : '#34d399';
+              ctx.lineWidth = 1.3;
+              roundRect(ctx, checkBox.x, checkBox.y, checkBox.w, checkBox.h, 5);
+              ctx.fill();
+              ctx.stroke();
+              if (!skipped) {
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(checkBox.x + checkBox.w * 0.24, checkBox.y + checkBox.h * 0.52);
+                ctx.lineTo(checkBox.x + checkBox.w * 0.44, checkBox.y + checkBox.h * 0.72);
+                ctx.lineTo(checkBox.x + checkBox.w * 0.76, checkBox.y + checkBox.h * 0.30);
+                ctx.stroke();
+              }
+
+              // Zoom Inspect Button
+              ctx.fillStyle = 'rgba(17, 20, 28, 0.85)';
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+              ctx.lineWidth = 1.2;
+              roundRect(ctx, zoomBox.x, zoomBox.y, zoomBox.w, zoomBox.h, 5);
+              ctx.fill();
+              ctx.stroke();
+
+              const zx = zoomBox.x + zoomBox.w * 0.44;
+              const zy = zoomBox.y + zoomBox.h * 0.44;
+              const zr = zoomBox.w * 0.2;
+              ctx.strokeStyle = '#e2e8f0';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(zx, zy, zr, 0, Math.PI * 2);
+              ctx.moveTo(zx + zr * 0.75, zy + zr * 0.75);
+              ctx.lineTo(zoomBox.x + zoomBox.w * 0.78, zoomBox.y + zoomBox.h * 0.78);
+              ctx.stroke();
+              ctx.restore();
             }
           }
         }
 
-        // 6. Dimension callout labels on top & left of poster
+        // Dimension labels
         ctx.save();
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#9aa4b8';
         ctx.font = '600 11px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`${(L.totalW / 10).toFixed(1)} cm (${L.cols}열)`, originX + (L.totalW * scale) / 2, originY - outerMargin * scale - 8);
-
-        ctx.translate(originX - outerMargin * scale - 10, originY + (L.totalH * scale) / 2);
+        ctx.fillText(
+          `${(L.totalW / 10).toFixed(1)} cm (${L.cols}열)`,
+          originX + (L.totalW * scale) / 2,
+          originY - outerMargin * scale - 9
+        );
+        ctx.translate(originX - outerMargin * scale - 11, originY + (L.totalH * scale) / 2);
         ctx.rotate(-Math.PI / 2);
         ctx.fillText(`${(L.totalH / 10).toFixed(1)} cm (${L.rows}행)`, 0, 0);
         ctx.restore();
@@ -2002,21 +2257,126 @@
         ctx.restore();
       }
 
-      function roundRect(ctx, x, y, w, h, r) {
+      /* ======================================================================
+         7. HIGH-RES SINGLE TILE RENDERER (Crop, Reg, Glue Hatch, 5cm Ruler)
+         ====================================================================== */
+      function drawRegistrationMark(ctx, x, y, pxPerMm) {
+        const r = pxPerMm * 1.4;
+        const arm = pxPerMm * 2.8;
+        ctx.save();
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.22);
         ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.moveTo(x - arm, y); ctx.lineTo(x + arm, y);
+        ctx.moveTo(x, y - arm); ctx.lineTo(x, y + arm);
+        ctx.stroke();
+        ctx.restore();
       }
 
-      /* ======================================================================
-         7. HIGH-RESOLUTION SINGLE TILE RENDERER (For Export, Modal & Print)
-         ====================================================================== */
-      function renderTileCanvas(row, col, dpi) {
+      function drawGlueAreaStrip(ctx, x, y, w, h, vertical, pxPerMm) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        // Subtle semi-transparent white wash so hatching & label remain legible
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        ctx.fillRect(x, y, w, h);
+
+        // Diagonal light gray hatching
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.45)';
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.22);
+        const step = pxPerMm * 3.0;
+        const maxD = w + h;
+        ctx.beginPath();
+        for (let d = -h; d < maxD; d += step) {
+          ctx.moveTo(x + d, y);
+          ctx.lineTo(x + d - h, y + h);
+        }
+        ctx.stroke();
+
+        // "풀칠 / GLUE" label
+        const fontSize = Math.max(9, Math.min(pxPerMm * 2.6, (vertical ? w : h) * 0.55));
+        if (fontSize >= 8) {
+          ctx.font = `700 ${fontSize}px sans-serif`;
+          ctx.fillStyle = 'rgba(51, 65, 85, 0.85)';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const label = '풀칠 / GLUE';
+          const span = vertical ? h : w;
+          const count = Math.max(1, Math.min(4, Math.floor(span / (pxPerMm * 65))));
+          for (let i = 1; i <= count; i++) {
+            const frac = i / (count + 1);
+            ctx.save();
+            if (vertical) {
+              ctx.translate(x + w / 2, y + h * frac);
+              ctx.rotate(-Math.PI / 2);
+            } else {
+              ctx.translate(x + w * frac, y + h / 2);
+            }
+            ctx.fillText(label, 0, 0);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawCalibrationBar5cm(ctx, mPx, pPxW, pPxH, pagePxW, pagePxH, pxPerMm) {
+        const lenPx = 50 * pxPerMm; // Exact 50.0mm = 5.0cm
+        if (lenPx > pagePxW - pxPerMm * 10) return;
+
+        const inMargin = mPx >= pxPerMm * 6.5;
+        const barX = mPx + pxPerMm * 1;
+        const barY = inMargin ? (mPx + pPxH + pxPerMm * 3.6) : (mPx + pPxH - pxPerMm * 4.5);
+
+        ctx.save();
+        if (!inMargin) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.fillRect(barX - pxPerMm * 1.5, barY - pxPerMm * 4.8, lenPx + pxPerMm * 28, pxPerMm * 7.8);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = Math.max(1, pxPerMm * 0.2);
+          ctx.strokeRect(barX - pxPerMm * 1.5, barY - pxPerMm * 4.8, lenPx + pxPerMm * 28, pxPerMm * 7.8);
+        }
+
+        ctx.strokeStyle = '#0f172a';
+        ctx.fillStyle = '#0f172a';
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.25);
+
+        // Baseline
+        ctx.beginPath();
+        ctx.moveTo(barX, barY);
+        ctx.lineTo(barX + lenPx, barY);
+
+        // Ticks every 5mm (0..50mm)
+        for (let mm = 0; mm <= 50; mm += 5) {
+          const tx = barX + mm * pxPerMm;
+          const isCm = mm % 10 === 0;
+          const tickH = isCm ? pxPerMm * 2.4 : pxPerMm * 1.3;
+          ctx.moveTo(tx, barY);
+          ctx.lineTo(tx, barY - tickH);
+        }
+        ctx.stroke();
+
+        // Numbers 0..5
+        const numFont = Math.max(8, Math.round(pxPerMm * 1.9));
+        ctx.font = `600 ${numFont}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let cm = 0; cm <= 5; cm++) {
+          ctx.fillText(`${cm}`, barX + cm * 10 * pxPerMm, barY + pxPerMm * 0.5);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('5cm (배율 확인용)', barX + lenPx + pxPerMm * 2.5, barY - pxPerMm * 0.6);
+        ctx.restore();
+      }
+
+      function renderTileCanvas(row, col, dpi, fullSourceCanvas) {
         const L = state.layout;
+        const src = fullSourceCanvas || state.previewSourceCanvas;
         const pxPerMm = dpi / 25.4;
 
         const pagePxW = Math.round(L.paperW * pxPerMm);
@@ -2027,7 +2387,7 @@
         canvas.height = pagePxH;
         const ctx = canvas.getContext('2d');
 
-        // 1. White paper sheet background
+        // 1. Paper white background
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, pagePxW, pagePxH);
 
@@ -2035,120 +2395,127 @@
         const pPxW = L.printW * pxPerMm;
         const pPxH = L.printH * pxPerMm;
 
-        // 2. Clip to printable area and draw slice of the poster
+        // 2. Clipped printable content
         ctx.save();
         ctx.beginPath();
         ctx.rect(mPx, mPx, pPxW, pPxH);
         ctx.clip();
 
-        // Poster background color inside printable area
         ctx.fillStyle = state.bgColor;
         ctx.fillRect(mPx, mPx, pPxW, pPxH);
 
         const tilePosterX = col * L.stepX;
         const tilePosterY = row * L.stepY;
 
-        const imgCxPx = mPx + (L.imgCenterX - tilePosterX) * pxPerMm;
-        const imgCyPx = mPx + (L.imgCenterY - tilePosterY) * pxPerMm;
+        drawTransformedSource(
+          ctx,
+          src,
+          mPx + (L.imgCenterX - tilePosterX) * pxPerMm,
+          mPx + (L.imgCenterY - tilePosterY) * pxPerMm,
+          L.drawW * pxPerMm,
+          L.drawH * pxPerMm,
+          L.rot
+        );
 
-        drawTransformedImage(ctx, imgCxPx, imgCyPx, L.drawW * pxPerMm, L.drawH * pxPerMm);
+        // 3. Glue Area Hatching on right & bottom interior overlap strips
+        if (state.optGlueHatch && L.overlap > 0) {
+          const ovPx = L.overlap * pxPerMm;
+          if (col < L.cols - 1) {
+            drawGlueAreaStrip(ctx, mPx + pPxW - ovPx, mPx, ovPx, pPxH, true, pxPerMm);
+          }
+          if (row < L.rows - 1) {
+            const bottomW = col < L.cols - 1 ? pPxW - ovPx : pPxW;
+            drawGlueAreaStrip(ctx, mPx, mPx + pPxH - ovPx, bottomW, ovPx, false, pxPerMm);
+          }
+        }
 
-        // 3. Overlap / Glue Dashed Guidelines
+        // 4. Overlap Dashed Lines
         if (state.optOverlapLines && L.overlap > 0) {
           const ovPx = L.overlap * pxPerMm;
           ctx.save();
-          ctx.strokeStyle = 'rgba(100, 116, 139, 0.75)';
-          ctx.lineWidth = Math.max(1, pxPerMm * 0.28);
+          ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)';
+          ctx.lineWidth = Math.max(1, pxPerMm * 0.26);
           ctx.setLineDash([pxPerMm * 2.5, pxPerMm * 2]);
-
           if (col > 0) {
-            ctx.beginPath();
-            ctx.moveTo(mPx + ovPx, mPx);
-            ctx.lineTo(mPx + ovPx, mPx + pPxH);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mPx + ovPx, mPx); ctx.lineTo(mPx + ovPx, mPx + pPxH); ctx.stroke();
           }
           if (col < L.cols - 1) {
-            ctx.beginPath();
-            ctx.moveTo(mPx + pPxW - ovPx, mPx);
-            ctx.lineTo(mPx + pPxW - ovPx, mPx + pPxH);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mPx + pPxW - ovPx, mPx); ctx.lineTo(mPx + pPxW - ovPx, mPx + pPxH); ctx.stroke();
           }
           if (row > 0) {
-            ctx.beginPath();
-            ctx.moveTo(mPx, mPx + ovPx);
-            ctx.lineTo(mPx + pPxW, mPx + ovPx);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mPx, mPx + ovPx); ctx.lineTo(mPx + pPxW, mPx + ovPx); ctx.stroke();
           }
           if (row < L.rows - 1) {
-            ctx.beginPath();
-            ctx.moveTo(mPx, mPx + pPxH - ovPx);
-            ctx.lineTo(mPx + pPxW, mPx + pPxH - ovPx);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(mPx, mPx + pPxH - ovPx); ctx.lineTo(mPx + pPxW, mPx + pPxH - ovPx); ctx.stroke();
           }
           ctx.restore();
         }
         ctx.restore();
 
-        // 4. Crop Marks (재단선)
+        // 5. Crop Marks
         if (state.optCropMarks) {
           ctx.save();
           ctx.strokeStyle = '#334155';
-          ctx.lineWidth = Math.max(1, pxPerMm * 0.25);
-          const len = Math.max(pxPerMm * 3, Math.min(mPx * 0.8, pxPerMm * 6));
-          const gap = mPx >= pxPerMm * 2 ? pxPerMm * 0.8 : 0;
-
+          ctx.lineWidth = Math.max(1, pxPerMm * 0.24);
+          const len = Math.max(pxPerMm * 3, Math.min(mPx * 0.78, pxPerMm * 6));
+          const gap = mPx >= pxPerMm * 2 ? pxPerMm * 0.9 : 0;
           const corners = [
             { x: mPx, y: mPx, dx: -1, dy: -1 },
             { x: mPx + pPxW, y: mPx, dx: 1, dy: -1 },
             { x: mPx, y: mPx + pPxH, dx: -1, dy: 1 },
             { x: mPx + pPxW, y: mPx + pPxH, dx: 1, dy: 1 }
           ];
-
           for (const pt of corners) {
+            ctx.beginPath();
             if (mPx >= pxPerMm * 2) {
-              // Draw outside printable box
-              ctx.beginPath();
               ctx.moveTo(pt.x + pt.dx * gap, pt.y);
               ctx.lineTo(pt.x + pt.dx * (gap + len), pt.y);
               ctx.moveTo(pt.x, pt.y + pt.dy * gap);
               ctx.lineTo(pt.x, pt.y + pt.dy * (gap + len));
-              ctx.stroke();
             } else {
-              // Borderless fallback: subtle inward ticks
-              ctx.beginPath();
-              ctx.moveTo(pt.x, pt.y);
-              ctx.lineTo(pt.x - pt.dx * (pxPerMm * 4), pt.y);
-              ctx.moveTo(pt.x, pt.y);
-              ctx.lineTo(pt.x, pt.y - pt.dy * (pxPerMm * 4));
-              ctx.stroke();
+              ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - pt.dx * pxPerMm * 4, pt.y);
+              ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x, pt.y - pt.dy * pxPerMm * 4);
             }
+            ctx.stroke();
           }
           ctx.restore();
         }
 
-        // 5. Page Label (e.g., R1-C1 (1/6))
+        // 6. Registration Marks (4 corners of printable boundary)
+        if (state.optRegMarks) {
+          drawRegistrationMark(ctx, mPx, mPx, pxPerMm);
+          drawRegistrationMark(ctx, mPx + pPxW, mPx, pxPerMm);
+          drawRegistrationMark(ctx, mPx, mPx + pPxH, pxPerMm);
+          drawRegistrationMark(ctx, mPx + pPxW, mPx + pPxH, pxPerMm);
+        }
+
+        // 7. 5cm Calibration Ruler
+        const pageNum = row * L.cols + col + 1;
+        if (state.optCalibBar && (state.calibScope === 'all' || pageNum === 1)) {
+          drawCalibrationBar5cm(ctx, mPx, pPxW, pPxH, pagePxW, pagePxH, pxPerMm);
+        }
+
+        // 8. Page Label
         if (state.optPageLabels) {
-          const pageNum = row * L.cols + col + 1;
-          const labelText = `R${row + 1}-C${col + 1} (${pageNum}/${L.totalPages})  |  ${L.paperName} ${L.orientation === 'landscape' ? '가로' : '세로'}`;
-          const fontSize = Math.max(10, Math.round(pxPerMm * 2.4));
+          const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
+          const labelText = `R${row + 1}-C${col + 1} (${pageNum}/${L.totalPages}) | ${L.paperName} ${orientKo}`;
+          const fontSize = Math.max(10, Math.round(pxPerMm * 2.2));
           ctx.save();
           ctx.font = `600 ${fontSize}px sans-serif`;
-
-          if (L.margin >= 4) {
-            ctx.fillStyle = '#475569';
+          if (L.margin >= 5) {
+            ctx.fillStyle = '#334155';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            ctx.fillText(labelText, mPx + pPxW, mPx + pPxH + mPx * 0.52);
+            ctx.fillText(labelText, mPx + pPxW, mPx + pPxH + mPx * 0.55);
           } else {
-            // Subtle pill inside bottom-right corner if margin is too small
             const tw = ctx.measureText(labelText).width;
-            const pad = pxPerMm * 1.5;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-            ctx.fillRect(mPx + pPxW - tw - pad * 2.5, mPx + pPxH - fontSize - pad * 1.8, tw + pad * 2, fontSize + pad * 1.3);
-            ctx.fillStyle = '#1e293b';
+            const pad = pxPerMm * 1.4;
+            ctx.fillStyle = 'rgba(255,255,255,0.86)';
+            ctx.fillRect(mPx + pPxW - tw - pad * 2.4, mPx + pPxH - fontSize - pad * 1.6, tw + pad * 2, fontSize + pad * 1.2);
+            ctx.fillStyle = '#0f172a';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'bottom';
-            ctx.fillText(labelText, mPx + pPxW - pad * 1.5, mPx + pPxH - pad * 0.8);
+            ctx.fillText(labelText, mPx + pPxW - pad * 1.4, mPx + pPxH - pad * 0.7);
           }
           ctx.restore();
         }
@@ -2157,44 +2524,46 @@
       }
 
       /* ======================================================================
-         8. ASSEMBLY GUIDE MAP GENERATOR (00_assembly_guide.png)
+         8. ASSEMBLY GUIDE GENERATOR (00_assembly_guide.png & PDF Page 1)
          ====================================================================== */
-      function renderAssemblyGuideCanvas() {
+      function renderAssemblyGuideCanvas(targetW = 1400, targetH = 1000) {
         const L = state.layout;
-        const W = 1200;
-        const H = 900;
         const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
+        canvas.width = targetW;
+        canvas.height = targetH;
         const ctx = canvas.getContext('2d');
 
         ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, targetW, targetH);
 
-        // Header bar
+        const headH = Math.round(targetH * 0.11);
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, 0, W, 92);
+        ctx.fillRect(0, 0, targetW, headH);
+
         ctx.fillStyle = '#ffffff';
-        ctx.font = '700 28px sans-serif';
-        ctx.fillText('PosterSplit Pro - 분할 인쇄 배치 안내도 (Assembly Guide)', 36, 46);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 16px sans-serif';
+        ctx.font = `800 ${Math.round(headH * 0.34)}px sans-serif`;
+        ctx.fillText('PosterSplit Pro v2.0 — 분할 인쇄 배치 안내도', 36, Math.round(headH * 0.48));
+
+        const activeCount = getActiveTilesList().length;
         const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `500 ${Math.round(headH * 0.19)}px sans-serif`;
         ctx.fillText(
-          `용지: ${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)  |  분할: 가로 ${L.cols}장 × 세로 ${L.rows}장 (총 ${L.totalPages}장)  |  완성 크기: ${(L.totalW/10).toFixed(1)} × ${(L.totalH/10).toFixed(1)} cm  |  여백 ${L.margin}mm · 겹침 ${L.overlap}mm`,
+          `용지: ${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)  |  분할: ${L.cols}×${L.rows} (출력 ${activeCount}/${L.totalPages}장)  |  완성 크기: ${(L.totalW/10).toFixed(1)}×${(L.totalH/10).toFixed(1)}cm  |  여백 ${L.margin}mm · 겹침 ${L.overlap}mm`,
           36,
-          75
+          Math.round(headH * 0.80)
         );
 
-        // Draw miniature poster with tile labels
-        const areaX = 60, areaY = 125, areaW = W - 120, areaH = H - 205;
+        const padX = 64, padTop = headH + 34, padBot = 72;
+        const areaW = targetW - padX * 2;
+        const areaH = targetH - padTop - padBot;
         const scale = Math.min(areaW / L.totalW, areaH / L.totalH);
-        const ox = areaX + (areaW - L.totalW * scale) / 2;
-        const oy = areaY + (areaH - L.totalH * scale) / 2;
+        const ox = padX + (areaW - L.totalW * scale) / 2;
+        const oy = padTop + (areaH - L.totalH * scale) / 2;
 
         ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.18)';
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = 'rgba(0,0,0,0.16)';
+        ctx.shadowBlur = 18;
         ctx.fillStyle = state.bgColor;
         ctx.fillRect(ox, oy, L.totalW * scale, L.totalH * scale);
         ctx.restore();
@@ -2203,7 +2572,15 @@
         ctx.beginPath();
         ctx.rect(ox, oy, L.totalW * scale, L.totalH * scale);
         ctx.clip();
-        drawTransformedImage(ctx, ox + L.imgCenterX * scale, oy + L.imgCenterY * scale, L.drawW * scale, L.drawH * scale);
+        drawTransformedSource(
+          ctx,
+          state.previewSourceCanvas,
+          ox + L.imgCenterX * scale,
+          oy + L.imgCenterY * scale,
+          L.drawW * scale,
+          L.drawH * scale,
+          L.rot
+        );
         ctx.restore();
 
         let idx = 0;
@@ -2214,65 +2591,70 @@
             const ty = oy + r * L.stepY * scale;
             const tw = L.printW * scale;
             const th = L.printH * scale;
+            const skipped = isTileSkipped(r, c);
+            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(tileKey(r, c));
 
-            ctx.strokeStyle = '#2563eb';
-            ctx.lineWidth = 2.5;
+            if (skipped) {
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+              ctx.fillRect(tx, ty, tw, th);
+            }
+
+            ctx.strokeStyle = skipped ? '#e11d48' : '#4f46e5';
+            ctx.lineWidth = 2.4;
             ctx.strokeRect(tx, ty, tw, th);
 
             const cx = tx + tw / 2;
             const cy = ty + th / 2;
-            const bw = Math.min(tw * 0.8, 120);
-            const bh = Math.min(th * 0.55, 56);
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            const bw = Math.min(tw * 0.84, skipped ? 136 : 112);
+            const bh = Math.min(th * 0.56, 54);
+            ctx.fillStyle = skipped ? 'rgba(136, 19, 55, 0.9)' : 'rgba(15, 23, 42, 0.84)';
             roundRect(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 8);
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = `700 ${Math.max(12, Math.min(20, bh * 0.36))}px sans-serif`;
+            ctx.font = `700 ${Math.max(12, Math.min(18, bh * 0.35))}px sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(`R${r + 1}-C${c + 1}`, cx, cy - 8);
-            ctx.fillStyle = '#93c5fd';
-            ctx.font = '600 13px sans-serif';
-            ctx.fillText(`(${idx}/${L.totalPages})`, cx, cy + 12);
+            ctx.fillStyle = skipped ? '#fecdd3' : '#a5b4fc';
+            ctx.font = '600 12px sans-serif';
+            ctx.fillText(isBlankAuto ? '빈 페이지 제외' : (skipped ? '출력 제외됨' : `(${idx}/${L.totalPages})`), cx, cy + 11);
           }
         }
 
-        // Footer tip
-        ctx.fillStyle = '#475569';
-        ctx.font = '500 15px sans-serif';
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 14px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('※ 인쇄 시 프린터 설정에서 [실제 크기 / 100% 배율]로 출력하고, 겹침 점선에 맞춰 이어 붙이면 정확한 포스터가 완성됩니다.', 36, H - 32);
+        ctx.fillText(
+          '※ 인쇄 시 [실제 크기 / 100%]로 출력 후 1페이지 5cm 눈금자를 자로 확인하세요. 우측·하단 빗금(풀칠/GLUE) 영역에 풀을 발라 정렬 십자선에 맞춰 붙이세요.',
+          36,
+          targetH - 28
+        );
 
         return canvas;
       }
 
       /* ======================================================================
-         9. PURE JAVASCRIPT ZERO-DEPENDENCY ZIP BUILDER (Store + CRC32)
+         9. PURE JS ZIP GENERATOR (Store Mode + CRC-32)
          ====================================================================== */
       const CRC32_TABLE = (() => {
-        const table = new Uint32Array(256);
+        const t = new Uint32Array(256);
         for (let n = 0; n < 256; n++) {
           let c = n;
-          for (let k = 0; k < 8; k++) {
-            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-          }
-          table[n] = c >>> 0;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          t[n] = c >>> 0;
         }
-        return table;
+        return t;
       })();
 
       function crc32(bytes) {
         let crc = 0xFFFFFFFF;
-        for (let i = 0; i < bytes.length; i++) {
-          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
-        }
+        for (let i = 0; i < bytes.length; i++) crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
         return (crc ^ 0xFFFFFFFF) >>> 0;
       }
 
       function buildZipBlob(entries) {
-        // entries: Array of { name: string, data: Uint8Array }
-        const encoder = new TextEncoder();
+        const enc = new TextEncoder();
         const now = new Date();
         const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
         const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
@@ -2281,58 +2663,53 @@
         const centralParts = [];
         let offset = 0;
 
-        for (const entry of entries) {
-          const nameBytes = encoder.encode(entry.name);
-          const data = entry.data;
-          const checksum = crc32(data);
+        for (const e of entries) {
+          const nameBytes = enc.encode(e.name);
+          const data = e.data;
+          const sum = crc32(data);
 
-          // Local File Header (30 bytes + filename)
-          const localHeader = new Uint8Array(30 + nameBytes.length);
-          const lv = new DataView(localHeader.buffer);
-          lv.setUint32(0, 0x04034B50, true);  // Signature
-          lv.setUint16(4, 20, true);          // Version needed
-          lv.setUint16(6, 0x0800, true);      // UTF-8 flag
-          lv.setUint16(8, 0, true);           // Compression: 0 (Store)
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034B50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
           lv.setUint16(10, dosTime, true);
           lv.setUint16(12, dosDate, true);
-          lv.setUint32(14, checksum, true);
+          lv.setUint32(14, sum, true);
           lv.setUint32(18, data.length, true);
           lv.setUint32(22, data.length, true);
           lv.setUint16(26, nameBytes.length, true);
-          lv.setUint16(28, 0, true);          // Extra length
-          localHeader.set(nameBytes, 30);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          localParts.push(lh, data);
 
-          localParts.push(localHeader, data);
-
-          // Central Directory File Header (46 bytes + filename)
-          const centralHeader = new Uint8Array(46 + nameBytes.length);
-          const cv = new DataView(centralHeader.buffer);
-          cv.setUint32(0, 0x02014B50, true);  // Signature
-          cv.setUint16(4, 20, true);          // Version made by
-          cv.setUint16(6, 20, true);          // Version needed
-          cv.setUint16(8, 0x0800, true);      // UTF-8 flag
-          cv.setUint16(10, 0, true);          // Store
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014B50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
           cv.setUint16(12, dosTime, true);
           cv.setUint16(14, dosDate, true);
-          cv.setUint32(16, checksum, true);
+          cv.setUint32(16, sum, true);
           cv.setUint32(20, data.length, true);
           cv.setUint32(24, data.length, true);
           cv.setUint16(28, nameBytes.length, true);
-          cv.setUint16(30, 0, true);          // Extra
-          cv.setUint16(32, 0, true);          // Comment
-          cv.setUint16(34, 0, true);          // Disk start
-          cv.setUint16(36, 0, true);          // Internal attr
-          cv.setUint32(38, 0, true);          // External attr
-          cv.setUint32(42, offset, true);     // Local header offset
-          centralHeader.set(nameBytes, 46);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
 
-          centralParts.push(centralHeader);
-          offset += localHeader.length + data.length;
+          offset += lh.length + data.length;
         }
 
-        const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
-
-        // End of Central Directory Record (22 bytes)
+        const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
         const eocd = new Uint8Array(22);
         const ev = new DataView(eocd.buffer);
         ev.setUint32(0, 0x06054B50, true);
@@ -2347,14 +2724,110 @@
         return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
       }
 
-      function canvasToUint8Array(canvas, format) {
+      /* ======================================================================
+         10. PURE JS BINARY PDF 1.4 WRITER (Exact 1:1 mm -> pt MediaBox + DCTDecode)
+         ====================================================================== */
+      function buildMultiPagePdfBlob(pages) {
+        // pages: Array of { jpegBytes: Uint8Array, pxW: number, pxH: number, widthMm: number, heightMm: number }
+        const enc = new TextEncoder();
+        const chunks = [];
+        let byteLen = 0;
+
+        const pushStr = (s) => {
+          const b = enc.encode(s);
+          chunks.push(b);
+          byteLen += b.length;
+        };
+        const pushBytes = (b) => {
+          chunks.push(b);
+          byteLen += b.length;
+        };
+
+        // PDF 1.4 binary header
+        pushStr('%PDF-1.4\n');
+        pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+        const totalObjs = 2 + pages.length * 3;
+        const offsets = new Array(totalObjs + 1).fill(0);
+
+        const pageObjIds = [];
+        for (let i = 0; i < pages.length; i++) {
+          pageObjIds.push(3 + i * 3 + 2); // [imgId, contentId, pageId]
+        }
+
+        // Obj 1: Catalog
+        offsets[1] = byteLen;
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        // Obj 2: Pages
+        offsets[2] = byteLen;
+        const kidsStr = pageObjIds.map((id) => `${id} 0 R`).join(' ');
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsStr}] /Count ${pages.length} >>\nendobj\n`);
+
+        // Per-page objects
+        const MM_TO_PT = 72 / 25.4;
+        for (let i = 0; i < pages.length; i++) {
+          const pg = pages[i];
+          const imgId = 3 + i * 3;
+          const contentId = imgId + 1;
+          const pageId = imgId + 2;
+
+          const wPt = (pg.widthMm * MM_TO_PT).toFixed(3);
+          const hPt = (pg.heightMm * MM_TO_PT).toFixed(3);
+
+          // Image XObject (/DCTDecode JPEG)
+          offsets[imgId] = byteLen;
+          pushStr(
+            `${imgId} 0 obj\n` +
+            `<< /Type /XObject /Subtype /Image /Width ${pg.pxW} /Height ${pg.pxH} ` +
+            `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.jpegBytes.length} >>\n` +
+            `stream\n`
+          );
+          pushBytes(pg.jpegBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          // Content stream drawing image to exact page MediaBox
+          const contentStream = `q\n${wPt} 0 0 ${hPt} 0 0 cm\n/Im0 Do\nQ\n`;
+          const contentBytes = enc.encode(contentStream);
+          offsets[contentId] = byteLen;
+          pushStr(`${contentId} 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+          pushBytes(contentBytes);
+          pushStr('endstream\nendobj\n');
+
+          // Page object with exact 1:1 MediaBox
+          offsets[pageId] = byteLen;
+          pushStr(
+            `${pageId} 0 obj\n` +
+            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] ` +
+            `/Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\n` +
+            `endobj\n`
+          );
+        }
+
+        // Cross-reference table
+        const xrefOffset = byteLen;
+        pushStr(`xref\n0 ${totalObjs + 1}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let id = 1; id <= totalObjs; id++) {
+          pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+        }
+
+        // Trailer
+        pushStr(
+          `trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\n` +
+          `startxref\n${xrefOffset}\n%%EOF`
+        );
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function canvasToBytes(canvas, format, quality = 0.92) {
         return new Promise((resolve, reject) => {
           const mime = format === 'png' ? 'image/png' : 'image/jpeg';
-          const quality = format === 'png' ? undefined : 0.95;
           canvas.toBlob((blob) => {
             if (!blob) return reject(new Error('이미지 인코딩 실패'));
             blob.arrayBuffer().then((buf) => resolve(new Uint8Array(buf))).catch(reject);
-          }, mime, quality);
+          }, mime, format === 'png' ? undefined : quality);
         });
       }
 
@@ -2369,124 +2842,218 @@
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
 
+      function resolveExportDpi() {
+        if (state.exportDpi === 'source') {
+          const eff = state.layout ? state.layout.effectiveDpi : 200;
+          return clamp(eff, 120, 350);
+        }
+        return parseInt(state.exportDpi, 10) || 300;
+      }
+
       /* ======================================================================
-         10. EXPORT ZIP & DIRECT PRINT FLOWS
+         11. EXPORT FLOWS (ZIP, 1:1 PDF, DIRECT PRINT)
          ====================================================================== */
       async function exportZip() {
-        if (!state.img || !state.layout) return;
+        if (!state.rawImg || !state.layout) return;
+        const activeTiles = getActiveTilesList();
+        if (activeTiles.length === 0) {
+          showToast('출력할 타일이 하나도 선택되지 않았습니다.');
+          return;
+        }
+
         const L = state.layout;
-        const dpi = parseInt(state.exportDpi, 10) || 200;
+        const dpi = resolveExportDpi();
         const ext = state.exportFormat === 'png' ? 'png' : 'jpg';
-        const totalSteps = L.totalPages + 2;
+        const totalSteps = activeTiles.length + 2;
 
         dom.progressModal.classList.add('open');
-        dom.progressTitle.textContent = 'ZIP 압축파일 생성 중...';
+        dom.progressTitle.textContent = `ZIP 압축파일 생성 중 (${dpi} DPI)...`;
         dom.progressBar.style.width = '0%';
         dom.progressPercent.textContent = '0%';
-        dom.progressStatus.textContent = '배치 안내도 생성 중...';
+        dom.progressStatus.textContent = '고해상도 원본 보정 처리 중...';
 
+        let fullSrc = null;
         try {
           await yieldFrame();
+          fullSrc = buildProcessedSourceCanvas(0);
           const entries = [];
 
           // 1. Assembly Guide
+          dom.progressStatus.textContent = '배치 안내도 생성 중...';
+          await yieldFrame();
           const guideCanvas = renderAssemblyGuideCanvas();
-          const guideBytes = await canvasToUint8Array(guideCanvas, 'png');
-          entries.push({ name: '00_assembly_guide.png', data: guideBytes });
+          entries.push({ name: '00_assembly_guide.png', data: await canvasToBytes(guideCanvas, 'png') });
           guideCanvas.width = 1; guideCanvas.height = 1;
 
-          // 2. Individual Tiles sequentially to keep UI responsive & memory low
-          let done = 1;
-          for (let r = 0; r < L.rows; r++) {
-            for (let c = 0; c < L.cols; c++) {
-              const pct = Math.round((done / totalSteps) * 100);
-              dom.progressBar.style.width = `${pct}%`;
-              dom.progressPercent.textContent = `${pct}%`;
-              dom.progressStatus.textContent = `타일 생성 중: R${r + 1}-C${c + 1} (${done}/${L.totalPages})`;
-              await yieldFrame();
+          // 2. Selected tiles
+          let step = 1;
+          for (const t of activeTiles) {
+            const pct = Math.round((step / totalSteps) * 100);
+            dom.progressBar.style.width = `${pct}%`;
+            dom.progressPercent.textContent = `${pct}%`;
+            dom.progressStatus.textContent = `타일 생성 중: R${t.r + 1}-C${t.c + 1} (${step}/${activeTiles.length})`;
+            await yieldFrame();
 
-              const tileCanvas = renderTileCanvas(r, c, dpi);
-              const bytes = await canvasToUint8Array(tileCanvas, state.exportFormat);
-              const fileName = `tile_R${r + 1}_C${c + 1}.${ext}`;
-              entries.push({ name: fileName, data: bytes });
-
-              // Free canvas memory immediately
-              tileCanvas.width = 1;
-              tileCanvas.height = 1;
-              done++;
-            }
+            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
+            const bytes = await canvasToBytes(tileCnv, state.exportFormat, 0.92);
+            entries.push({ name: `tile_R${t.r + 1}_C${t.c + 1}.${ext}`, data: bytes });
+            tileCnv.width = 1; tileCnv.height = 1;
+            step++;
           }
 
           dom.progressBar.style.width = '96%';
           dom.progressPercent.textContent = '96%';
-          dom.progressStatus.textContent = 'ZIP 파일 패키징 중...';
+          dom.progressStatus.textContent = 'ZIP 패키징 중...';
           await yieldFrame();
 
           const zipBlob = buildZipBlob(entries);
-          const safeBase = (state.imgName || 'poster').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'poster';
-          const zipName = `${safeBase}_${L.paperName}_${L.cols}x${L.rows}_${dpi}dpi.zip`;
+          const safeName = (state.imgName || 'poster').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'poster';
+          triggerDownload(zipBlob, `${safeName}_${L.paperName}_${L.cols}x${L.rows}_${dpi}dpi.zip`);
 
           dom.progressBar.style.width = '100%';
           dom.progressPercent.textContent = '100%';
-          dom.progressStatus.textContent = '완료! 다운로드를 시작합니다.';
-          await yieldFrame();
-
-          triggerDownload(zipBlob, zipName);
-          showToast(`ZIP 저장 완료! (총 ${L.totalPages}장 + 배치 안내도 포함)`);
+          showToast(`ZIP 저장 완료! (${activeTiles.length}장 + 배치 안내도)`);
         } catch (err) {
           console.error(err);
-          showToast('내보내기 중 오류가 발생했습니다. 해상도(DPI)를 낮춰 다시 시도해보세요.');
+          showToast('ZIP 생성 중 오류가 발생했습니다. 해상도를 150 DPI로 낮춰 시도해보세요.');
         } finally {
-          setTimeout(() => dom.progressModal.classList.remove('open'), 350);
+          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
+          setTimeout(() => dom.progressModal.classList.remove('open'), 320);
+        }
+      }
+
+      async function exportPdf() {
+        if (!state.rawImg || !state.layout) return;
+        const activeTiles = getActiveTilesList();
+        if (activeTiles.length === 0) {
+          showToast('출력할 타일이 하나도 선택되지 않았습니다.');
+          return;
+        }
+
+        const L = state.layout;
+        const dpi = resolveExportDpi();
+        const includeGuide = state.optPdfGuide;
+        const totalSteps = activeTiles.length + (includeGuide ? 2 : 1);
+
+        dom.progressModal.classList.add('open');
+        dom.progressTitle.textContent = `1:1 규격 PDF 생성 중 (${dpi} DPI)...`;
+        dom.progressBar.style.width = '0%';
+        dom.progressPercent.textContent = '0%';
+        dom.progressStatus.textContent = '고해상도 원본 보정 처리 중...';
+
+        let fullSrc = null;
+        try {
+          await yieldFrame();
+          fullSrc = buildProcessedSourceCanvas(0);
+          const pdfPages = [];
+          let step = 0;
+
+          if (includeGuide) {
+            step++;
+            dom.progressStatus.textContent = '1페이지 배치 안내도 생성 중...';
+            await yieldFrame();
+            const gW = L.paperW >= L.paperH ? 1400 : 1000;
+            const gH = Math.round(gW * (L.paperH / L.paperW));
+            const guideCnv = renderAssemblyGuideCanvas(gW, gH);
+            const gBytes = await canvasToBytes(guideCnv, 'jpg', 0.90);
+            pdfPages.push({
+              jpegBytes: gBytes,
+              pxW: guideCnv.width,
+              pxH: guideCnv.height,
+              widthMm: L.paperW,
+              heightMm: L.paperH
+            });
+            guideCnv.width = 1; guideCnv.height = 1;
+          }
+
+          for (const t of activeTiles) {
+            step++;
+            const pct = Math.round((step / totalSteps) * 100);
+            dom.progressBar.style.width = `${pct}%`;
+            dom.progressPercent.textContent = `${pct}%`;
+            dom.progressStatus.textContent = `PDF 페이지 렌더링: R${t.r + 1}-C${t.c + 1} (${step}/${totalSteps - 1})`;
+            await yieldFrame();
+
+            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
+            const jBytes = await canvasToBytes(tileCnv, 'jpg', 0.92);
+            pdfPages.push({
+              jpegBytes: jBytes,
+              pxW: tileCnv.width,
+              pxH: tileCnv.height,
+              widthMm: L.paperW,
+              heightMm: L.paperH
+            });
+            tileCnv.width = 1; tileCnv.height = 1;
+          }
+
+          dom.progressBar.style.width = '96%';
+          dom.progressPercent.textContent = '96%';
+          dom.progressStatus.textContent = 'PDF 바이너리 조립 중...';
+          await yieldFrame();
+
+          const pdfBlob = buildMultiPagePdfBlob(pdfPages);
+          const safeName = (state.imgName || 'poster').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'poster';
+          triggerDownload(pdfBlob, `${safeName}_${L.paperName}_${L.cols}x${L.rows}_1to1.pdf`);
+
+          dom.progressBar.style.width = '100%';
+          dom.progressPercent.textContent = '100%';
+          showToast(`1:1 PDF 저장 완료! (총 ${pdfPages.length}페이지, 실제 크기 인쇄 권장)`);
+        } catch (err) {
+          console.error(err);
+          showToast('PDF 생성 중 오류가 발생했습니다.');
+        } finally {
+          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
+          setTimeout(() => dom.progressModal.classList.remove('open'), 320);
         }
       }
 
       let activePrintUrls = [];
-
       async function directPrint() {
-        if (!state.img || !state.layout) return;
+        if (!state.rawImg || !state.layout) return;
+        const activeTiles = getActiveTilesList();
+        if (activeTiles.length === 0) {
+          showToast('인쇄할 타일이 하나도 선택되지 않았습니다.');
+          return;
+        }
+
         const L = state.layout;
-        // Cap print preview DPI at 200 for fast browser print dialog rendering
-        const dpi = Math.min(200, parseInt(state.exportDpi, 10) || 150);
+        const dpi = Math.min(200, resolveExportDpi());
 
         dom.progressModal.classList.add('open');
         dom.progressTitle.textContent = '인쇄용 페이지 준비 중...';
         dom.progressBar.style.width = '0%';
         dom.progressPercent.textContent = '0%';
 
-        // Revoke old URLs
         activePrintUrls.forEach((u) => URL.revokeObjectURL(u));
         activePrintUrls = [];
         dom.printArea.innerHTML = '';
-
-        // Inject exact @page dimensions
         dom.dynamicPrintStyle.textContent = `@page { size: ${L.paperW}mm ${L.paperH}mm; margin: 0; }`;
 
+        let fullSrc = null;
         try {
-          let count = 0;
-          for (let r = 0; r < L.rows; r++) {
-            for (let c = 0; c < L.cols; c++) {
-              count++;
-              const pct = Math.round((count / L.totalPages) * 100);
-              dom.progressBar.style.width = `${pct}%`;
-              dom.progressPercent.textContent = `${pct}%`;
-              dom.progressStatus.textContent = `페이지 준비 중 (${count}/${L.totalPages})`;
-              await yieldFrame();
+          await yieldFrame();
+          fullSrc = buildProcessedSourceCanvas(0);
+          let idx = 0;
+          for (const t of activeTiles) {
+            idx++;
+            const pct = Math.round((idx / activeTiles.length) * 100);
+            dom.progressBar.style.width = `${pct}%`;
+            dom.progressPercent.textContent = `${pct}%`;
+            dom.progressStatus.textContent = `인쇄 페이지 준비 중 (${idx}/${activeTiles.length})`;
+            await yieldFrame();
 
-              const tileCanvas = renderTileCanvas(r, c, dpi);
-              const blob = await new Promise((res) => tileCanvas.toBlob(res, 'image/jpeg', 0.94));
-              tileCanvas.width = 1; tileCanvas.height = 1;
+            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
+            const blob = await new Promise((res) => tileCnv.toBlob(res, 'image/jpeg', 0.93));
+            tileCnv.width = 1; tileCnv.height = 1;
 
-              const url = URL.createObjectURL(blob);
-              activePrintUrls.push(url);
-
-              const pageDiv = document.createElement('div');
-              pageDiv.className = 'print-page';
-              const img = document.createElement('img');
-              img.src = url;
-              pageDiv.appendChild(img);
-              dom.printArea.appendChild(pageDiv);
-            }
+            const url = URL.createObjectURL(blob);
+            activePrintUrls.push(url);
+            const div = document.createElement('div');
+            div.className = 'print-page';
+            const img = document.createElement('img');
+            img.src = url;
+            div.appendChild(img);
+            dom.printArea.appendChild(div);
           }
 
           dom.progressModal.classList.remove('open');
@@ -2495,25 +3062,152 @@
           console.error(err);
           dom.progressModal.classList.remove('open');
           showToast('인쇄 준비 중 오류가 발생했습니다.');
+        } finally {
+          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
         }
       }
 
       /* ======================================================================
-         11. TILE INSPECTOR MODAL
+         12. INTERACTIVE FREE CROP MODAL
+         ====================================================================== */
+      const cropUI = {
+        rect: { x: 0, y: 0, w: 1, h: 1 },
+        aspect: null, // null = free, or number (w/h in image pixel space)
+        imgBox: { x: 0, y: 0, w: 1, h: 1 },
+        dragMode: null, // 'move' | 'nw' | 'ne' | 'sw' | 'se' | 'n' | 's' | 'w' | 'e'
+        startPt: null,
+        startRect: null
+      };
+
+      function openCropModal() {
+        if (!state.rawImg) return;
+        cropUI.rect = { ...state.crop };
+        cropUI.aspect = null;
+        dom.cropRatioPills.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p.dataset.ratio === 'free'));
+        dom.cropModal.classList.add('open');
+        requestAnimationFrame(renderCropCanvas);
+      }
+
+      function renderCropCanvas() {
+        if (!state.rawImg) return;
+        const cnv = dom.cropCanvas;
+        const nw = state.rawImg.naturalWidth;
+        const nh = state.rawImg.naturalHeight;
+        const maxW = Math.min(680, window.innerWidth - 72);
+        const maxH = Math.min(440, window.innerHeight * 0.54);
+        const sc = Math.min(maxW / nw, maxH / nh);
+        const w = Math.max(120, Math.round(nw * sc));
+        const h = Math.max(120, Math.round(nh * sc));
+
+        if (cnv.width !== w || cnv.height !== h) { cnv.width = w; cnv.height = h; }
+        cropUI.imgBox = { x: 0, y: 0, w, h };
+
+        const ctx = cnv.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(state.rawImg, 0, 0, w, h);
+
+        const rx = cropUI.rect.x * w;
+        const ry = cropUI.rect.y * h;
+        const rw = cropUI.rect.w * w;
+        const rh = cropUI.rect.h * h;
+
+        // Dim outside crop
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.62)';
+        ctx.fillRect(0, 0, w, ry);
+        ctx.fillRect(0, ry + rh, w, h - (ry + rh));
+        ctx.fillRect(0, ry, rx, rh);
+        ctx.fillRect(rx + rw, ry, w - (rx + rw), rh);
+
+        // Rule of thirds grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(rx + rw / 3, ry); ctx.lineTo(rx + rw / 3, ry + rh);
+        ctx.moveTo(rx + (2 * rw) / 3, ry); ctx.lineTo(rx + (2 * rw) / 3, ry + rh);
+        ctx.moveTo(rx, ry + rh / 3); ctx.lineTo(rx + rw, ry + rh / 3);
+        ctx.moveTo(rx, ry + (2 * rh) / 3); ctx.lineTo(rx + rw, ry + (2 * rh) / 3);
+        ctx.stroke();
+
+        // Border
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rx, ry, rw, rh);
+
+        // 8 Handles
+        const handles = [
+          [rx, ry], [rx + rw / 2, ry], [rx + rw, ry],
+          [rx, ry + rh / 2], [rx + rw, ry + rh / 2],
+          [rx, ry + rh], [rx + rw / 2, ry + rh], [rx + rw, ry + rh]
+        ];
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#4f46e5';
+        ctx.lineWidth = 2;
+        for (const [hx, hy] of handles) {
+          ctx.fillRect(hx - 5, hy - 5, 10, 10);
+          ctx.strokeRect(hx - 5, hy - 5, 10, 10);
+        }
+
+        const pxW = Math.round(cropUI.rect.w * nw);
+        const pxH = Math.round(cropUI.rect.h * nh);
+        dom.cropDimsLabel.textContent = `${pxW} × ${pxH} px`;
+      }
+
+      function getCropHit(x, y) {
+        const { w, h } = cropUI.imgBox;
+        const rx = cropUI.rect.x * w, ry = cropUI.rect.y * h;
+        const rw = cropUI.rect.w * w, rh = cropUI.rect.h * h;
+        const tol = 14;
+        const near = (a, b) => Math.abs(a - b) <= tol;
+
+        if (near(x, rx) && near(y, ry)) return 'nw';
+        if (near(x, rx + rw) && near(y, ry)) return 'ne';
+        if (near(x, rx) && near(y, ry + rh)) return 'sw';
+        if (near(x, rx + rw) && near(y, ry + rh)) return 'se';
+        if (near(y, ry) && x > rx && x < rx + rw) return 'n';
+        if (near(y, ry + rh) && x > rx && x < rx + rw) return 's';
+        if (near(x, rx) && y > ry && y < ry + rh) return 'w';
+        if (near(x, rx + rw) && y > ry && y < ry + rh) return 'e';
+        if (x >= rx && x <= rx + rw && y >= ry && y <= ry + rh) return 'move';
+        return null;
+      }
+
+      function applyCropAspect(ratio) {
+        cropUI.aspect = ratio;
+        if (!ratio || !state.rawImg) return;
+        const imgRatio = state.rawImg.naturalWidth / state.rawImg.naturalHeight;
+        // normalized aspect = ratio / imgRatio
+        const normAspect = ratio / imgRatio;
+        const cx = cropUI.rect.x + cropUI.rect.w / 2;
+        const cy = cropUI.rect.y + cropUI.rect.h / 2;
+        let nw = cropUI.rect.w;
+        let nh = nw / normAspect;
+        if (nh > 1) { nh = 1; nw = nh * normAspect; }
+        if (nw > 1) { nw = 1; nh = nw / normAspect; }
+        cropUI.rect.w = clamp(nw, 0.05, 1);
+        cropUI.rect.h = clamp(nh, 0.05, 1);
+        cropUI.rect.x = clamp(cx - cropUI.rect.w / 2, 0, 1 - cropUI.rect.w);
+        cropUI.rect.y = clamp(cy - cropUI.rect.h / 2, 0, 1 - cropUI.rect.h);
+        renderCropCanvas();
+      }
+
+      /* ======================================================================
+         13. TILE INSPECTOR MODAL
          ====================================================================== */
       function openTileModal(tileIndex) {
-        if (!state.img || !state.layout) return;
+        if (!state.rawImg || !state.layout) return;
         const L = state.layout;
         const idx = clamp(tileIndex, 0, L.totalPages - 1);
         state.inspectTileIndex = idx;
-
         const r = Math.floor(idx / L.cols);
         const c = idx % L.cols;
 
-        dom.tileModalTitle.textContent = `낱장 미리보기 — R${r + 1}-C${c + 1} (${idx + 1} / ${L.totalPages}페이지)`;
-        dom.tileModalInfo.textContent = `용지: ${L.paperName} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm) · 프린터 여백 ${L.margin}mm · 겹침 ${L.overlap}mm`;
+        dom.tileModalTitle.textContent = `낱장 상세 보기 — R${r + 1}-C${c + 1} (${idx + 1}/${L.totalPages})`;
+        dom.tileModalInfo.textContent = `용지: ${L.paperName} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm) · 여백 ${L.margin}mm · 겹침 ${L.overlap}mm`;
 
-        const rendered = renderTileCanvas(r, c, 110);
+        const skipped = isTileSkipped(r, c);
+        dom.btnToggleTileModal.textContent = skipped ? '이 페이지 포함하기' : '이 페이지 제외하기';
+
+        const rendered = renderTileCanvas(r, c, 120, state.previewSourceCanvas);
         dom.tileModalCanvas.width = rendered.width;
         dom.tileModalCanvas.height = rendered.height;
         dom.tileModalCanvas.getContext('2d').drawImage(rendered, 0, 0);
@@ -2525,29 +3219,27 @@
       }
 
       async function downloadSingleTile() {
-        if (!state.img || !state.layout) return;
+        if (!state.rawImg || !state.layout) return;
         const L = state.layout;
         const idx = state.inspectTileIndex;
         const r = Math.floor(idx / L.cols);
         const c = idx % L.cols;
-        const dpi = parseInt(state.exportDpi, 10) || 200;
-        const ext = state.exportFormat === 'png' ? 'png' : 'jpg';
-
-        const tileCanvas = renderTileCanvas(r, c, dpi);
-        const mime = state.exportFormat === 'png' ? 'image/png' : 'image/jpeg';
-        const blob = await new Promise((res) => tileCanvas.toBlob(res, mime, 0.95));
-        tileCanvas.width = 1; tileCanvas.height = 1;
-
-        triggerDownload(blob, `tile_R${r + 1}_C${c + 1}_${L.paperName}_${dpi}dpi.${ext}`);
-        showToast(`R${r + 1}-C${c + 1} 개별 페이지가 저장되었습니다.`);
+        const dpi = resolveExportDpi();
+        const fullSrc = buildProcessedSourceCanvas(0);
+        const tileCnv = renderTileCanvas(r, c, dpi, fullSrc);
+        const blob = await new Promise((res) => tileCnv.toBlob(res, 'image/png'));
+        tileCnv.width = 1; tileCnv.height = 1;
+        fullSrc.width = 1; fullSrc.height = 1;
+        triggerDownload(blob, `tile_R${r + 1}_C${c + 1}_${L.paperName}_${dpi}dpi.png`);
+        showToast(`R${r + 1}-C${c + 1} 개별 PNG 저장 완료`);
       }
 
       /* ======================================================================
-         12. IMAGE LOADING & SAMPLE GENERATOR
+         14. IMAGE LOADING & PROCEDURAL SAMPLE POSTER
          ====================================================================== */
       function loadImageFromFile(file) {
         if (!file || !file.type.startsWith('image/')) {
-          showToast('지원되는 이미지 파일(PNG, JPG, WEBP 등)을 선택해주세요.');
+          showToast('PNG, JPG, WEBP 등 지원되는 이미지 파일을 선택해주세요.');
           return;
         }
         const url = URL.createObjectURL(file);
@@ -2564,122 +3256,114 @@
       }
 
       function applyLoadedImage(img, name) {
-        state.img = img;
+        state.rawImg = img;
         state.imgName = name || 'poster';
-        state.rotation = 0;
+        state.crop = { x: 0, y: 0, w: 1, h: 1 };
+        state.rotation90 = 0;
+        state.fineRotation = 0;
         state.flipH = false;
         state.flipV = false;
         state.zoom = 100;
         state.panX = 0;
         state.panY = 0;
+        state.excludedTiles.clear();
+
+        dom.fineRotRange.value = 0;
+        dom.fineRotNum.value = 0;
         dom.zoomRange.value = 100;
         dom.zoomVal.textContent = '100%';
 
         dom.emptyState.classList.add('hidden');
         dom.stageHint.style.display = 'block';
+        dom.btnOpenCrop.disabled = false;
         dom.btnExportZip.disabled = false;
+        dom.btnExportPdf.disabled = false;
         dom.btnDirectPrint.disabled = false;
 
         dom.fileNameLabel.textContent = state.imgName;
         dom.fileMetaLabel.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · 클릭하여 변경`;
 
-        renderPreview();
+        rebuildPreviewSource(true);
         showToast(`이미지 로드 완료 (${img.naturalWidth}×${img.naturalHeight}px)`);
       }
 
       function generateSamplePoster() {
         const c = document.createElement('canvas');
-        c.width = 2400;
-        c.height = 1600;
+        c.width = 2700;
+        c.height = 1800;
         const ctx = c.getContext('2d');
 
-        // Rich modern architectural/geometric poster graphic
+        // Rich modern geometric & architectural poster
         const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
         grad.addColorStop(0, '#0f172a');
-        grad.addColorStop(0.5, '#1e3a8a');
-        grad.addColorStop(1, '#0e7490');
+        grad.addColorStop(0.5, '#312e81');
+        grad.addColorStop(1, '#065f46');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, c.width, c.height);
 
-        // Decorative geometric circles & sun
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.88)';
-        ctx.beginPath();
-        ctx.arc(1780, 460, 260, 0, Math.PI * 2);
-        ctx.fill();
+        // Sun & arcs
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath(); ctx.arc(2040, 510, 290, 0, Math.PI * 2); ctx.fill();
 
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-        ctx.beginPath();
-        ctx.arc(540, 1120, 480, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = 'rgba(99, 102, 241, 0.32)';
+        ctx.beginPath(); ctx.arc(620, 1260, 560, 0, Math.PI * 2); ctx.fill();
 
-        // Mountain layers
+        // Layered mountains
         ctx.fillStyle = '#1e293b';
         ctx.beginPath();
-        ctx.moveTo(0, 1280);
-        ctx.lineTo(620, 740);
-        ctx.lineTo(1180, 1120);
-        ctx.lineTo(1720, 660);
-        ctx.lineTo(2400, 1180);
-        ctx.lineTo(2400, 1600);
-        ctx.lineTo(0, 1600);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(0, 1440); ctx.lineTo(680, 820); ctx.lineTo(1320, 1260);
+        ctx.lineTo(1920, 740); ctx.lineTo(2700, 1320); ctx.lineTo(2700, 1800); ctx.lineTo(0, 1800);
+        ctx.closePath(); ctx.fill();
 
         ctx.fillStyle = '#0f172a';
         ctx.beginPath();
-        ctx.moveTo(0, 1400);
-        ctx.lineTo(480, 1020);
-        ctx.lineTo(1050, 1340);
-        ctx.lineTo(1560, 960);
-        ctx.lineTo(2120, 1320);
-        ctx.lineTo(2400, 1180);
-        ctx.lineTo(2400, 1600);
-        ctx.lineTo(0, 1600);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(0, 1580); ctx.lineTo(540, 1140); ctx.lineTo(1180, 1500);
+        ctx.lineTo(1760, 1080); ctx.lineTo(2380, 1490); ctx.lineTo(2700, 1340);
+        ctx.lineTo(2700, 1800); ctx.lineTo(0, 1800);
+        ctx.closePath(); ctx.fill();
 
-        // Crisp Poster Frame & Typography
-        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-        ctx.lineWidth = 8;
-        ctx.strokeRect(80, 80, c.width - 160, c.height - 160);
+        // Crisp border & typography
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(90, 90, c.width - 180, c.height - 180);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 132px sans-serif';
-        ctx.fillText('POSTERSPLIT PRO', 160, 310);
+        ctx.font = '800 148px sans-serif';
+        ctx.fillText('POSTERSPLIT PRO', 180, 350);
 
-        ctx.fillStyle = '#93c5fd';
-        ctx.font = '600 48px sans-serif';
-        ctx.fillText('HIGH-PRECISION MULTI-PAGE POSTER PRINTING STUDIO', 165, 390);
+        ctx.fillStyle = '#a5b4fc';
+        ctx.font = '600 52px sans-serif';
+        ctx.fillText('V2.0 PRECISION MULTI-PAGE PRINT STUDIO', 185, 435);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        ctx.font = '500 36px monospace';
-        ctx.fillText('SAMPLE ARTWORK · 2400 × 1600 PX (3:2 LANDSCAPE)', 165, 1465);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '600 38px monospace';
+        ctx.fillText('2700 × 1800 PX · 3:2 HIGH-RESOLUTION SAMPLE', 185, 1640);
 
         const img = new Image();
-        img.onload = () => applyLoadedImage(img, 'sample_poster_3x2');
+        img.onload = () => applyLoadedImage(img, 'sample_poster_v2');
         img.src = c.toDataURL('image/png');
       }
 
       /* ======================================================================
-         13. INTERACTIVE CANVAS PAN & TILE CLICK
+         15. CANVAS INTERACTIONS (Pan, Tile Checkbox, Tile Zoom)
          ====================================================================== */
-      let isDragging = false;
-      let dragMoved = false;
-      let dragStartX = 0;
-      let dragStartY = 0;
-      let startPanX = 0;
-      let startPanY = 0;
+      let isDragging = false, dragMoved = false;
+      let dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
 
-      function getCanvasPoint(e) {
-        const rect = dom.previewCanvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
+      function getCanvasPt(e, canvasEl) {
+        const rect = canvasEl.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : (e.changedTouches ? e.changedTouches[0].clientX : e.clientX);
+        const cy = e.touches ? e.touches[0].clientY : (e.changedTouches ? e.changedTouches[0].clientY : e.clientY);
+        return { x: cx - rect.left, y: cy - rect.top };
       }
 
-      function onPointerDown(e) {
-        if (!state.img || !state.previewTransform) return;
-        const pt = getCanvasPoint(e);
+      function hitRect(x, y, box) {
+        return x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
+      }
+
+      function onPreviewDown(e) {
+        if (!state.rawImg || !state.previewTransform) return;
+        const pt = getCanvasPt(e, dom.previewCanvas);
         isDragging = true;
         dragMoved = false;
         dragStartX = pt.x;
@@ -2689,9 +3373,23 @@
         dom.previewCanvas.classList.add('dragging');
       }
 
-      function onPointerMove(e) {
-        if (!isDragging || !state.previewTransform) return;
-        const pt = getCanvasPoint(e);
+      function onPreviewMove(e) {
+        if (!state.previewTransform) return;
+        const pt = getCanvasPt(e, dom.previewCanvas);
+
+        if (!isDragging) {
+          // Hover cursor feedback over tile buttons
+          let overBtn = false;
+          for (const t of state.previewTransform.tiles) {
+            if (hitRect(pt.x, pt.y, t.checkBox) || hitRect(pt.x, pt.y, t.zoomBox)) {
+              overBtn = true;
+              break;
+            }
+          }
+          dom.previewCanvas.classList.toggle('pointer', overBtn);
+          return;
+        }
+
         const dx = pt.x - dragStartX;
         const dy = pt.y - dragStartY;
         if (Math.hypot(dx, dy) > 4) dragMoved = true;
@@ -2701,33 +3399,40 @@
         renderPreview();
       }
 
-      function onPointerUp(e) {
+      function onPreviewUp(e) {
         if (!isDragging) return;
         isDragging = false;
         dom.previewCanvas.classList.remove('dragging');
 
-        if (!dragMoved && state.previewTransform) {
-          // Determine clicked tile
-          const rect = dom.previewCanvas.getBoundingClientRect();
-          const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
-          const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
-          const x = clientX - rect.left;
-          const y = clientY - rect.top;
+        if (dragMoved) {
+          scheduleBlankDetection();
+          return;
+        }
 
-          for (const t of state.previewTransform.tiles) {
-            if (x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h) {
-              openTileModal(t.index);
-              break;
+        if (!state.previewTransform) return;
+        const pt = getCanvasPt(e, dom.previewCanvas);
+        for (const t of state.previewTransform.tiles) {
+          if (hitRect(pt.x, pt.y, t.checkBox)) {
+            if (state.excludedTiles.has(t.key)) {
+              state.excludedTiles.delete(t.key);
+            } else {
+              state.excludedTiles.add(t.key);
             }
+            updateStatusUI();
+            renderPreview(false);
+            return;
+          }
+          if (hitRect(pt.x, pt.y, t.zoomBox)) {
+            openTileModal(t.index);
+            return;
           }
         }
       }
 
       /* ======================================================================
-         14. EVENT LISTENERS & UI BINDING
+         16. EVENT BINDINGS
          ====================================================================== */
       function setupEvents() {
-        // File pickers
         const openPicker = () => dom.fileInput.click();
         dom.sidebarDropZone.addEventListener('click', openPicker);
         dom.btnEmptySelect.addEventListener('click', openPicker);
@@ -2740,20 +3445,19 @@
           }
         });
 
-        // Sample image buttons
         dom.btnLoadSample.addEventListener('click', generateSamplePoster);
         dom.btnEmptySample.addEventListener('click', generateSamplePoster);
 
-        // Drag & Drop on whole window
-        ['dragenter', 'dragover'].forEach((evt) => {
-          window.addEventListener(evt, (e) => {
+        // Global Drag & Drop
+        ['dragenter', 'dragover'].forEach((ev) => {
+          window.addEventListener(ev, (e) => {
             e.preventDefault();
             dom.sidebarDropZone.classList.add('dragover');
             dom.emptyState.classList.add('dragover');
           });
         });
-        ['dragleave', 'drop'].forEach((evt) => {
-          window.addEventListener(evt, (e) => {
+        ['dragleave', 'drop'].forEach((ev) => {
+          window.addEventListener(ev, (e) => {
             e.preventDefault();
             dom.sidebarDropZone.classList.remove('dragover');
             dom.emptyState.classList.remove('dragover');
@@ -2764,245 +3468,362 @@
           if (files && files[0]) loadImageFromFile(files[0]);
         });
 
-        // Ctrl+V Clipboard Paste
+        // Clipboard Paste
         window.addEventListener('paste', (e) => {
           const items = e.clipboardData && e.clipboardData.items;
           if (!items) return;
           for (const item of items) {
             if (item.type.startsWith('image/')) {
-              const file = item.getAsFile();
-              if (file) loadImageFromFile(file);
+              const f = item.getAsFile();
+              if (f) loadImageFromFile(f);
               break;
             }
           }
         });
 
-        // Transform buttons
-        dom.btnRotLeft.addEventListener('click', () => {
-          state.rotation = (state.rotation + 270) % 360;
-          renderPreview();
+        // Transform controls
+        const onGeomChange = () => { renderPreview(); scheduleBlankDetection(); };
+
+        dom.btnRotLeft.addEventListener('click', () => { state.rotation90 = (state.rotation90 + 270) % 360; onGeomChange(); });
+        dom.btnRotRight.addEventListener('click', () => { state.rotation90 = (state.rotation90 + 90) % 360; onGeomChange(); });
+        dom.btnFlipH.addEventListener('click', () => { state.flipH = !state.flipH; onGeomChange(); });
+        dom.btnFlipV.addEventListener('click', () => { state.flipV = !state.flipV; onGeomChange(); });
+
+        dom.fineRotRange.addEventListener('input', (e) => {
+          state.fineRotation = parseFloat(e.target.value) || 0;
+          dom.fineRotNum.value = state.fineRotation;
+          onGeomChange();
         });
-        dom.btnRotRight.addEventListener('click', () => {
-          state.rotation = (state.rotation + 90) % 360;
-          renderPreview();
+        dom.fineRotNum.addEventListener('input', (e) => {
+          state.fineRotation = clamp(parseFloat(e.target.value) || 0, -45, 45);
+          dom.fineRotRange.value = state.fineRotation;
+          onGeomChange();
         });
-        dom.btnFlipH.addEventListener('click', () => {
-          state.flipH = !state.flipH;
-          renderPreview();
+        dom.btnResetFineRot.addEventListener('click', () => {
+          state.fineRotation = 0;
+          dom.fineRotRange.value = 0;
+          dom.fineRotNum.value = 0;
+          onGeomChange();
         });
-        dom.btnFlipV.addEventListener('click', () => {
-          state.flipV = !state.flipV;
-          renderPreview();
-        });
+
         dom.btnResetTransform.addEventListener('click', () => {
-          state.rotation = 0;
-          state.flipH = false;
-          state.flipV = false;
-          state.zoom = 100;
-          state.panX = 0;
-          state.panY = 0;
-          dom.zoomRange.value = 100;
-          dom.zoomVal.textContent = '100%';
-          renderPreview();
+          state.rotation90 = 0; state.fineRotation = 0;
+          state.flipH = false; state.flipV = false;
+          state.zoom = 100; state.panX = 0; state.panY = 0;
+          dom.fineRotRange.value = 0; dom.fineRotNum.value = 0;
+          dom.zoomRange.value = 100; dom.zoomVal.textContent = '100%';
+          onGeomChange();
         });
 
         dom.zoomRange.addEventListener('input', (e) => {
           state.zoom = parseInt(e.target.value, 10);
           dom.zoomVal.textContent = `${state.zoom}%`;
-          renderPreview();
+          onGeomChange();
         });
-        dom.btnCenterImg.addEventListener('click', () => {
-          state.panX = 0;
-          state.panY = 0;
-          renderPreview();
-        });
+        dom.btnCenterImg.addEventListener('click', () => { state.panX = 0; state.panY = 0; onGeomChange(); });
         dom.btnFitImg.addEventListener('click', () => {
-          state.zoom = 100;
-          state.panX = 0;
-          state.panY = 0;
-          dom.zoomRange.value = 100;
-          dom.zoomVal.textContent = '100%';
-          renderPreview();
+          state.zoom = 100; state.panX = 0; state.panY = 0;
+          dom.zoomRange.value = 100; dom.zoomVal.textContent = '100%';
+          onGeomChange();
         });
+
+        // Crop Modal Events
+        dom.btnOpenCrop.addEventListener('click', openCropModal);
+        dom.btnCloseCropModal.addEventListener('click', () => dom.cropModal.classList.remove('open'));
+        dom.btnCancelCrop.addEventListener('click', () => dom.cropModal.classList.remove('open'));
+        dom.btnResetCrop.addEventListener('click', () => {
+          cropUI.rect = { x: 0, y: 0, w: 1, h: 1 };
+          cropUI.aspect = null;
+          dom.cropRatioPills.querySelectorAll('.pill').forEach((p) => p.classList.toggle('active', p.dataset.ratio === 'free'));
+          renderCropCanvas();
+        });
+        dom.btnApplyCrop.addEventListener('click', () => {
+          state.crop = { ...cropUI.rect };
+          dom.cropModal.classList.remove('open');
+          const { w, h } = getCroppedSourceDims();
+          dom.fileMetaLabel.textContent = `${w} × ${h} px (크롭 적용됨) · 클릭하여 변경`;
+          rebuildPreviewSource(true);
+          showToast(`크롭 적용 완료 (${w}×${h}px)`);
+        });
+
+        dom.cropRatioPills.addEventListener('click', (e) => {
+          const pill = e.target.closest('.pill');
+          if (!pill) return;
+          dom.cropRatioPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const r = pill.dataset.ratio === 'free' ? null : parseFloat(pill.dataset.ratio);
+          applyCropAspect(r);
+        });
+
+        const onCropDown = (e) => {
+          const pt = getCanvasPt(e, dom.cropCanvas);
+          const hit = getCropHit(pt.x, pt.y);
+          if (!hit) return;
+          cropUI.dragMode = hit;
+          cropUI.startPt = pt;
+          cropUI.startRect = { ...cropUI.rect };
+        };
+        const onCropMove = (e) => {
+          if (!cropUI.dragMode) return;
+          const pt = getCanvasPt(e, dom.cropCanvas);
+          const { w, h } = cropUI.imgBox;
+          const dx = (pt.x - cropUI.startPt.x) / w;
+          const dy = (pt.y - cropUI.startPt.y) / h;
+          const sr = cropUI.startRect;
+          let { x, y, w: rw, h: rh } = sr;
+          const minS = 0.05;
+
+          if (cropUI.dragMode === 'move') {
+            x = clamp(sr.x + dx, 0, 1 - sr.w);
+            y = clamp(sr.y + dy, 0, 1 - sr.h);
+          } else {
+            let x1 = sr.x, y1 = sr.y, x2 = sr.x + sr.w, y2 = sr.y + sr.h;
+            if (cropUI.dragMode.includes('w')) x1 = clamp(sr.x + dx, 0, x2 - minS);
+            if (cropUI.dragMode.includes('e')) x2 = clamp(sr.x + sr.w + dx, x1 + minS, 1);
+            if (cropUI.dragMode.includes('n')) y1 = clamp(sr.y + dy, 0, y2 - minS);
+            if (cropUI.dragMode.includes('s')) y2 = clamp(sr.y + sr.h + dy, y1 + minS, 1);
+            x = x1; y = y1; rw = x2 - x1; rh = y2 - y1;
+
+            if (cropUI.aspect && state.rawImg) {
+              const normAspect = cropUI.aspect / (state.rawImg.naturalWidth / state.rawImg.naturalHeight);
+              rh = rw / normAspect;
+              if (y + rh > 1) { rh = 1 - y; rw = rh * normAspect; }
+              if (x + rw > 1) { rw = 1 - x; rh = rw / normAspect; }
+            }
+          }
+          cropUI.rect = { x, y, w: rw, h: rh };
+          renderCropCanvas();
+        };
+        const onCropUp = () => { cropUI.dragMode = null; };
+
+        dom.cropCanvas.addEventListener('mousedown', onCropDown);
+        window.addEventListener('mousemove', onCropMove);
+        window.addEventListener('mouseup', onCropUp);
+        dom.cropCanvas.addEventListener('touchstart', onCropDown, { passive: true });
+        window.addEventListener('touchmove', onCropMove, { passive: true });
+        window.addEventListener('touchend', onCropUp);
 
         // Paper & Orientation
         dom.paperSelect.addEventListener('change', (e) => {
           state.paperKey = e.target.value;
           dom.customPaperRow.style.display = state.paperKey === 'Custom' ? 'grid' : 'none';
-          renderPreview();
+          onGeomChange();
         });
-        dom.customPaperW.addEventListener('input', (e) => {
-          state.customW = parseFloat(e.target.value) || 210;
-          renderPreview();
-        });
-        dom.customPaperH.addEventListener('input', (e) => {
-          state.customH = parseFloat(e.target.value) || 297;
-          renderPreview();
-        });
-
+        dom.customPaperW.addEventListener('input', (e) => { state.customW = parseFloat(e.target.value) || 210; onGeomChange(); });
+        dom.customPaperH.addEventListener('input', (e) => { state.customH = parseFloat(e.target.value) || 297; onGeomChange(); });
         dom.orientSeg.addEventListener('click', (e) => {
           const btn = e.target.closest('.seg-btn');
           if (!btn) return;
           dom.orientSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.orientation = btn.dataset.val;
-          renderPreview();
+          onGeomChange();
         });
 
-        // Split Mode Tabs
+        // Split Modes
         dom.splitModeSeg.addEventListener('click', (e) => {
           const btn = e.target.closest('.seg-btn');
           if (!btn) return;
           dom.splitModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.splitMode = btn.dataset.mode;
-
           dom.panelAxis.style.display = state.splitMode === 'axis' ? 'flex' : 'none';
           dom.panelGrid.style.display = state.splitMode === 'grid' ? 'flex' : 'none';
           dom.panelSize.style.display = state.splitMode === 'size' ? 'flex' : 'none';
-          renderPreview();
+          onGeomChange();
         });
 
-        // Mode B: Axis controls
         dom.axisType.addEventListener('change', (e) => {
           state.axisType = e.target.value;
           dom.axisCountLabel.textContent = state.axisType === 'total' ? '총 목표 장수' : '기준 장수';
-          renderPreview();
+          onGeomChange();
         });
         dom.axisCount.addEventListener('input', (e) => {
           state.axisCount = parseInt(e.target.value, 10) || 1;
           dom.axisQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          renderPreview();
+          onGeomChange();
         });
         dom.axisQuickPills.addEventListener('click', (e) => {
-          const pill = e.target.closest('.pill');
-          if (!pill) return;
-          dom.axisQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          state.axisType = pill.dataset.axis;
-          state.axisCount = parseInt(pill.dataset.n, 10);
+          const p = e.target.closest('.pill');
+          if (!p) return;
+          dom.axisQuickPills.querySelectorAll('.pill').forEach((el) => el.classList.remove('active'));
+          p.classList.add('active');
+          state.axisType = p.dataset.axis;
+          state.axisCount = parseInt(p.dataset.n, 10);
           dom.axisType.value = state.axisType;
           dom.axisCount.value = state.axisCount;
           dom.axisCountLabel.textContent = state.axisType === 'total' ? '총 목표 장수' : '기준 장수';
-          renderPreview();
+          onGeomChange();
         });
 
-        // Mode A: Grid controls
-        dom.gridCols.addEventListener('input', (e) => {
-          state.gridCols = parseInt(e.target.value, 10) || 1;
-          dom.gridQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          renderPreview();
-        });
-        dom.gridRows.addEventListener('input', (e) => {
-          state.gridRows = parseInt(e.target.value, 10) || 1;
-          dom.gridQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          renderPreview();
-        });
+        dom.gridCols.addEventListener('input', (e) => { state.gridCols = parseInt(e.target.value, 10) || 1; onGeomChange(); });
+        dom.gridRows.addEventListener('input', (e) => { state.gridRows = parseInt(e.target.value, 10) || 1; onGeomChange(); });
         dom.gridQuickPills.addEventListener('click', (e) => {
-          const pill = e.target.closest('.pill');
-          if (!pill) return;
-          dom.gridQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          state.gridCols = parseInt(pill.dataset.c, 10);
-          state.gridRows = parseInt(pill.dataset.r, 10);
+          const p = e.target.closest('.pill');
+          if (!p) return;
+          dom.gridQuickPills.querySelectorAll('.pill').forEach((el) => el.classList.remove('active'));
+          p.classList.add('active');
+          state.gridCols = parseInt(p.dataset.c, 10);
+          state.gridRows = parseInt(p.dataset.r, 10);
           dom.gridCols.value = state.gridCols;
           dom.gridRows.value = state.gridRows;
-          renderPreview();
+          onGeomChange();
         });
 
-        // Mode C: Target Size controls
-        dom.sizeBasis.addEventListener('change', (e) => {
-          state.sizeBasis = e.target.value;
-          renderPreview();
-        });
-        dom.targetCm.addEventListener('input', (e) => {
-          state.targetCm = parseFloat(e.target.value) || 60;
-          dom.sizeQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          renderPreview();
-        });
+        dom.sizeBasis.addEventListener('change', (e) => { state.sizeBasis = e.target.value; onGeomChange(); });
+        dom.targetCm.addEventListener('input', (e) => { state.targetCm = parseFloat(e.target.value) || 60; onGeomChange(); });
         dom.sizeQuickPills.addEventListener('click', (e) => {
-          const pill = e.target.closest('.pill');
-          if (!pill) return;
-          dom.sizeQuickPills.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          state.targetCm = parseFloat(pill.dataset.cm);
+          const p = e.target.closest('.pill');
+          if (!p) return;
+          dom.sizeQuickPills.querySelectorAll('.pill').forEach((el) => el.classList.remove('active'));
+          p.classList.add('active');
+          state.targetCm = parseFloat(p.dataset.cm);
           dom.targetCm.value = state.targetCm;
-          renderPreview();
+          onGeomChange();
         });
 
-        // Fit & Background
         dom.fitModeSeg.addEventListener('click', (e) => {
           const btn = e.target.closest('.seg-btn');
           if (!btn) return;
           dom.fitModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.fitMode = btn.dataset.fit;
-          state.panX = 0;
-          state.panY = 0;
-          renderPreview();
+          state.panX = 0; state.panY = 0;
+          onGeomChange();
         });
         dom.bgColorPicker.addEventListener('input', (e) => {
           state.bgColor = e.target.value;
           dom.bgColorHex.textContent = state.bgColor.toUpperCase();
-          renderPreview();
+          onGeomChange();
         });
 
-        // Print Margins & Guides
-        dom.marginRange.addEventListener('input', (e) => {
-          state.margin = parseInt(e.target.value, 10);
-          dom.marginVal.textContent = `${state.margin} mm`;
-          renderPreview();
-        });
-        dom.overlapRange.addEventListener('input', (e) => {
-          state.overlap = parseInt(e.target.value, 10);
-          dom.overlapVal.textContent = `${state.overlap} mm`;
-          renderPreview();
-        });
-        dom.optCropMarks.addEventListener('change', (e) => { state.optCropMarks = e.target.checked; });
-        dom.optOverlapLines.addEventListener('change', (e) => { state.optOverlapLines = e.target.checked; });
+        // Print Guides & Tile Selection
+        dom.marginRange.addEventListener('input', (e) => { state.margin = parseInt(e.target.value, 10); dom.marginVal.textContent = `${state.margin} mm`; onGeomChange(); });
+        dom.overlapRange.addEventListener('input', (e) => { state.overlap = parseInt(e.target.value, 10); dom.overlapVal.textContent = `${state.overlap} mm`; onGeomChange(); });
+        dom.optCropMarks.addEventListener('change', (e) => { state.optCropMarks = e.target.checked; renderPreview(false); });
+        dom.optRegMarks.addEventListener('change', (e) => { state.optRegMarks = e.target.checked; renderPreview(false); });
+        dom.optOverlapLines.addEventListener('change', (e) => { state.optOverlapLines = e.target.checked; renderPreview(false); });
+        dom.optGlueHatch.addEventListener('change', (e) => { state.optGlueHatch = e.target.checked; renderPreview(false); });
         dom.optPageLabels.addEventListener('change', (e) => { state.optPageLabels = e.target.checked; });
-        dom.exportDpi.addEventListener('change', (e) => { state.exportDpi = parseInt(e.target.value, 10); });
-        dom.exportFormat.addEventListener('change', (e) => { state.exportFormat = e.target.value; });
+        dom.optCalibBar.addEventListener('change', (e) => {
+          state.optCalibBar = e.target.checked;
+          dom.calibScopeRow.style.display = state.optCalibBar ? 'flex' : 'none';
+        });
+        dom.calibScope.addEventListener('change', (e) => { state.calibScope = e.target.value; });
 
-        // Preview Toolbar Toggles
+        dom.optSkipBlank.addEventListener('change', (e) => {
+          state.optSkipBlank = e.target.checked;
+          updateStatusUI();
+          renderPreview(false);
+        });
+        dom.btnSelectAllTiles.addEventListener('click', () => {
+          state.excludedTiles.clear();
+          updateStatusUI();
+          renderPreview(false);
+        });
+        dom.btnDeselectAllTiles.addEventListener('click', () => {
+          if (!state.layout) return;
+          for (let r = 0; r < state.layout.rows; r++) {
+            for (let c = 0; c < state.layout.cols; c++) {
+              state.excludedTiles.add(tileKey(r, c));
+            }
+          }
+          updateStatusUI();
+          renderPreview(false);
+        });
+
+        // Print Color & Quality Adjustments
+        dom.brightRange.addEventListener('input', (e) => {
+          state.brightness = parseInt(e.target.value, 10);
+          dom.brightVal.textContent = `${state.brightness > 0 ? '+' : ''}${state.brightness}%`;
+          rebuildPreviewSource();
+        });
+        dom.gammaRange.addEventListener('input', (e) => {
+          state.gamma = parseFloat(e.target.value);
+          dom.gammaVal.textContent = state.gamma.toFixed(2);
+          rebuildPreviewSource();
+        });
+        dom.sharpRange.addEventListener('input', (e) => {
+          state.sharpen = parseInt(e.target.value, 10);
+          dom.sharpVal.textContent = `${state.sharpen}%`;
+          rebuildPreviewSource();
+        });
+        dom.colorModeSeg.addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          dom.colorModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.colorMode = btn.dataset.cmode;
+          dom.lineArtRow.style.display = state.colorMode === 'lineart' ? 'flex' : 'none';
+          rebuildPreviewSource();
+        });
+        dom.lineThreshRange.addEventListener('input', (e) => {
+          state.lineArtThreshold = parseInt(e.target.value, 10);
+          dom.lineThreshVal.textContent = state.lineArtThreshold;
+          rebuildPreviewSource();
+        });
+        dom.btnResetAdjust.addEventListener('click', () => {
+          state.brightness = 0; state.gamma = 1.0; state.sharpen = 0;
+          state.colorMode = 'original'; state.lineArtThreshold = 65;
+          dom.brightRange.value = 0; dom.brightVal.textContent = '0%';
+          dom.gammaRange.value = 1.0; dom.gammaVal.textContent = '1.00';
+          dom.sharpRange.value = 0; dom.sharpVal.textContent = '0%';
+          dom.lineThreshRange.value = 65; dom.lineThreshVal.textContent = '65';
+          dom.lineArtRow.style.display = 'none';
+          dom.colorModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.cmode === 'original'));
+          rebuildPreviewSource(true);
+        });
+
+        // Export Settings & Triggers
+        dom.exportDpi.addEventListener('change', (e) => { state.exportDpi = e.target.value; });
+        dom.exportFormat.addEventListener('change', (e) => { state.exportFormat = e.target.value; });
+        dom.optPdfGuide.addEventListener('change', (e) => { state.optPdfGuide = e.target.checked; });
+
+        dom.btnExportZip.addEventListener('click', exportZip);
+        dom.btnExportPdf.addEventListener('click', exportPdf);
+        dom.btnDirectPrint.addEventListener('click', directPrint);
+
+        // Toolbar Chips
         const bindChip = (el, key) => {
           el.addEventListener('click', () => {
             state[key] = !state[key];
             el.classList.toggle('active', state[key]);
-            renderPreview();
+            renderPreview(false);
           });
         };
         bindChip(dom.viewLabels, 'viewLabels');
         bindChip(dom.viewOverlap, 'viewOverlap');
         bindChip(dom.viewMargins, 'viewMargins');
 
-        // Export Buttons
-        dom.btnExportZip.addEventListener('click', exportZip);
-        dom.btnDirectPrint.addEventListener('click', directPrint);
-
-        // Tile Inspector Modal
+        // Tile Modal
         dom.btnCloseTileModal.addEventListener('click', () => dom.tileModal.classList.remove('open'));
-        dom.tileModal.addEventListener('click', (e) => {
-          if (e.target === dom.tileModal) dom.tileModal.classList.remove('open');
-        });
+        dom.tileModal.addEventListener('click', (e) => { if (e.target === dom.tileModal) dom.tileModal.classList.remove('open'); });
         dom.btnPrevTile.addEventListener('click', () => openTileModal(state.inspectTileIndex - 1));
         dom.btnNextTile.addEventListener('click', () => openTileModal(state.inspectTileIndex + 1));
+        dom.btnToggleTileModal.addEventListener('click', () => {
+          const L = state.layout;
+          const r = Math.floor(state.inspectTileIndex / L.cols);
+          const c = state.inspectTileIndex % L.cols;
+          const key = tileKey(r, c);
+          if (state.excludedTiles.has(key)) state.excludedTiles.delete(key);
+          else state.excludedTiles.add(key);
+          updateStatusUI();
+          renderPreview(false);
+          openTileModal(state.inspectTileIndex);
+        });
         dom.btnDownloadSingleTile.addEventListener('click', downloadSingleTile);
 
-        // Canvas Pointer Events
-        dom.previewCanvas.addEventListener('mousedown', onPointerDown);
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup', onPointerUp);
+        // Preview Canvas Pointer
+        dom.previewCanvas.addEventListener('mousedown', onPreviewDown);
+        window.addEventListener('mousemove', onPreviewMove);
+        window.addEventListener('mouseup', onPreviewUp);
+        dom.previewCanvas.addEventListener('touchstart', onPreviewDown, { passive: true });
+        window.addEventListener('touchmove', onPreviewMove, { passive: true });
+        window.addEventListener('touchend', onPreviewUp);
 
-        dom.previewCanvas.addEventListener('touchstart', onPointerDown, { passive: true });
-        window.addEventListener('touchmove', onPointerMove, { passive: true });
-        window.addEventListener('touchend', onPointerUp);
-
-        // Resize redraw
-        window.addEventListener('resize', () => renderPreview());
+        window.addEventListener('resize', () => renderPreview(false));
       }
 
-      // Initialize
       setupEvents();
       computeLayout();
     })();
