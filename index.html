@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PosterSplit Pro v2.1 - 분할 인쇄용 이미지 분할 스튜디오</title>
+  <title>PosterSplit Pro v2.2 - 분할 인쇄용 이미지 분할 스튜디오</title>
   <style>
     /* ==========================================================================
-       PosterSplit Pro v2.0 — Zero-Dependency 100% Offline Dark Studio Theme
+       PosterSplit Pro v2.2 — Zero-Dependency 100% Offline Dark Studio Theme
        ========================================================================== */
     :root {
       --bg-app: #090b10;
@@ -766,8 +766,8 @@
       .app-shell, .modal-backdrop, .toast-wrap { display: none !important; }
       #printArea { display: block !important; width: 100%; }
       .print-page {
-        width: 100vw;
-        height: 100vh;
+        width: var(--print-w, 210mm);
+        height: var(--print-h, 297mm);
         page-break-after: always;
         break-after: page;
         display: flex;
@@ -800,7 +800,7 @@
           <div>
             <div class="brand-title">
               PosterSplit Pro
-              <span class="v-badge">v2.1</span>
+              <span class="v-badge">v2.2</span>
             </div>
             <div class="brand-sub">전문가용 분할 인쇄 스튜디오</div>
           </div>
@@ -1081,7 +1081,7 @@
 
           <div class="divider col" style="gap:7px;">
             <label class="toggle-row">
-              <span class="toggle-label">빈 페이지 자동 제외<span class="toggle-sub">흰 여백(&gt;99.5%) 타일 자동 스킵</span></span>
+              <span class="toggle-label">이미지 밖 빈 페이지 자동 제외<span class="toggle-sub">흰 여백(&gt;99.5%) 타일 자동 스킵</span></span>
               <span class="switch"><input type="checkbox" id="optSkipBlank" checked /><span class="slider"></span></span>
             </label>
             <div class="row">
@@ -1320,14 +1320,15 @@
           <span id="progressStatus" style="color:var(--text-secondary);">준비 중...</span>
           <strong id="progressPercent" style="color:#818cf8;">0%</strong>
         </div>
-        <div class="progress-track">
+        <button class="btn btn-secondary" id="cancelExport" type="button">작업 취소</button>
+      <div class="progress-track">
           <div class="progress-fill" id="progressBar"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
   <div id="printArea"></div>
 
   <script>
@@ -1407,7 +1408,9 @@
         viewMargins: true,
 
         // Tile selection & blank detection
+        includedTiles: new Set(),
         excludedTiles: new Set(),
+        sourcePending: false,
         blankTiles: new Set(),
 
         // Cached preview source canvas & layout
@@ -1566,11 +1569,13 @@
       }
 
       function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-      function yieldFrame() { return new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); }
+      function yieldFrame() { return new Promise((r) => setTimeout(r, 0)); }
       function tileKey(r, c) { return `${r}-${c}`; }
 
-      function isTileSkipped(r, c) {
+      function isTileSkipped(r, c, settings = state) {
+        const state = settings;
         const key = tileKey(r, c);
+        if (state.includedTiles.has(key)) return false;
         if (state.excludedTiles.has(key)) return true;
         if (state.optSkipBlank && state.blankTiles.has(key)) return true;
         return false;
@@ -1605,15 +1610,16 @@
       /* ======================================================================
          3. IMAGE PROCESSING PIPELINE (Crop + Brightness/Gamma + Unsharp + LineArt)
          ====================================================================== */
-      function buildProcessedSourceCanvas(maxDim = 0) {
-        if (!state.rawImg) return null;
-        const nw = state.rawImg.naturalWidth;
-        const nh = state.rawImg.naturalHeight;
-        const sx = Math.round(state.crop.x * nw);
-        const sy = Math.round(state.crop.y * nh);
-        const sw = Math.max(1, Math.round(state.crop.w * nw));
-        const sh = Math.max(1, Math.round(state.crop.h * nh));
+      async function buildProcessedSourceCanvas(settings = state, check = () => {}) {
+        if (!settings.rawImg) return null;
+        const nw = settings.rawImg.naturalWidth;
+        const nh = settings.rawImg.naturalHeight;
+        const sx = Math.round(settings.crop.x * nw);
+        const sy = Math.round(settings.crop.y * nh);
+        const sw = Math.max(1, Math.round(settings.crop.w * nw));
+        const sh = Math.max(1, Math.round(settings.crop.h * nh));
 
+        const maxDim = 4096;
         let dw = sw;
         let dh = sh;
         if (maxDim > 0 && Math.max(dw, dh) > maxDim) {
@@ -1622,17 +1628,21 @@
           dh = Math.max(1, Math.round(dh * ratio));
         }
 
+        const areaScale = Math.min(1, Math.sqrt(12000000 / (dw * dh)));
+        dw = Math.max(1, Math.floor(dw * areaScale));
+        dh = Math.max(1, Math.floor(dh * areaScale));
+        check();
         const canvas = document.createElement('canvas');
         canvas.width = dw;
         canvas.height = dh;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(state.rawImg, sx, sy, sw, sh, 0, 0, dw, dh);
+        ctx.drawImage(settings.rawImg, sx, sy, sw, sh, 0, 0, dw, dh);
 
         const needsPixelWork =
-          state.brightness !== 0 ||
-          Math.abs(state.gamma - 1.0) > 0.001 ||
-          state.sharpen > 0 ||
-          state.colorMode !== 'original';
+          settings.brightness !== 0 ||
+          Math.abs(settings.gamma - 1.0) > 0.001 ||
+          settings.sharpen > 0 ||
+          settings.colorMode !== 'original';
 
         if (!needsPixelWork) return canvas;
 
@@ -1640,15 +1650,16 @@
         const data = imgData.data;
 
         // 1. Brightness & Gamma LUT
-        if (state.brightness !== 0 || Math.abs(state.gamma - 1.0) > 0.001) {
+        if (settings.brightness !== 0 || Math.abs(settings.gamma - 1.0) > 0.001) {
           const lut = new Uint8Array(256);
-          const invGamma = 1 / state.gamma;
-          const bShift = state.brightness / 100;
+          const invGamma = 1 / settings.gamma;
+          const bShift = settings.brightness / 100;
           for (let i = 0; i < 256; i++) {
             let v = Math.pow(i / 255, invGamma) + bShift;
             lut[i] = Math.round(clamp(v, 0, 1) * 255);
           }
           for (let i = 0; i < data.length; i += 4) {
+            if (i % 1048576 === 0) { await yieldFrame(); check(); }
             data[i]     = lut[data[i]];
             data[i + 1] = lut[data[i + 1]];
             data[i + 2] = lut[data[i + 2]];
@@ -1656,11 +1667,12 @@
         }
 
         // 2. Unsharp Mask / Sharpening (3x3 Laplacian boost)
-        if (state.sharpen > 0 && dw > 2 && dh > 2) {
+        if (settings.sharpen > 0 && dw > 2 && dh > 2) {
           const copy = new Uint8ClampedArray(data);
-          const amt = (state.sharpen / 100) * 1.4;
+          const amt = (settings.sharpen / 100) * 1.4;
           const rowStride = dw * 4;
           for (let y = 1; y < dh - 1; y++) {
+            if (y % 64 === 0) { await yieldFrame(); check(); }
             const yOff = y * rowStride;
             for (let x = 1; x < dw - 1; x++) {
               const idx = yOff + x * 4;
@@ -1676,20 +1688,23 @@
         }
 
         // 3. Color Modes: Grayscale / Sobel Line Art
-        if (state.colorMode === 'grayscale') {
+        if (settings.colorMode === 'grayscale') {
           for (let i = 0; i < data.length; i += 4) {
+            if (i % 1048576 === 0) { await yieldFrame(); check(); }
             const y = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
             data[i] = data[i + 1] = data[i + 2] = y;
           }
-        } else if (state.colorMode === 'lineart' && dw > 2 && dh > 2) {
+        } else if (settings.colorMode === 'lineart' && dw > 2 && dh > 2) {
           const gray = new Float32Array(dw * dh);
           for (let p = 0, i = 0; i < data.length; i += 4, p++) {
+            if (i % 1048576 === 0) { await yieldFrame(); check(); }
             gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
           }
-          const thresh = state.lineArtThreshold;
+          const thresh = settings.lineArtThreshold;
           // Fill border white
           data.fill(255);
           for (let y = 1; y < dh - 1; y++) {
+            if (y % 64 === 0) { await yieldFrame(); check(); }
             const r0 = (y - 1) * dw;
             const r1 = y * dw;
             const r2 = (y + 1) * dw;
@@ -1711,25 +1726,58 @@
         }
 
         ctx.putImageData(imgData, 0, 0);
+        check();
         return canvas;
       }
 
-      let adjustTimer = null;
-      function rebuildPreviewSource(immediate = false) {
-        if (!state.rawImg) return;
-        const run = () => {
-          state.previewSourceCanvas = buildProcessedSourceCanvas(1500);
-          renderPreview();
-          scheduleBlankDetection();
-        };
-        if (immediate) {
-          clearTimeout(adjustTimer);
-          run();
-        } else {
-          clearTimeout(adjustTimer);
-          adjustTimer = setTimeout(run, 40);
-        }
+      let adjustTimer = null, sourceRevision = 0, processingPromise = Promise.resolve();
+      function snapshotState() {
+        return { ...state, crop: { ...state.crop }, layout: state.layout ? { ...state.layout, rot: { ...state.layout.rot } } : null,
+          includedTiles: new Set(state.includedTiles), excludedTiles: new Set(state.excludedTiles), blankTiles: new Set(state.blankTiles) };
       }
+      function updateExportAvailability() {
+        const disabled = !state.rawImg || state.sourcePending || !state.previewSourceCanvas || !!state.layout?.layoutError || !!exportJob;
+        for (const el of [dom.btnExportPdf, dom.btnExportZip, dom.btnDirectPrint, dom.btnDownloadSingleTile]) el.disabled = disabled;
+      }
+      function rebuildPreviewSource(immediate = false) {
+        if (!state.rawImg) return Promise.resolve();
+        const revision = ++sourceRevision;
+        state.sourcePending = true;
+        updateExportAvailability();
+        clearTimeout(adjustTimer);
+        const run = () => {
+          const settings = snapshotState();
+          const check = () => { if (revision !== sourceRevision) throw new Error('SOURCE_SUPERSEDED'); };
+          const previous = processingPromise;
+          processingPromise = (async () => {
+            await previous.catch(() => {});
+            let next = null;
+            try {
+              check();
+              next = await buildProcessedSourceCanvas(settings, check);
+              check();
+              const old = state.previewSourceCanvas;
+              state.previewSourceCanvas = next;
+              if (old && old !== next) { old.width = 1; old.height = 1; }
+              state.sourcePending = false;
+              renderPreview();
+              if (dom.tileModal.classList.contains('open')) openTileModal(state.inspectTileIndex);
+              scheduleBlankDetection();
+            } catch (err) {
+              if (next) { next.width = 1; next.height = 1; }
+              if (revision === sourceRevision) {
+                state.sourcePending = false; state.previewSourceCanvas = null;
+                showToast('이미지 처리 실패: 더 작은 이미지로 다시 시도해주세요.');
+                console.error(err);
+              }
+            } finally { if (revision === sourceRevision) updateStatusUI(); }
+          })();
+          return processingPromise;
+        };
+        if (immediate) return run();
+        adjustTimer = setTimeout(run, 100);
+      }
+
 
       /* ======================================================================
          4. CORE LAYOUT & GEOMETRY ENGINE
@@ -1763,6 +1811,7 @@
         const imgRatio = rot.effW / rot.effH;
 
         let cols = 1, rows = 1;
+        let targetW = 0, targetH = 0, layoutError = null;
 
         if (state.splitMode === 'grid') {
           cols = clamp(parseInt(state.gridCols, 10) || 1, 1, 10);
@@ -1816,10 +1865,12 @@
           }
         } else if (state.splitMode === 'size') {
           const targetMm = clamp((parseFloat(state.targetCm) || 60) * 10, 100, 5000);
-          const targetW = state.sizeBasis === 'width' ? targetMm : targetMm * imgRatio;
-          const targetH = state.sizeBasis === 'width' ? targetMm / imgRatio : targetMm;
-          cols = targetW <= printW + 0.5 ? 1 : clamp(Math.ceil((targetW - 0.5) / multiStepX), 1, 10);
-          rows = targetH <= printH + 0.5 ? 1 : clamp(Math.ceil((targetH - 0.5) / multiStepY), 1, 10);
+          targetW = state.sizeBasis === 'width' ? targetMm : targetMm * imgRatio;
+          targetH = state.sizeBasis === 'width' ? targetMm / imgRatio : targetMm;
+          cols = targetW <= printW + 1e-7 ? 1 : Math.ceil((targetW - 1e-7) / multiStepX);
+          rows = targetH <= printH + 1e-7 ? 1 : Math.ceil((targetH - 1e-7) / multiStepY);
+          if (cols > 30 || rows > 30 || cols * rows > 100) layoutError = "목표 크기에 100장 초과 또는 한 축 30장 초과가 필요합니다. 용지나 목표 크기를 조정하세요.";
+          cols = clamp(cols, 1, 30); rows = clamp(rows, 1, 30);
         }
 
         // Exact visible tile effective dimensions (Sw, Sh)
@@ -1829,11 +1880,13 @@
         const stepY = rows > 1 ? multiStepY : printH; // Sh
 
         // Exact final assembled poster size: TotalW = C * Sw, TotalH = R * Sh
-        const totalW = cols * stepX;
-        const totalH = rows * stepY;
+        const totalW = state.splitMode === 'size' ? targetW : cols * stepX;
+        const totalH = state.splitMode === 'size' ? targetH : rows * stepY;
 
         let baseW, baseH;
-        if (state.fitMode === 'stretch') {
+        if (state.splitMode === 'size') {
+          baseW = targetW; baseH = targetH;
+        } else if (state.fitMode === 'stretch') {
           baseW = totalW; baseH = totalH;
         } else if (state.fitMode === 'cover') {
           const s = Math.max(totalW / rot.effW, totalH / rot.effH);
@@ -1843,16 +1896,18 @@
           baseW = rot.effW * s; baseH = rot.effH * s;
         }
 
-        const drawW = baseW * (state.zoom / 100);
-        const drawH = baseH * (state.zoom / 100);
+        const zoom = state.splitMode === 'size' ? 1 : state.zoom / 100;
+        const drawW = baseW * zoom;
+        const drawH = baseH * zoom;
 
         const coverage = (Math.min(totalW, drawW) * Math.min(totalH, drawH)) / (totalW * totalH);
         const aspectDiff = Math.abs(Math.log((totalW / totalH) / imgRatio));
         const totalPages = cols * rows;
 
         // Effective DPI = sourcePixels / physicalOutputInches
-        const effDpiX = rot.effW / (drawW / 25.4);
-        const effDpiY = rot.effH / (drawH / 25.4);
+        const sourceScale = state.previewSourceCanvas ? Math.min(state.previewSourceCanvas.width / rot.cw, state.previewSourceCanvas.height / rot.ch) : 1;
+        const effDpiX = rot.effW * sourceScale / (drawW / 25.4);
+        const effDpiY = rot.effH * sourceScale / (drawH / 25.4);
         const effectiveDpi = Math.round(Math.min(effDpiX, effDpiY));
 
         return {
@@ -1868,7 +1923,7 @@
           rot,
           imgCenterX: totalW / 2 + state.panX,
           imgCenterY: totalH / 2 + state.panY,
-          coverage, aspectDiff, effectiveDpi
+          coverage, aspectDiff, effectiveDpi, layoutError
         };
       }
 
@@ -1883,18 +1938,24 @@
         } else {
           layout = evaluateLayoutForOrientation(state.orientation);
         }
+        const old = state.layout;
+        if (old && ['cols','rows','paperW','paperH','stepX','stepY'].some(k => old[k] !== layout[k])) {
+          state.includedTiles.clear(); state.excludedTiles.clear();
+        }
         state.layout = layout;
+        detectBlankTiles(false);
         updateStatusUI();
         return layout;
       }
 
-      function getActiveTilesList() {
+      function getActiveTilesList(settings = state) {
+        const state = settings;
         const L = state.layout;
         if (!L) return [];
         const list = [];
         for (let r = 0; r < L.rows; r++) {
           for (let c = 0; c < L.cols; c++) {
-            if (!isTileSkipped(r, c)) {
+            if (!isTileSkipped(r, c, state)) {
               list.push({ r, c, index: r * L.cols + c });
             }
           }
@@ -1906,6 +1967,18 @@
         const L = state.layout;
         if (!L) return;
 
+        updateExportAvailability();
+        dom.zoomRange.disabled = state.splitMode === 'size';
+        dom.zoomVal.textContent = state.splitMode === 'size' ? '실제 크기 고정' : `${state.zoom}%`;
+        dom.fitModeSeg.style.opacity = state.splitMode === 'size' ? '0.45' : '1';
+        dom.fitModeSeg.inert = state.splitMode === 'size';
+        const status = document.getElementById('qualityNote');
+        if (status) {
+          const src = state.previewSourceCanvas;
+          const cropped = getCroppedSourceDims();
+          status.textContent = L.layoutError || (state.sourcePending ? '이미지 처리 중…' : src && (src.width < cropped.w || src.height < cropped.h) ? `대형 이미지 최적화: ${src.width}×${src.height}px. 미리보기와 출력에 동일한 보정을 적용합니다.` : '미리보기와 출력에 동일한 보정을 적용합니다.');
+          status.style.color = L.layoutError ? '#fda4af' : '#9aa4b8';
+        }
         const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
         dom.orientStatusTag.textContent = state.orientation === 'auto' ? `자동 (${orientKo})` : orientKo;
         dom.splitSummaryText.textContent = `가로 ${L.cols} × 세로 ${L.rows} = 총 ${L.totalPages}장`;
@@ -1914,7 +1987,7 @@
         dom.statPaperInfo.textContent = `${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)`;
 
         const activeCount = getActiveTilesList().length;
-        const blankCount = state.optSkipBlank ? state.blankTiles.size : 0;
+        const blankCount = state.optSkipBlank ? [...state.blankTiles].filter(k => !state.includedTiles.has(k)).length : 0;
         dom.activeTileCountLabel.textContent = `${activeCount} / ${L.totalPages}장${blankCount > 0 ? ` (빈 페이지 ${blankCount}장 제외)` : ''}`;
 
         if (state.rawImg) {
@@ -1941,76 +2014,59 @@
       /* ======================================================================
          5. TRANSFORMED IMAGE DRAWER & BLANK PAGE DETECTOR
          ====================================================================== */
-      function drawTransformedSource(ctx, srcCanvas, cx, cy, drawW, drawH, rot) {
+      function drawTransformedSource(ctx, srcCanvas, cx, cy, drawW, drawH, rot, settings = state) {
         if (!srcCanvas) return;
         ctx.save();
         ctx.translate(cx, cy);
         ctx.scale(drawW / rot.effW, drawH / rot.effH);
         ctx.rotate(rot.rad);
-        ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+        ctx.scale(settings.flipH ? -1 : 1, settings.flipV ? -1 : 1);
         ctx.drawImage(srcCanvas, -rot.cw / 2, -rot.ch / 2, rot.cw, rot.ch);
         ctx.restore();
       }
 
-      let blankTimer = null;
-      function scheduleBlankDetection() {
-        clearTimeout(blankTimer);
-        blankTimer = setTimeout(detectBlankTiles, 80);
+      function allTiles(settings = state) {
+        const L = settings.layout, result = [];
+        if (!L) return result;
+        for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) result.push({ r, c, index: r * L.cols + c });
+        return result;
       }
-
-      function detectBlankTiles() {
+      function toggleTile(r, c) {
+        const key = tileKey(r, c), skipped = isTileSkipped(r, c);
+        state.includedTiles.delete(key); state.excludedTiles.delete(key);
+        (skipped ? state.includedTiles : state.excludedTiles).add(key);
+      }
+      function polygonsOverlap(a, b) {
+        for (const polygon of [a, b]) for (let i = 0; i < polygon.length; i++) {
+          const p = polygon[i], q = polygon[(i + 1) % polygon.length];
+          const nx = p.y - q.y, ny = q.x - p.x;
+          const project = points => points.map(v => v.x * nx + v.y * ny);
+          const pa = project(a), pb = project(b);
+          if (Math.max(...pa) < Math.min(...pb) - 1e-6 || Math.max(...pb) < Math.min(...pa) - 1e-6) return false;
+        }
+        return true;
+      }
+      function scheduleBlankDetection() { detectBlankTiles(); }
+      function detectBlankTiles(refresh = true) {
         state.blankTiles.clear();
         const L = state.layout;
-        const src = state.previewSourceCanvas;
-        if (!L || !src) return;
-
-        // Low-res offscreen analysis per tile (fast & accurate)
-        const sampleSize = 56;
-        const cnv = document.createElement('canvas');
-        cnv.width = sampleSize;
-        cnv.height = sampleSize;
-        const ctx = cnv.getContext('2d', { willReadFrequently: true });
-
-        for (let r = 0; r < L.rows; r++) {
-          for (let c = 0; c < L.cols; c++) {
-            ctx.fillStyle = state.bgColor;
-            ctx.fillRect(0, 0, sampleSize, sampleSize);
-
-            // Analyze strictly the visible tile area [c*Sw, (c+1)*Sw] x [r*Sh, (r+1)*Sh]
-            const sx = sampleSize / L.stepX;
-            const sy = sampleSize / L.stepY;
-            const tilePosterX = c * L.stepX;
-            const tilePosterY = r * L.stepY;
-
-            ctx.save();
-            ctx.scale(sx, sy);
-            drawTransformedSource(
-              ctx,
-              src,
-              L.imgCenterX - tilePosterX,
-              L.imgCenterY - tilePosterY,
-              L.drawW,
-              L.drawH,
-              L.rot
-            );
-            ctx.restore();
-
-            const pixels = ctx.getImageData(0, 0, sampleSize, sampleSize).data;
-            const totalPx = sampleSize * sampleSize;
-            let nearWhite = 0;
-            for (let i = 0; i < pixels.length; i += 4) {
-              if (pixels[i] >= 248 && pixels[i + 1] >= 248 && pixels[i + 2] >= 248) {
-                nearWhite++;
-              }
-            }
-            if (nearWhite / totalPx > 0.995) {
-              state.blankTiles.add(tileKey(r, c));
-            }
-          }
+        if (!L || !state.rawImg) return;
+        const cs = Math.cos(L.rot.rad), sn = Math.sin(L.rot.rad);
+        const polygon = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y]) => {
+          x *= L.rot.cw / 2; y *= L.rot.ch / 2;
+          return { x: L.imgCenterX + (x * cs - y * sn) * L.drawW / L.rot.effW,
+                   y: L.imgCenterY + (x * sn + y * cs) * L.drawH / L.rot.effH };
+        });
+        for (const {r,c} of allTiles()) {
+          const x = c * L.stepX, y = r * L.stepY;
+          const w = Math.min(L.stepX, L.totalW - x), h = Math.min(L.stepY, L.totalH - y);
+          const tile = [{x,y},{x:x+w,y},{x:x+w,y:y+h},{x,y:y+h}];
+          // Nonwhite background is intentional printable content even outside the image.
+          if (state.bgColor.toLowerCase() === '#ffffff' && !polygonsOverlap(polygon, tile)) state.blankTiles.add(tileKey(r,c));
         }
-        updateStatusUI();
-        renderPreview(false);
+        if (refresh) { updateStatusUI(); renderPreview(false); }
       }
+
 
       /* ======================================================================
          6. REAL-TIME INTERACTIVE PREVIEW RENDERER
@@ -2086,6 +2142,9 @@
         ctx.fillRect(
           originX - outerMargin * scale,
           originY - outerMargin * scale,
+          fullVisW * scale, fullVisH * scale
+        );
+        ctx.restore();
         // Printable Poster Content (Exact Assembled View: TotalW = C*Sw, TotalH = R*Sh)
         ctx.save();
         ctx.beginPath();
@@ -2146,11 +2205,11 @@
             pageIdx++;
             const tx = originX + c * L.stepX * scale;
             const ty = originY + r * L.stepY * scale;
-            const tw = L.stepX * scale;
-            const th = L.stepY * scale;
+            const tw = Math.min(L.stepX, L.totalW - c * L.stepX) * scale;
+            const th = Math.min(L.stepY, L.totalH - r * L.stepY) * scale;
             const key = tileKey(r, c);
-            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(key);
-            const isManualEx = state.excludedTiles.has(key);
+            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(key) && !state.includedTiles.has(key);
+            const isManualEx = state.excludedTiles.has(key) && !state.includedTiles.has(key);
             const skipped = isBlankAuto || isManualEx;
 
             const btnSize = Math.max(18, Math.min(24, Math.min(tw, th) * 0.22));
@@ -2282,7 +2341,7 @@
       }
 
       /* ======================================================================
-         7. HIGH-RES SINGLE TILE RENDERER (v2.1 Exact Step + Glue Tab Geometry)
+         7. HIGH-RES SINGLE TILE RENDERER (v2.2 Exact Step + Glue Tab Geometry)
          ====================================================================== */
       function drawOuterRegistrationMark(ctx, cx, cy, pxPerMm, visRect) {
         // Aligned precisely to visible image corner (cx, cy), clipped STRICTLY outside visRect
@@ -2393,7 +2452,8 @@
         ctx.restore();
       }
 
-      function renderTileCanvas(row, col, dpi, fullSourceCanvas) {
+      function renderTileCanvas(row, col, dpi, fullSourceCanvas, settings = state) {
+        const state = settings;
         const L = state.layout;
         const src = fullSourceCanvas || state.previewSourceCanvas;
         const pxPerMm = dpi / 25.4;
@@ -2401,6 +2461,7 @@
         const pagePxW = Math.round(L.paperW * pxPerMm);
         const pagePxH = Math.round(L.paperH * pxPerMm);
 
+        assertCanvasBudget(pagePxW, pagePxH);
         const canvas = document.createElement('canvas');
         canvas.width = pagePxW;
         canvas.height = pagePxH;
@@ -2411,8 +2472,8 @@
         ctx.fillRect(0, 0, pagePxW, pagePxH);
 
         const mPx = L.margin * pxPerMm;
-        const swPx = L.stepX * pxPerMm;  // Visible image width (Sw)
-        const shPx = L.stepY * pxPerMm;  // Visible image height (Sh)
+        const swPx = Math.min(L.stepX, L.totalW - col * L.stepX) * pxPerMm;  // Visible image width (Sw)
+        const shPx = Math.min(L.stepY, L.totalH - row * L.stepY) * pxPerMm;  // Visible image height (Sh)
         const ovPx = L.overlap * pxPerMm; // Glue tab width (G)
 
         // Glue tabs exist ONLY on interior right (c < C - 1) and interior bottom (r < R - 1)
@@ -2450,7 +2511,7 @@
           y0 + (L.imgCenterY - tilePosterY) * pxPerMm,
           L.drawW * pxPerMm,
           L.drawH * pxPerMm,
-          L.rot
+          L.rot, state
         );
         ctx.restore();
 
@@ -2482,6 +2543,8 @@
         // 4. Join / Align Dashed Lines (ONLY on glue tab boundaries x=M+Sw / y=M+Sh, never cutting into image)
         if (state.optOverlapLines && (hasRightTab || hasBottomTab)) {
           ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, pagePxW, pagePxH); ctx.rect(x0, y0, swPx, shPx); ctx.clip('evenodd');
           ctx.strokeStyle = '#475569';
           ctx.lineWidth = Math.max(1, pxPerMm * 0.24);
           ctx.setLineDash([pxPerMm * 2.2, pxPerMm * 1.8]);
@@ -2556,8 +2619,12 @@
         // 7. Bottom Margin Area (Strictly below yTabEnd: never overlaps image or glue tab)
         const bottomSpacePx = pagePxH - yTabEnd;
         const pageNum = row * L.cols + col + 1;
+        const firstPrintedIndex = state.firstPrintedIndex ?? getActiveTilesList(state)[0]?.index ?? 0;
+        const wantsRuler = L.paperW >= 100 && state.optCalibBar && (state.calibScope === 'all' || firstPrintedIndex === pageNum - 1);
+        const rulerBottom = wantsRuler && bottomSpacePx >= pxPerMm * 5.5;
+        const rulerTop = wantsRuler && !rulerBottom && mPx >= pxPerMm * 5.5;
 
-        if (state.optCalibBar && (state.calibScope === 'all' || pageNum === 1)) {
+        if (wantsRuler) {
           if (bottomSpacePx >= pxPerMm * 5.5) {
             const barY = yTabEnd + Math.min(bottomSpacePx * 0.58, pxPerMm * 5.2);
             drawCalibrationBar5cm(ctx, x0, barY, pxPerMm);
@@ -2568,7 +2635,7 @@
         }
 
         // 8. Page Number Label (Strictly in bottom margin, right-aligned to xTabEnd)
-        if (state.optPageLabels && bottomSpacePx >= pxPerMm * 4.0) {
+        if (state.optPageLabels && (bottomSpacePx >= pxPerMm * (rulerBottom ? 10 : 4) || (mPx >= pxPerMm * 4 && !rulerTop))) {
           const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
           const modeShort = isBleedMode ? 'Bleed' : '빈탭';
           const labelText = `R${row + 1}-C${col + 1} (${pageNum}/${L.totalPages}) | ${L.paperName} ${orientKo} · ${modeShort}`;
@@ -2578,8 +2645,8 @@
           ctx.fillStyle = '#334155';
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
-          const labelY = yTabEnd + Math.min(bottomSpacePx * 0.54, pxPerMm * 5.0);
-          ctx.fillText(labelText, xTabEnd, labelY);
+          const labelY = bottomSpacePx < pxPerMm * (rulerBottom ? 10 : 4) ? y0 - pxPerMm * 2 : yTabEnd + Math.min(bottomSpacePx * 0.85, pxPerMm * 8.5);
+          ctx.fillText(labelText, xTabEnd, labelY, Math.max(pxPerMm * 10, xTabEnd - x0));
           ctx.restore();
         }
 
@@ -2589,7 +2656,8 @@
       /* ======================================================================
          8. ASSEMBLY GUIDE GENERATOR (00_assembly_guide.png & PDF Page 1)
          ====================================================================== */
-      function renderAssemblyGuideCanvas(targetW = 1400, targetH = 1000) {
+      function renderAssemblyGuideCanvas(targetW = 1400, targetH = 1000, settings = state) {
+        const state = settings;
         const L = state.layout;
         const canvas = document.createElement('canvas');
         canvas.width = targetW;
@@ -2605,9 +2673,9 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${Math.round(headH * 0.34)}px sans-serif`;
-        ctx.fillText('PosterSplit Pro v2.1 — 분할 인쇄 배치 안내도', 36, Math.round(headH * 0.48));
+        ctx.fillText('PosterSplit Pro v2.2 — 분할 인쇄 배치 안내도', 36, Math.round(headH * 0.48));
 
-        const activeCount = getActiveTilesList().length;
+        const activeCount = getActiveTilesList(state).length;
         const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
         const modeKo = state.glueMode === 'bleed' ? '이미지 확장(Bleed)' : '빈 풀칠탭';
         ctx.fillStyle = '#94a3b8';
@@ -2615,7 +2683,7 @@
         ctx.fillText(
           `용지: ${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)  |  분할: ${L.cols}×${L.rows} (출력 ${activeCount}/${L.totalPages}장)  |  완성 크기: ${(L.totalW/10).toFixed(1)}×${(L.totalH/10).toFixed(1)}cm  |  여백 ${L.margin}mm · 풀칠탭 ${L.overlap}mm (${modeKo})`,
           36,
-          Math.round(headH * 0.80)
+          Math.round(headH * 0.80), targetW - 72
         );
 
         const padX = 64, padTop = headH + 34, padBot = 72;
@@ -2643,7 +2711,7 @@
           oy + L.imgCenterY * scale,
           L.drawW * scale,
           L.drawH * scale,
-          L.rot
+          L.rot, state
         );
         ctx.restore();
 
@@ -2653,10 +2721,10 @@
             idx++;
             const tx = ox + c * L.stepX * scale;
             const ty = oy + r * L.stepY * scale;
-            const tw = L.stepX * scale;
-            const th = L.stepY * scale;
-            const skipped = isTileSkipped(r, c);
-            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(tileKey(r, c));
+            const tw = Math.min(L.stepX, L.totalW - c * L.stepX) * scale;
+            const th = Math.min(L.stepY, L.totalH - r * L.stepY) * scale;
+            const skipped = isTileSkipped(r, c, state);
+            const isBlankAuto = state.optSkipBlank && state.blankTiles.has(tileKey(r, c)) && !state.includedTiles.has(tileKey(r,c));
 
             if (skipped) {
               ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
@@ -2690,9 +2758,9 @@
         ctx.font = '600 13.5px sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(
-          '※ [실제 크기 / 100%] 인쇄 후 1페이지 5cm 눈금자 확인. 각 용지의 좌측·상단 실선 재단선을 자른 뒤, 이전 페이지의 점선(맞춤선)과 풀칠탭에 정확히 맞춰 붙이세요.',
+          '※ [실제 크기 / 100%] 인쇄 후 첫 출력 타일의 5cm 눈금자 확인. 각 용지의 좌측·상단 실선 재단선을 자른 뒤, 이전 페이지의 점선(맞춤선)과 풀칠탭에 정확히 맞춰 붙이세요.',
           36,
-          targetH - 28
+          targetH - 28, targetW - 72
         );
 
         return canvas;
@@ -2717,7 +2785,7 @@
         return (crc ^ 0xFFFFFFFF) >>> 0;
       }
 
-      function buildZipBlob(entries) {
+      async function buildZipBlob(entries, check = () => {}) {
         const enc = new TextEncoder();
         const now = new Date();
         const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
@@ -2730,7 +2798,12 @@
         for (const e of entries) {
           const nameBytes = enc.encode(e.name);
           const data = e.data;
-          const sum = crc32(data);
+          let crc = 0xFFFFFFFF;
+          for (let j = 0; j < data.length; j++) {
+            if (j % 1048576 === 0) { await yieldFrame(); check(); }
+            crc = CRC32_TABLE[(crc ^ data[j]) & 0xFF] ^ (crc >>> 8);
+          }
+          const sum = (crc ^ 0xFFFFFFFF) >>> 0;
 
           const lh = new Uint8Array(30 + nameBytes.length);
           const lv = new DataView(lh.buffer);
@@ -2906,230 +2979,138 @@
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
 
-      function resolveExportDpi() {
-        if (state.exportDpi === 'source') {
-          const eff = state.layout ? state.layout.effectiveDpi : 200;
-          return clamp(eff, 120, 350);
-        }
-        return parseInt(state.exportDpi, 10) || 300;
-      }
-
-      /* ======================================================================
-         11. EXPORT FLOWS (ZIP, 1:1 PDF, DIRECT PRINT)
-         ====================================================================== */
-      async function exportZip() {
-        if (!state.rawImg || !state.layout) return;
-        const activeTiles = getActiveTilesList();
-        if (activeTiles.length === 0) {
-          showToast('출력할 타일이 하나도 선택되지 않았습니다.');
-          return;
-        }
-
-        const L = state.layout;
-        const dpi = resolveExportDpi();
-        const ext = state.exportFormat === 'png' ? 'png' : 'jpg';
-        const totalSteps = activeTiles.length + 2;
-
-        dom.progressModal.classList.add('open');
-        dom.progressTitle.textContent = `ZIP 압축파일 생성 중 (${dpi} DPI)...`;
-        dom.progressBar.style.width = '0%';
-        dom.progressPercent.textContent = '0%';
-        dom.progressStatus.textContent = '고해상도 원본 보정 처리 중...';
-
-        let fullSrc = null;
-        try {
-          await yieldFrame();
-          fullSrc = buildProcessedSourceCanvas(0);
-          const entries = [];
-
-          // 1. Assembly Guide
-          dom.progressStatus.textContent = '배치 안내도 생성 중...';
-          await yieldFrame();
-          const guideCanvas = renderAssemblyGuideCanvas();
-          entries.push({ name: '00_assembly_guide.png', data: await canvasToBytes(guideCanvas, 'png') });
-          guideCanvas.width = 1; guideCanvas.height = 1;
-
-          // 2. Selected tiles
-          let step = 1;
-          for (const t of activeTiles) {
-            const pct = Math.round((step / totalSteps) * 100);
-            dom.progressBar.style.width = `${pct}%`;
-            dom.progressPercent.textContent = `${pct}%`;
-            dom.progressStatus.textContent = `타일 생성 중: R${t.r + 1}-C${t.c + 1} (${step}/${activeTiles.length})`;
-            await yieldFrame();
-
-            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
-            const bytes = await canvasToBytes(tileCnv, state.exportFormat, 0.92);
-            entries.push({ name: `tile_R${t.r + 1}_C${t.c + 1}.${ext}`, data: bytes });
-            tileCnv.width = 1; tileCnv.height = 1;
-            step++;
-          }
-
-          dom.progressBar.style.width = '96%';
-          dom.progressPercent.textContent = '96%';
-          dom.progressStatus.textContent = 'ZIP 패키징 중...';
-          await yieldFrame();
-
-          const zipBlob = buildZipBlob(entries);
-          const safeName = (state.imgName || 'poster').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'poster';
-          triggerDownload(zipBlob, `${safeName}_${L.paperName}_${L.cols}x${L.rows}_${dpi}dpi.zip`);
-
-          dom.progressBar.style.width = '100%';
-          dom.progressPercent.textContent = '100%';
-          showToast(`ZIP 저장 완료! (${activeTiles.length}장 + 배치 안내도)`);
-        } catch (err) {
-          console.error(err);
-          showToast('ZIP 생성 중 오류가 발생했습니다. 해상도를 150 DPI로 낮춰 시도해보세요.');
-        } finally {
-          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
-          setTimeout(() => dom.progressModal.classList.remove('open'), 320);
-        }
-      }
-
-      async function exportPdf() {
-        if (!state.rawImg || !state.layout) return;
-        const activeTiles = getActiveTilesList();
-        if (activeTiles.length === 0) {
-          showToast('출력할 타일이 하나도 선택되지 않았습니다.');
-          return;
-        }
-
-        const L = state.layout;
-        const dpi = resolveExportDpi();
-        const includeGuide = state.optPdfGuide;
-        const totalSteps = activeTiles.length + (includeGuide ? 2 : 1);
-
-        dom.progressModal.classList.add('open');
-        dom.progressTitle.textContent = `1:1 규격 PDF 생성 중 (${dpi} DPI)...`;
-        dom.progressBar.style.width = '0%';
-        dom.progressPercent.textContent = '0%';
-        dom.progressStatus.textContent = '고해상도 원본 보정 처리 중...';
-
-        let fullSrc = null;
-        try {
-          await yieldFrame();
-          fullSrc = buildProcessedSourceCanvas(0);
-          const pdfPages = [];
-          let step = 0;
-
-          if (includeGuide) {
-            step++;
-            dom.progressStatus.textContent = '1페이지 배치 안내도 생성 중...';
-            await yieldFrame();
-            const gW = L.paperW >= L.paperH ? 1400 : 1000;
-            const gH = Math.round(gW * (L.paperH / L.paperW));
-            const guideCnv = renderAssemblyGuideCanvas(gW, gH);
-            const gBytes = await canvasToBytes(guideCnv, 'jpg', 0.90);
-            pdfPages.push({
-              jpegBytes: gBytes,
-              pxW: guideCnv.width,
-              pxH: guideCnv.height,
-              widthMm: L.paperW,
-              heightMm: L.paperH
-            });
-            guideCnv.width = 1; guideCnv.height = 1;
-          }
-
-          for (const t of activeTiles) {
-            step++;
-            const pct = Math.round((step / totalSteps) * 100);
-            dom.progressBar.style.width = `${pct}%`;
-            dom.progressPercent.textContent = `${pct}%`;
-            dom.progressStatus.textContent = `PDF 페이지 렌더링: R${t.r + 1}-C${t.c + 1} (${step}/${totalSteps - 1})`;
-            await yieldFrame();
-
-            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
-            const jBytes = await canvasToBytes(tileCnv, 'jpg', 0.92);
-            pdfPages.push({
-              jpegBytes: jBytes,
-              pxW: tileCnv.width,
-              pxH: tileCnv.height,
-              widthMm: L.paperW,
-              heightMm: L.paperH
-            });
-            tileCnv.width = 1; tileCnv.height = 1;
-          }
-
-          dom.progressBar.style.width = '96%';
-          dom.progressPercent.textContent = '96%';
-          dom.progressStatus.textContent = 'PDF 바이너리 조립 중...';
-          await yieldFrame();
-
-          const pdfBlob = buildMultiPagePdfBlob(pdfPages);
-          const safeName = (state.imgName || 'poster').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'poster';
-          triggerDownload(pdfBlob, `${safeName}_${L.paperName}_${L.cols}x${L.rows}_1to1.pdf`);
-
-          dom.progressBar.style.width = '100%';
-          dom.progressPercent.textContent = '100%';
-          showToast(`1:1 PDF 저장 완료! (총 ${pdfPages.length}페이지, 실제 크기 인쇄 권장)`);
-        } catch (err) {
-          console.error(err);
-          showToast('PDF 생성 중 오류가 발생했습니다.');
-        } finally {
-          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
-          setTimeout(() => dom.progressModal.classList.remove('open'), 320);
-        }
-      }
-
+      const EXPORT_LIMITS = Object.freeze({ edge: 8192, pixels: 16000000, bytes: 256 * 1024 * 1024, printBytes: 160 * 1024 * 1024 });
+      let exportJob = null;
       let activePrintUrls = [];
-      async function directPrint() {
-        if (!state.rawImg || !state.layout) return;
-        const activeTiles = getActiveTilesList();
-        if (activeTiles.length === 0) {
-          showToast('인쇄할 타일이 하나도 선택되지 않았습니다.');
-          return;
-        }
-
-        const L = state.layout;
-        const dpi = Math.min(200, resolveExportDpi());
-
-        dom.progressModal.classList.add('open');
-        dom.progressTitle.textContent = '인쇄용 페이지 준비 중...';
-        dom.progressBar.style.width = '0%';
-        dom.progressPercent.textContent = '0%';
-
-        activePrintUrls.forEach((u) => URL.revokeObjectURL(u));
+      function assertCanvasBudget(w, h) {
+        if (!Number.isFinite(w*h) || w < 1 || h < 1 || w > EXPORT_LIMITS.edge || h > EXPORT_LIMITS.edge || w*h > EXPORT_LIMITS.pixels)
+          throw new Error('페이지 해상도가 안전 한도를 넘었습니다. 용지 크기나 DPI를 낮춰주세요.');
+      }
+      function resolveExportDpi(settings = state, kind = 'pdf', count = 1) {
+        const L = settings.layout;
+        const desired = settings.exportDpi === 'source' ? clamp(L.effectiveDpi, 72, 600) : (parseInt(settings.exportDpi,10) || 300);
+        let dpi = Math.min(desired, Math.floor(EXPORT_LIMITS.edge * 25.4 / Math.max(L.paperW,L.paperH)),
+          Math.floor(Math.sqrt(EXPORT_LIMITS.pixels / (L.paperW * L.paperH)) * 25.4));
+        if (kind === 'print') dpi = Math.min(dpi, 200, Math.floor(Math.sqrt(EXPORT_LIMITS.printBytes / (4 * count * L.paperW * L.paperH)) * 25.4));
+        while (Math.round(L.paperW*dpi/25.4) * Math.round(L.paperH*dpi/25.4) > EXPORT_LIMITS.pixels || Math.round(Math.max(L.paperW,L.paperH)*dpi/25.4) > EXPORT_LIMITS.edge) dpi--;
+        if (dpi < 50) throw new Error('용지 크기 또는 인쇄 장수가 너무 큽니다. 작은 용지나 PDF 저장을 사용해주세요.');
+        return dpi;
+      }
+      function cleanupPrint() {
+        dom.printArea.replaceChildren();
+        for (const url of activePrintUrls) URL.revokeObjectURL(url);
         activePrintUrls = [];
-        dom.printArea.innerHTML = '';
-        dom.dynamicPrintStyle.textContent = `@page { size: ${L.paperW}mm ${L.paperH}mm; margin: 0; }`;
-
-        let fullSrc = null;
+      }
+      function setExportLock(locked) {
+        document.querySelector('.app-shell').inert = locked;
+        dom.tileModal.inert = locked;
+        dom.cropModal.inert = locked;
+        updateExportAvailability();
+      }
+      function progress(text, done, total) {
+        dom.progressStatus.textContent = text;
+        const percent = Math.min(100,Math.round(done / Math.max(1,total) * 100));
+        dom.progressPercent.textContent = percent + '%';
+        dom.progressBar.style.width = percent + '%';
+      }
+      async function waitForImage(img) {
+        let timer;
         try {
-          await yieldFrame();
-          fullSrc = buildProcessedSourceCanvas(0);
-          let idx = 0;
-          for (const t of activeTiles) {
-            idx++;
-            const pct = Math.round((idx / activeTiles.length) * 100);
-            dom.progressBar.style.width = `${pct}%`;
-            dom.progressPercent.textContent = `${pct}%`;
-            dom.progressStatus.textContent = `인쇄 페이지 준비 중 (${idx}/${activeTiles.length})`;
-            await yieldFrame();
-
-            const tileCnv = renderTileCanvas(t.r, t.c, dpi, fullSrc);
-            const blob = await new Promise((res) => tileCnv.toBlob(res, 'image/jpeg', 0.93));
-            tileCnv.width = 1; tileCnv.height = 1;
-
-            const url = URL.createObjectURL(blob);
-            activePrintUrls.push(url);
-            const div = document.createElement('div');
-            div.className = 'print-page';
-            const img = document.createElement('img');
-            img.src = url;
-            div.appendChild(img);
-            dom.printArea.appendChild(div);
+          await Promise.race([img.decode(), new Promise((_,reject) => { timer = setTimeout(() => reject(new Error('인쇄 이미지 준비 시간이 초과되었습니다.')),20000); })]);
+        } finally { clearTimeout(timer); }
+      }
+      async function runExport(kind) {
+        if (exportJob) return;
+        if (!state.rawImg || state.sourcePending || !state.previewSourceCanvas) { showToast('이미지 처리가 끝난 후 다시 시도해주세요.'); return; }
+        flushPreview();
+        if (state.layout.layoutError) { showToast(state.layout.layoutError,5000); return; }
+        detectBlankTiles(false);
+        const settings = snapshotState();
+        const active = kind === 'single'
+          ? [{r:Math.floor(state.inspectTileIndex / settings.layout.cols),c:state.inspectTileIndex % settings.layout.cols,index:state.inspectTileIndex}]
+          : getActiveTilesList();
+        if (!active.length) { showToast('출력할 페이지를 선택해주세요.'); return; }
+        settings.firstPrintedIndex = active[0].index;
+        const job = exportJob = { cancelled:false, settings };
+        const check = () => { if (job.cancelled) throw new Error('EXPORT_CANCELLED'); };
+        setExportLock(true);
+        dom.progressModal.classList.add('open');
+        document.getElementById('cancelExport').focus();
+        let canvas = null;
+        try {
+          const L = settings.layout, dpi = resolveExportDpi(settings,kind,active.length);
+          const desired = settings.exportDpi === 'source' ? L.effectiveDpi : Number(settings.exportDpi);
+          dom.progressTitle.textContent = `${kind === 'print' ? '인쇄 준비' : kind === 'zip' ? 'ZIP 저장' : kind === 'single' ? '낱장 PNG 저장' : 'PDF 저장'} · ${dpi} DPI`;
+          if (dpi < desired) showToast(`안전한 처리를 위해 출력 해상도를 ${dpi} DPI로 조정했습니다. 실제 cm 크기는 유지됩니다.`,6000);
+          progress('출력 준비 중…',0,active.length+2);
+          await yieldFrame(); check();
+          const entries = [], pages = [];
+          let bytesTotal = 0;
+          const track = bytes => { bytesTotal += bytes.length; if (bytesTotal > EXPORT_LIMITS.bytes) throw new Error('파일이 256MB를 초과합니다. JPG 또는 낮은 DPI로 다시 시도해주세요.'); return bytes; };
+          const addPdf = (bytes,w,h) => pages.push({jpegBytes:track(bytes),pxW:w,pxH:h,widthMm:L.paperW,heightMm:L.paperH});
+          if (kind === 'zip' || (kind === 'pdf' && settings.optPdfGuide)) {
+            const guideW = L.paperW >= L.paperH ? 1400 : 1000;
+            // Guide always fits its page, including extreme custom aspect ratios.
+            const guideH = kind === 'zip' ? 1000 : clamp(Math.round(guideW * L.paperH / L.paperW),500,1800);
+            canvas = renderAssemblyGuideCanvas(kind === 'zip' ? 1400 : guideW,guideH,settings);
+            const bytes = await canvasToBytes(canvas,kind === 'zip' ? 'png' : 'jpg',.95); check();
+            if (kind === 'zip') entries.push({name:'00_assembly_guide.png',data:track(bytes)});
+            else addPdf(bytes,canvas.width,canvas.height);
+            canvas.width=canvas.height=1; canvas=null;
           }
-
-          dom.progressModal.classList.remove('open');
-          setTimeout(() => window.print(), 180);
-        } catch (err) {
-          console.error(err);
-          dom.progressModal.classList.remove('open');
-          showToast('인쇄 준비 중 오류가 발생했습니다.');
+          if (kind === 'print') {
+            cleanupPrint();
+            dom.dynamicPrintStyle.textContent = `@page { size: ${L.paperW}mm ${L.paperH}mm; margin: 0; } :root { --print-w: ${L.paperW}mm; --print-h: ${L.paperH}mm; }`;
+          }
+          for (let i=0;i<active.length;i++) {
+            check(); const t = active[i];
+            progress(`페이지 ${i+1}/${active.length} · R${t.r+1}-C${t.c+1}`,i+1,active.length+2);
+            await yieldFrame(); check();
+            canvas=renderTileCanvas(t.r,t.c,dpi,settings.previewSourceCanvas,settings);
+            const format = kind === 'single' ? 'png' : kind === 'zip' ? settings.exportFormat : 'jpg';
+            const bytes=await canvasToBytes(canvas,format,.96); check();
+            if (kind === 'pdf') addPdf(bytes,canvas.width,canvas.height);
+            else if (kind === 'print') {
+              track(bytes);
+              const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'})); activePrintUrls.push(url);
+              const page=document.createElement('div'); page.className='print-page';
+              const img=document.createElement('img'); img.alt=`R${t.r+1}-C${t.c+1}`; img.src=url;
+              page.appendChild(img); dom.printArea.appendChild(page);
+              await waitForImage(img); check();
+            } else entries.push({name:`tile_R${t.r+1}_C${t.c+1}.${format}`,data:track(bytes)});
+            canvas.width=canvas.height=1; canvas=null;
+          }
+          check(); progress('파일 마무리 중…',active.length+1,active.length+2); await yieldFrame(); check();
+          const safeName=(settings.imgName || 'poster').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').slice(0,80);
+          if (kind === 'print') {
+            dom.progressModal.classList.remove('open');
+            showToast('인쇄 설정: 실제 크기 100% · 여백 없음 · 머리글/바닥글 끄기',7000);
+            window.print();
+          } else {
+            let blob, filename;
+            if (kind === 'zip') {
+              const notes=`PosterSplit Pro v2.2\n용지: ${L.paperW} x ${L.paperH} mm\n완성 크기: ${L.totalW/10} x ${L.totalH/10} cm\n출력: ${dpi} DPI / ${active.length}장\n이미지는 용지 전체 크기로 배치해 인쇄하세요. PNG/JPG 자체의 DPI 메타데이터에 의존하지 마세요.\n정확한 실제 크기 인쇄는 PDF를 권장합니다. 배율 100%, 페이지 맞춤 끄기.\n흰 이미지 안의 글자/선은 자동 제외하지 않습니다.\n`;
+              entries.push({name:'PRINT_README.txt',data:new TextEncoder().encode(notes)});
+              blob=await buildZipBlob(entries,check); filename=`${safeName}_${L.cols}x${L.rows}_${dpi}dpi.zip`;
+            } else if (kind === 'single') { blob=new Blob([entries[0].data],{type:'image/png'}); filename=entries[0].name; }
+            else { blob=buildMultiPagePdfBlob(pages); filename=`${safeName}_${L.cols}x${L.rows}_${dpi}dpi.pdf`; }
+            check(); triggerDownload(blob,filename);
+            showToast(`파일 생성 완료 · ${active.length}장 · ${dpi} DPI`,4000);
+          }
+          progress('완료',1,1);
+        } catch(err) {
+          if (kind === 'print') cleanupPrint();
+          if (err.message === 'EXPORT_CANCELLED') showToast('작업을 취소했습니다.');
+          else { console.error(err); showToast('출력 실패: '+err.message,6000); }
         } finally {
-          if (fullSrc) { fullSrc.width = 1; fullSrc.height = 1; }
+          if (canvas) canvas.width=canvas.height=1;
+          exportJob=null; dom.progressModal.classList.remove('open'); setExportLock(false);
         }
       }
+      async function exportZip() { return runExport('zip'); }
+      async function exportPdf() { return runExport('pdf'); }
+      async function directPrint() { return runExport('print'); }
+
 
       /* ======================================================================
          12. INTERACTIVE FREE CROP MODAL
@@ -3247,8 +3228,8 @@
         let nh = nw / normAspect;
         if (nh > 1) { nh = 1; nw = nh * normAspect; }
         if (nw > 1) { nw = 1; nh = nw / normAspect; }
-        cropUI.rect.w = clamp(nw, 0.05, 1);
-        cropUI.rect.h = clamp(nh, 0.05, 1);
+        cropUI.rect.w = nw;
+        cropUI.rect.h = nh;
         cropUI.rect.x = clamp(cx - cropUI.rect.w / 2, 0, 1 - cropUI.rect.w);
         cropUI.rect.y = clamp(cy - cropUI.rect.h / 2, 0, 1 - cropUI.rect.h);
         renderCropCanvas();
@@ -3258,7 +3239,7 @@
          13. TILE INSPECTOR MODAL
          ====================================================================== */
       function openTileModal(tileIndex) {
-        if (!state.rawImg || !state.layout) return;
+        if (!state.rawImg || !state.layout || !state.previewSourceCanvas || state.sourcePending) return;
         const L = state.layout;
         const idx = clamp(tileIndex, 0, L.totalPages - 1);
         state.inspectTileIndex = idx;
@@ -3268,10 +3249,11 @@
         dom.tileModalTitle.textContent = `낱장 상세 보기 — R${r + 1}-C${c + 1} (${idx + 1}/${L.totalPages})`;
         dom.tileModalInfo.textContent = `용지: ${L.paperName} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm) · 여백 ${L.margin}mm · 겹침 ${L.overlap}mm`;
 
-        const skipped = isTileSkipped(r, c);
+        const skipped = isTileSkipped(r, c, state);
         dom.btnToggleTileModal.textContent = skipped ? '이 페이지 포함하기' : '이 페이지 제외하기';
 
-        const rendered = renderTileCanvas(r, c, 120, state.previewSourceCanvas);
+        const modalDpi = Math.min(120, 1600 * 25.4 / Math.max(L.paperW,L.paperH));
+        const rendered = renderTileCanvas(r, c, modalDpi, state.previewSourceCanvas);
         dom.tileModalCanvas.width = rendered.width;
         dom.tileModalCanvas.height = rendered.height;
         dom.tileModalCanvas.getContext('2d').drawImage(rendered, 0, 0);
@@ -3282,34 +3264,27 @@
         dom.tileModal.classList.add('open');
       }
 
-      async function downloadSingleTile() {
-        if (!state.rawImg || !state.layout) return;
-        const L = state.layout;
-        const idx = state.inspectTileIndex;
-        const r = Math.floor(idx / L.cols);
-        const c = idx % L.cols;
-        const dpi = resolveExportDpi();
-        const fullSrc = buildProcessedSourceCanvas(0);
-        const tileCnv = renderTileCanvas(r, c, dpi, fullSrc);
-        const blob = await new Promise((res) => tileCnv.toBlob(res, 'image/png'));
-        tileCnv.width = 1; tileCnv.height = 1;
-        fullSrc.width = 1; fullSrc.height = 1;
-        triggerDownload(blob, `tile_R${r + 1}_C${c + 1}_${L.paperName}_${dpi}dpi.png`);
-        showToast(`R${r + 1}-C${c + 1} 개별 PNG 저장 완료`);
-      }
+      async function downloadSingleTile() { return runExport('single'); }
+
 
       /* ======================================================================
          14. IMAGE LOADING & PROCEDURAL SAMPLE POSTER
          ====================================================================== */
+      let imageLoadId = 0;
       function loadImageFromFile(file) {
         if (!file || !file.type.startsWith('image/')) {
           showToast('PNG, JPG, WEBP 등 지원되는 이미지 파일을 선택해주세요.');
           return;
         }
+        if (exportJob) return;
+        if (file.size > 50 * 1024 * 1024) { showToast('이미지 파일은 50MB 이하로 선택해주세요.'); return; }
+        const loadId = ++imageLoadId;
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
           URL.revokeObjectURL(url);
+          if (loadId !== imageLoadId || exportJob) return;
+          if (img.naturalWidth * img.naturalHeight > 80000000) { showToast('8천만 픽셀 이하 이미지를 사용해주세요.'); return; }
           applyLoadedImage(img, file.name.replace(/\.[^.]+$/, ''));
         };
         img.onerror = () => {
@@ -3330,7 +3305,10 @@
         state.zoom = 100;
         state.panX = 0;
         state.panY = 0;
-        state.excludedTiles.clear();
+        state.excludedTiles.clear(); state.includedTiles.clear(); state.blankTiles.clear();
+        if (state.previewSourceCanvas) state.previewSourceCanvas.width = state.previewSourceCanvas.height = 1;
+        state.previewSourceCanvas = null;
+        dom.cropModal.classList.remove('open'); dom.tileModal.classList.remove('open');
 
         dom.fineRotRange.value = 0;
         dom.fineRotNum.value = 0;
@@ -3352,6 +3330,8 @@
       }
 
       function generateSamplePoster() {
+        if (exportJob) return;
+        const loadId = ++imageLoadId;
         const c = document.createElement('canvas');
         c.width = 2700;
         c.height = 1800;
@@ -3397,14 +3377,14 @@
 
         ctx.fillStyle = '#a5b4fc';
         ctx.font = '600 52px sans-serif';
-        ctx.fillText('V2.0 PRECISION MULTI-PAGE PRINT STUDIO', 185, 435);
+        ctx.fillText('V2.2 PRECISION MULTI-PAGE PRINT STUDIO', 185, 435);
 
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.font = '600 38px monospace';
         ctx.fillText('2700 × 1800 PX · 3:2 HIGH-RESOLUTION SAMPLE', 185, 1640);
 
         const img = new Image();
-        img.onload = () => applyLoadedImage(img, 'sample_poster_v2');
+        img.onload = () => { if (loadId === imageLoadId && !exportJob) applyLoadedImage(img, 'sample_poster_v2'); };
         img.src = c.toDataURL('image/png');
       }
 
@@ -3414,12 +3394,37 @@
       let isDragging = false, dragMoved = false;
       let dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
 
+      let previewFrame = 0;
+      function queuePreview() {
+        if (!previewFrame) previewFrame = requestAnimationFrame(() => { previewFrame = 0; renderPreview(); });
+      }
+      function flushPreview() {
+        if (previewFrame) { cancelAnimationFrame(previewFrame); previewFrame = 0; }
+        renderPreview();
+      }
       function getCanvasPt(e, canvasEl) {
         const rect = canvasEl.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : (e.changedTouches ? e.changedTouches[0].clientX : e.clientX);
-        const cy = e.touches ? e.touches[0].clientY : (e.changedTouches ? e.changedTouches[0].clientY : e.clientY);
-        return { x: cx - rect.left, y: cy - rect.top };
+        const point = e.touches?.[0] ?? e.changedTouches?.[0] ?? e;
+        const ratio = canvasEl === dom.previewCanvas ? (window.devicePixelRatio || 1) : 1;
+        return { x: (point.clientX - rect.left) * canvasEl.width / Math.max(1,rect.width) / ratio,
+                 y: (point.clientY - rect.top) * canvasEl.height / Math.max(1,rect.height) / ratio };
       }
+      function bindPointerDrag(canvas, down, move, up) {
+        let pointer = null;
+        canvas.addEventListener('pointerdown', e => {
+          if (exportJob || pointer !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          e.preventDefault(); pointer = e.pointerId; canvas.setPointerCapture(pointer); down(e);
+        });
+        canvas.addEventListener('pointermove', e => { if (!exportJob && (pointer === null || pointer === e.pointerId)) move(e); });
+        canvas.addEventListener('pointerup', e => {
+          if (pointer !== e.pointerId) return;
+          try { up(e); } finally { if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer); pointer = null; }
+        });
+        const cancel = () => { pointer = null; isDragging = false; cropUI.dragMode = null; canvas.classList.remove('dragging'); queuePreview(); };
+        canvas.addEventListener('pointercancel', cancel);
+        canvas.addEventListener('lostpointercapture', () => { if (pointer !== null) cancel(); });
+      }
+
 
       function hitRect(x, y, box) {
         return x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
@@ -3445,7 +3450,7 @@
           // Hover cursor feedback over tile buttons
           let overBtn = false;
           for (const t of state.previewTransform.tiles) {
-            if (hitRect(pt.x, pt.y, t.checkBox) || hitRect(pt.x, pt.y, t.zoomBox)) {
+            if (t.w >= 56 && t.h >= 44 && (hitRect(pt.x, pt.y, t.checkBox) || hitRect(pt.x, pt.y, t.zoomBox))) {
               overBtn = true;
               break;
             }
@@ -3460,7 +3465,7 @@
 
         state.panX = startPanX + dx / state.previewTransform.scale;
         state.panY = startPanY + dy / state.previewTransform.scale;
-        renderPreview();
+        queuePreview();
       }
 
       function onPreviewUp(e) {
@@ -3469,6 +3474,7 @@
         dom.previewCanvas.classList.remove('dragging');
 
         if (dragMoved) {
+          flushPreview();
           scheduleBlankDetection();
           return;
         }
@@ -3476,12 +3482,9 @@
         if (!state.previewTransform) return;
         const pt = getCanvasPt(e, dom.previewCanvas);
         for (const t of state.previewTransform.tiles) {
+          if (t.w < 56 || t.h < 44) continue;
           if (hitRect(pt.x, pt.y, t.checkBox)) {
-            if (state.excludedTiles.has(t.key)) {
-              state.excludedTiles.delete(t.key);
-            } else {
-              state.excludedTiles.add(t.key);
-            }
+            toggleTile(t.r, t.c);
             updateStatusUI();
             renderPreview(false);
             return;
@@ -3641,31 +3644,15 @@
             x = clamp(sr.x + dx, 0, 1 - sr.w);
             y = clamp(sr.y + dy, 0, 1 - sr.h);
           } else {
-            let x1 = sr.x, y1 = sr.y, x2 = sr.x + sr.w, y2 = sr.y + sr.h;
-            if (cropUI.dragMode.includes('w')) x1 = clamp(sr.x + dx, 0, x2 - minS);
-            if (cropUI.dragMode.includes('e')) x2 = clamp(sr.x + sr.w + dx, x1 + minS, 1);
-            if (cropUI.dragMode.includes('n')) y1 = clamp(sr.y + dy, 0, y2 - minS);
-            if (cropUI.dragMode.includes('s')) y2 = clamp(sr.y + sr.h + dy, y1 + minS, 1);
-            x = x1; y = y1; rw = x2 - x1; rh = y2 - y1;
-
-            if (cropUI.aspect && state.rawImg) {
-              const normAspect = cropUI.aspect / (state.rawImg.naturalWidth / state.rawImg.naturalHeight);
-              rh = rw / normAspect;
-              if (y + rh > 1) { rh = 1 - y; rw = rh * normAspect; }
-              if (x + rw > 1) { rw = 1 - x; rh = rw / normAspect; }
-            }
+            const next = resizeCrop(sr, cropUI.dragMode, dx, dy, cropUI.aspect ? cropUI.aspect / (state.rawImg.naturalWidth / state.rawImg.naturalHeight) : null);
+            x = next.x; y = next.y; rw = next.w; rh = next.h;
           }
           cropUI.rect = { x, y, w: rw, h: rh };
           renderCropCanvas();
         };
         const onCropUp = () => { cropUI.dragMode = null; };
 
-        dom.cropCanvas.addEventListener('mousedown', onCropDown);
-        window.addEventListener('mousemove', onCropMove);
-        window.addEventListener('mouseup', onCropUp);
-        dom.cropCanvas.addEventListener('touchstart', onCropDown, { passive: true });
-        window.addEventListener('touchmove', onCropMove, { passive: true });
-        window.addEventListener('touchend', onCropUp);
+        bindPointerDrag(dom.cropCanvas, onCropDown, onCropMove, onCropUp);
 
         // Paper & Orientation
         dom.paperSelect.addEventListener('change', (e) => {
@@ -3691,6 +3678,7 @@
           dom.splitModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           state.splitMode = btn.dataset.mode;
+          if (state.splitMode === 'size') { state.panX = 0; state.panY = 0; }
           dom.panelAxis.style.display = state.splitMode === 'axis' ? 'flex' : 'none';
           dom.panelGrid.style.display = state.splitMode === 'grid' ? 'flex' : 'none';
           dom.panelSize.style.display = state.splitMode === 'size' ? 'flex' : 'none';
@@ -3790,11 +3778,13 @@
         });
         dom.btnSelectAllTiles.addEventListener('click', () => {
           state.excludedTiles.clear();
+          for (const t of allTiles()) state.includedTiles.add(tileKey(t.r, t.c));
           updateStatusUI();
           renderPreview(false);
         });
         dom.btnDeselectAllTiles.addEventListener('click', () => {
           if (!state.layout) return;
+          state.includedTiles.clear();
           for (let r = 0; r < state.layout.rows; r++) {
             for (let c = 0; c < state.layout.cols; c++) {
               state.excludedTiles.add(tileKey(r, c));
@@ -3877,8 +3867,7 @@
           const r = Math.floor(state.inspectTileIndex / L.cols);
           const c = state.inspectTileIndex % L.cols;
           const key = tileKey(r, c);
-          if (state.excludedTiles.has(key)) state.excludedTiles.delete(key);
-          else state.excludedTiles.add(key);
+          toggleTile(r, c);
           updateStatusUI();
           renderPreview(false);
           openTileModal(state.inspectTileIndex);
@@ -3886,17 +3875,42 @@
         dom.btnDownloadSingleTile.addEventListener('click', downloadSingleTile);
 
         // Preview Canvas Pointer
-        dom.previewCanvas.addEventListener('mousedown', onPreviewDown);
-        window.addEventListener('mousemove', onPreviewMove);
-        window.addEventListener('mouseup', onPreviewUp);
-        dom.previewCanvas.addEventListener('touchstart', onPreviewDown, { passive: true });
-        window.addEventListener('touchmove', onPreviewMove, { passive: true });
-        window.addEventListener('touchend', onPreviewUp);
+        bindPointerDrag(dom.previewCanvas, onPreviewDown, onPreviewMove, onPreviewUp);
 
-        window.addEventListener('resize', () => renderPreview(false));
+        window.addEventListener('resize', () => { queuePreview(); if (dom.cropModal.classList.contains('open')) renderCropCanvas(); });
+        document.getElementById('cancelExport').addEventListener('click', () => { if (exportJob) { exportJob.cancelled = true; dom.progressStatus.textContent = '작업 취소 중…'; } });
+        window.addEventListener('afterprint', cleanupPrint);
+        window.addEventListener('pagehide', cleanupPrint);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (exportJob) exportJob.cancelled = true; else { dom.cropModal.classList.remove('open'); dom.tileModal.classList.remove('open'); } } });
       }
 
+      function resizeCrop(sr, handle, dx, dy, ratio) {
+        if (!ratio) {
+          let x1 = sr.x, y1 = sr.y, x2 = sr.x + sr.w, y2 = sr.y + sr.h;
+          if (handle.includes('w')) x1 = clamp(x1 + dx, 0, x2 - .005);
+          if (handle.includes('e')) x2 = clamp(x2 + dx, x1 + .005, 1);
+          if (handle.includes('n')) y1 = clamp(y1 + dy, 0, y2 - .005);
+          if (handle.includes('s')) y2 = clamp(y2 + dy, y1 + .005, 1);
+          return {x:x1,y:y1,w:x2-x1,h:y2-y1};
+        }
+        const west = handle.includes('w'), east = handle.includes('e'), north = handle.includes('n'), south = handle.includes('s');
+        const corner = (west || east) && (north || south);
+        const ax = west ? sr.x + sr.w : east ? sr.x : sr.x + sr.w / 2;
+        const ay = north ? sr.y + sr.h : south ? sr.y : sr.y + sr.h / 2;
+        let w = sr.w + (west ? -dx : east ? dx : 0);
+        let height = sr.h + (north ? -dy : south ? dy : 0);
+        if (!(west || east) || (corner && Math.abs(dy / sr.h) > Math.abs(dx / sr.w))) w = height * ratio;
+        const maxW = Math.min(west ? ax : east ? 1 - ax : 2 * Math.min(ax, 1-ax),
+          (north ? ay : south ? 1-ay : 2 * Math.min(ay,1-ay)) * ratio);
+        w = clamp(w, Math.min(.005, maxW), maxW); height = w / ratio;
+        return { x: west ? ax-w : east ? ax : ax-w/2,
+          y: north ? ay-height : south ? ay : ay-height/2, w, h:height };
+      }
+
+
       setupEvents();
+      dom.optSkipBlank.title = '이미지 영역과 겹치지 않는 흰 페이지만 제외합니다. 작은 글자·옅은 선·이미지 내부의 흰 페이지는 보존합니다. 수동 포함이 우선합니다.';
+      const qualityNote = document.createElement('p'); qualityNote.id = 'qualityNote'; qualityNote.style.cssText = 'font-size:11px;margin:8px 0;line-height:1.5'; qualityNote.setAttribute('role','status'); dom.exportDpi.parentElement.parentElement.appendChild(qualityNote);
       computeLayout();
     })();
   </script>
