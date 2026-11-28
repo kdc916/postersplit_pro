@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PosterSplit Pro v2.0 - 분할 인쇄용 이미지 분할 스튜디오</title>
+  <title>PosterSplit Pro v2.1 - 분할 인쇄용 이미지 분할 스튜디오</title>
   <style>
     /* ==========================================================================
        PosterSplit Pro v2.0 — Zero-Dependency 100% Offline Dark Studio Theme
@@ -800,7 +800,7 @@
           <div>
             <div class="brand-title">
               PosterSplit Pro
-              <span class="v-badge">v2.0</span>
+              <span class="v-badge">v2.1</span>
             </div>
             <div class="brand-sub">전문가용 분할 인쇄 스튜디오</div>
           </div>
@@ -1024,34 +1024,42 @@
           <div class="col">
             <label class="lbl">
               <span>프린터 여백 (0mm = 무여백)</span>
-              <span class="val-tag" id="marginVal">8 mm</span>
+              <span class="val-tag" id="marginVal">10 mm</span>
             </label>
-            <input type="range" id="marginRange" min="0" max="20" step="1" value="8" />
+            <input type="range" id="marginRange" min="0" max="20" step="1" value="10" />
           </div>
 
           <div class="col">
             <label class="lbl">
-              <span>겹침 / 풀칠 여백</span>
-              <span class="val-tag" id="overlapVal">8 mm</span>
+              <span>풀칠탭 / 겹침 너비</span>
+              <span class="val-tag" id="overlapVal">10 mm</span>
             </label>
-            <input type="range" id="overlapRange" min="0" max="20" step="1" value="8" />
+            <input type="range" id="overlapRange" min="0" max="20" step="1" value="10" />
+          </div>
+
+          <div class="col">
+            <label class="lbl">풀칠 영역 방식 (Glue Tab Mode)</label>
+            <div class="segmented" id="glueModeSeg">
+              <button class="seg-btn active" data-gmode="blank" title="원본 이미지를 엄격히 클리핑하고 풀칠탭은 순백색+빗금으로 표시">빈 풀칠탭 (권장)</button>
+              <button class="seg-btn" data-gmode="bleed" title="원본 이미지를 풀칠탭까지 확장(Bleed)하여 절단 오차 방지">이미지 확장 (Bleed)</button>
+            </div>
           </div>
 
           <div class="divider col" style="gap:5px;">
             <label class="toggle-row">
-              <span class="toggle-label">재단선 (Crop Marks)<span class="toggle-sub">모서리 절단 가이드</span></span>
+              <span class="toggle-label">재단선 (Crop Marks)<span class="toggle-sub">절단 경계 바깥 여백 L자 실선</span></span>
               <span class="switch"><input type="checkbox" id="optCropMarks" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
-              <span class="toggle-label">정렬 십자선 (Registration Marks)<span class="toggle-sub">4모서리 정밀 십자+원형 마크</span></span>
+              <span class="toggle-label">정렬 십자선 (Registration Marks)<span class="toggle-sub">이미지 4모서리 외곽 정밀 조준점</span></span>
               <span class="switch"><input type="checkbox" id="optRegMarks" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
-              <span class="toggle-label">겹침 점선 (Overlap Lines)<span class="toggle-sub">인접 페이지 겹침 경계선</span></span>
+              <span class="toggle-label">맞춤선 (Join / Align Line)<span class="toggle-sub">풀칠탭 경계 점선 (절단 금지선)</span></span>
               <span class="switch"><input type="checkbox" id="optOverlapLines" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
-              <span class="toggle-label">풀칠 영역 빗금 &amp; 문구 표시<span class="toggle-sub">우측·하단 내부 겹침에 풀칠/GLUE 인쇄</span></span>
+              <span class="toggle-label">풀칠탭 빗금 &amp; 문구 표시<span class="toggle-sub">우측·하단 풀칠탭 전용 (이미지 침범 없음)</span></span>
               <span class="switch"><input type="checkbox" id="optGlueHatch" checked /><span class="slider"></span></span>
             </label>
             <label class="toggle-row">
@@ -1148,8 +1156,8 @@
             <div class="col">
               <label class="lbl">ZIP 이미지 포맷</label>
               <select id="exportFormat">
-                <option value="png">PNG (무손실)</option>
-                <option value="jpg" selected>JPEG (고화질 92%)</option>
+                <option value="png" selected>PNG (무손실)</option>
+                <option value="jpg">JPEG (고화질 92%)</option>
               </select>
             </div>
           </div>
@@ -1188,7 +1196,7 @@
       <header class="preview-toolbar">
         <div class="toolbar-group">
           <button class="chip-toggle active" id="viewLabels"><span class="chip-dot" style="background:#6366f1;"></span>페이지 배지</button>
-          <button class="chip-toggle active" id="viewOverlap"><span class="chip-dot" style="background:#f59e0b;"></span>겹침/풀칠</button>
+          <button class="chip-toggle active" id="viewOverlap"><span class="chip-dot" style="background:#f59e0b;"></span>맞춤선 가이드</button>
           <button class="chip-toggle active" id="viewMargins"><span class="chip-dot" style="background:#06b6d4;"></span>여백/정렬선</button>
         </div>
 
@@ -1370,8 +1378,9 @@
         fitMode: 'contain',  // contain | cover | stretch
         bgColor: '#ffffff',
 
-        margin: 8,           // mm
-        overlap: 8,          // mm
+        margin: 10,          // mm (M)
+        overlap: 10,         // mm (G - Glue tab width)
+        glueMode: 'blank',   // 'blank' (빈 풀칠탭) | 'bleed' (이미지 확장 겹침)
         optCropMarks: true,
         optRegMarks: true,
         optOverlapLines: true,
@@ -1389,7 +1398,7 @@
         lineArtThreshold: 65,
 
         exportDpi: '300',    // '150' | '300' | 'source'
-        exportFormat: 'jpg', // png | jpg
+        exportFormat: 'png', // png | jpg
         optPdfGuide: true,
 
         // Preview layer toggles
@@ -1469,6 +1478,7 @@
         marginVal: $('marginVal'),
         overlapRange: $('overlapRange'),
         overlapVal: $('overlapVal'),
+        glueModeSeg: $('glueModeSeg'),
         optCropMarks: $('optCropMarks'),
         optRegMarks: $('optRegMarks'),
         optOverlapLines: $('optOverlapLines'),
@@ -1741,13 +1751,13 @@
 
         const maxMargin = Math.floor(Math.min(paperW, paperH) * 0.25);
         const margin = clamp(state.margin, 0, maxMargin);
-        const printW = Math.max(15, paperW - 2 * margin);
-        const printH = Math.max(15, paperH - 2 * margin);
+        const printW = Math.max(15, paperW - 2 * margin); // Aw
+        const printH = Math.max(15, paperH - 2 * margin); // Ah
         const maxOverlap = Math.floor(Math.min(printW, printH) * 0.4);
-        const overlap = clamp(state.overlap, 0, maxOverlap);
+        const overlap = clamp(state.overlap, 0, maxOverlap); // G
 
-        const stepX = Math.max(5, printW - overlap);
-        const stepY = Math.max(5, printH - overlap);
+        const multiStepX = Math.max(5, printW - overlap);
+        const multiStepY = Math.max(5, printH - overlap);
 
         const rot = getRotatedBoundingDims();
         const imgRatio = rot.effW / rot.effH;
@@ -1768,8 +1778,10 @@
               for (let r = 1; r <= maxDim; r++) {
                 const total = c * r;
                 if (total === n || (n > 1 && Math.abs(total - n) <= 1 && total >= n)) {
-                  const tw = c * printW - (c - 1) * overlap;
-                  const th = r * printH - (r - 1) * overlap;
+                  const sw = c > 1 ? multiStepX : printW;
+                  const sh = r > 1 ? multiStepY : printH;
+                  const tw = c * sw;
+                  const th = r * sh;
                   const ratioDiff = Math.abs(Math.log((tw / th) / imgRatio));
                   const score = ratioDiff + (total === n ? 0 : 0.35);
                   if (score < bestScore) { bestScore = score; bestPair = [c, r]; }
@@ -1777,7 +1789,7 @@
               }
             }
             if (bestScore === Infinity) {
-              const approxC = clamp(Math.round(Math.sqrt(n * imgRatio * (stepY / stepX))), 1, 10);
+              const approxC = clamp(Math.round(Math.sqrt(n * imgRatio * (multiStepY / multiStepX))), 1, 10);
               const approxR = clamp(Math.round(n / approxC), 1, 10);
               bestPair = [approxC, approxR];
             }
@@ -1790,24 +1802,35 @@
               (type === 'short' && rot.effW < rot.effH);
             if (useCols) {
               cols = count;
-              const tw = cols * printW - (cols - 1) * overlap;
-              rows = clamp(Math.ceil((tw / imgRatio - overlap - 0.5) / stepY), 1, 10);
+              const sw = cols > 1 ? multiStepX : printW;
+              const tw = cols * sw;
+              const neededH = tw / imgRatio;
+              rows = neededH <= printH + 0.5 ? 1 : clamp(Math.ceil((neededH - 0.5) / multiStepY), 1, 10);
             } else {
               rows = count;
-              const th = rows * printH - (rows - 1) * overlap;
-              cols = clamp(Math.ceil((th * imgRatio - overlap - 0.5) / stepX), 1, 10);
+              const sh = rows > 1 ? multiStepY : printH;
+              const th = rows * sh;
+              const neededW = th * imgRatio;
+              cols = neededW <= printW + 0.5 ? 1 : clamp(Math.ceil((neededW - 0.5) / multiStepX), 1, 10);
             }
           }
         } else if (state.splitMode === 'size') {
           const targetMm = clamp((parseFloat(state.targetCm) || 60) * 10, 100, 5000);
           const targetW = state.sizeBasis === 'width' ? targetMm : targetMm * imgRatio;
           const targetH = state.sizeBasis === 'width' ? targetMm / imgRatio : targetMm;
-          cols = clamp(Math.ceil((targetW - overlap - 0.5) / stepX), 1, 10);
-          rows = clamp(Math.ceil((targetH - overlap - 0.5) / stepY), 1, 10);
+          cols = targetW <= printW + 0.5 ? 1 : clamp(Math.ceil((targetW - 0.5) / multiStepX), 1, 10);
+          rows = targetH <= printH + 0.5 ? 1 : clamp(Math.ceil((targetH - 0.5) / multiStepY), 1, 10);
         }
 
-        const totalW = cols * printW - (cols - 1) * overlap;
-        const totalH = rows * printH - (rows - 1) * overlap;
+        // Exact visible tile effective dimensions (Sw, Sh)
+        // C > 1 => Sw = Aw - G, C === 1 => Sw = Aw
+        // R > 1 => Sh = Ah - G, R === 1 => Sh = Ah
+        const stepX = cols > 1 ? multiStepX : printW; // Sw
+        const stepY = rows > 1 ? multiStepY : printH; // Sh
+
+        // Exact final assembled poster size: TotalW = C * Sw, TotalH = R * Sh
+        const totalW = cols * stepX;
+        const totalH = rows * stepY;
 
         let baseW, baseH;
         if (state.fitMode === 'stretch') {
@@ -1838,7 +1861,7 @@
           paperW, paperH,
           margin, overlap,
           printW, printH,
-          stepX, stepY,
+          stepX, stepY, // Sw, Sh (actual visible tile image width/height)
           cols, rows, totalPages,
           totalW, totalH,
           drawW, drawH,
@@ -1953,8 +1976,9 @@
             ctx.fillStyle = state.bgColor;
             ctx.fillRect(0, 0, sampleSize, sampleSize);
 
-            const sx = sampleSize / L.printW;
-            const sy = sampleSize / L.printH;
+            // Analyze strictly the visible tile area [c*Sw, (c+1)*Sw] x [r*Sh, (r+1)*Sh]
+            const sx = sampleSize / L.stepX;
+            const sy = sampleSize / L.stepY;
             const tilePosterX = c * L.stepX;
             const tilePosterY = r * L.stepY;
 
@@ -2062,12 +2086,7 @@
         ctx.fillRect(
           originX - outerMargin * scale,
           originY - outerMargin * scale,
-          fullVisW * scale,
-          fullVisH * scale
-        );
-        ctx.restore();
-
-        // Printable Poster Content
+        // Printable Poster Content (Exact Assembled View: TotalW = C*Sw, TotalH = R*Sh)
         ctx.save();
         ctx.beginPath();
         ctx.rect(originX, originY, L.totalW * scale, L.totalH * scale);
@@ -2086,22 +2105,27 @@
           L.rot
         );
 
-        // Overlap & Glue Strips Preview
+        // Join / Align Seam Indicators (along exact seam boundaries x = c*Sw, y = r*Sh)
         if (state.viewOverlap && L.overlap > 0) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.9)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 4]);
           for (let c = 1; c < L.cols; c++) {
-            const ox = originX + c * L.stepX * scale;
-            const ow = L.overlap * scale;
-            ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
-            ctx.fillRect(ox, originY, ow, L.totalH * scale);
-            if (state.optGlueHatch) drawHatching(ctx, ox, originY, ow, L.totalH * scale, 7, 'rgba(245, 158, 11, 0.45)');
+            const sx = originX + c * L.stepX * scale;
+            ctx.beginPath();
+            ctx.moveTo(sx, originY);
+            ctx.lineTo(sx, originY + L.totalH * scale);
+            ctx.stroke();
           }
           for (let r = 1; r < L.rows; r++) {
-            const oy = originY + r * L.stepY * scale;
-            const oh = L.overlap * scale;
-            ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
-            ctx.fillRect(originX, oy, L.totalW * scale, oh);
-            if (state.optGlueHatch) drawHatching(ctx, originX, oy, L.totalW * scale, oh, 7, 'rgba(245, 158, 11, 0.45)');
+            const sy = originY + r * L.stepY * scale;
+            ctx.beginPath();
+            ctx.moveTo(originX, sy);
+            ctx.lineTo(originX + L.totalW * scale, sy);
+            ctx.stroke();
           }
+          ctx.restore();
         }
         ctx.restore();
 
@@ -2115,15 +2139,15 @@
           ctx.restore();
         }
 
-        // Individual Tiles, Interactive Controls & Skipped Overlays
+        // Individual Tiles (Each tile occupies exact Sw x Sh on the assembled poster)
         let pageIdx = 0;
         for (let r = 0; r < L.rows; r++) {
           for (let c = 0; c < L.cols; c++) {
             pageIdx++;
             const tx = originX + c * L.stepX * scale;
             const ty = originY + r * L.stepY * scale;
-            const tw = L.printW * scale;
-            const th = L.printH * scale;
+            const tw = L.stepX * scale;
+            const th = L.stepY * scale;
             const key = tileKey(r, c);
             const isBlankAuto = state.optSkipBlank && state.blankTiles.has(key);
             const isManualEx = state.excludedTiles.has(key);
@@ -2258,36 +2282,45 @@
       }
 
       /* ======================================================================
-         7. HIGH-RES SINGLE TILE RENDERER (Crop, Reg, Glue Hatch, 5cm Ruler)
+         7. HIGH-RES SINGLE TILE RENDERER (v2.1 Exact Step + Glue Tab Geometry)
          ====================================================================== */
-      function drawRegistrationMark(ctx, x, y, pxPerMm) {
-        const r = pxPerMm * 1.4;
-        const arm = pxPerMm * 2.8;
+      function drawOuterRegistrationMark(ctx, cx, cy, pxPerMm, visRect) {
+        // Aligned precisely to visible image corner (cx, cy), clipped STRICTLY outside visRect
+        // so zero pixels of the crosshair or target circle ever intrude into the visible image!
+        const r = pxPerMm * 1.45;
+        const arm = pxPerMm * 2.9;
         ctx.save();
-        ctx.strokeStyle = '#1e293b';
+        ctx.beginPath();
+        // Even-odd clip: entire page minus visible image rectangle
+        ctx.rect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        ctx.rect(visRect.x, visRect.y, visRect.w, visRect.h);
+        ctx.clip('evenodd');
+
+        ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = Math.max(1, pxPerMm * 0.22);
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.moveTo(x - arm, y); ctx.lineTo(x + arm, y);
-        ctx.moveTo(x, y - arm); ctx.lineTo(x, y + arm);
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.moveTo(cx - arm, cy); ctx.lineTo(cx + arm, cy);
+        ctx.moveTo(cx, cy - arm); ctx.lineTo(cx, cy + arm);
         ctx.stroke();
         ctx.restore();
       }
 
-      function drawGlueAreaStrip(ctx, x, y, w, h, vertical, pxPerMm) {
+      function drawGlueTabStrip(ctx, x, y, w, h, vertical, pxPerMm, isBleedMode) {
+        if (w <= 0.5 || h <= 0.5) return;
         ctx.save();
         ctx.beginPath();
         ctx.rect(x, y, w, h);
         ctx.clip();
 
-        // Subtle semi-transparent white wash so hatching & label remain legible
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        // Mode A (blank): pure white background; Mode B (bleed): translucent white wash over extended image
+        ctx.fillStyle = isBleedMode ? 'rgba(255, 255, 255, 0.42)' : '#ffffff';
         ctx.fillRect(x, y, w, h);
 
-        // Diagonal light gray hatching
-        ctx.strokeStyle = 'rgba(100, 116, 139, 0.45)';
-        ctx.lineWidth = Math.max(1, pxPerMm * 0.22);
-        const step = pxPerMm * 3.0;
+        // Subtle diagonal hatching
+        ctx.strokeStyle = isBleedMode ? 'rgba(100, 116, 139, 0.36)' : 'rgba(148, 163, 184, 0.52)';
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.2);
+        const step = pxPerMm * 3.2;
         const maxD = w + h;
         ctx.beginPath();
         for (let d = -h; d < maxD; d += step) {
@@ -2296,15 +2329,15 @@
         }
         ctx.stroke();
 
-        // "풀칠 / GLUE" label
-        const fontSize = Math.max(9, Math.min(pxPerMm * 2.6, (vertical ? w : h) * 0.55));
-        if (fontSize >= 8) {
+        // Label text strictly inside the glue tab
+        const fontSize = Math.max(8, Math.min(pxPerMm * 2.4, (vertical ? w : h) * 0.52));
+        if (fontSize >= 7.5) {
           ctx.font = `700 ${fontSize}px sans-serif`;
-          ctx.fillStyle = 'rgba(51, 65, 85, 0.85)';
+          ctx.fillStyle = isBleedMode ? 'rgba(30, 41, 59, 0.85)' : 'rgba(71, 85, 105, 0.85)';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
-          const label = '풀칠 / GLUE';
+          const label = isBleedMode ? '풀칠 (겹침)' : '풀칠 / GLUE';
           const span = vertical ? h : w;
           const count = Math.max(1, Math.min(4, Math.floor(span / (pxPerMm * 65))));
           for (let i = 1; i <= count; i++) {
@@ -2323,26 +2356,12 @@
         ctx.restore();
       }
 
-      function drawCalibrationBar5cm(ctx, mPx, pPxW, pPxH, pagePxW, pagePxH, pxPerMm) {
+      function drawCalibrationBar5cm(ctx, barX, barY, pxPerMm) {
         const lenPx = 50 * pxPerMm; // Exact 50.0mm = 5.0cm
-        if (lenPx > pagePxW - pxPerMm * 10) return;
-
-        const inMargin = mPx >= pxPerMm * 6.5;
-        const barX = mPx + pxPerMm * 1;
-        const barY = inMargin ? (mPx + pPxH + pxPerMm * 3.6) : (mPx + pPxH - pxPerMm * 4.5);
-
         ctx.save();
-        if (!inMargin) {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-          ctx.fillRect(barX - pxPerMm * 1.5, barY - pxPerMm * 4.8, lenPx + pxPerMm * 28, pxPerMm * 7.8);
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = Math.max(1, pxPerMm * 0.2);
-          ctx.strokeRect(barX - pxPerMm * 1.5, barY - pxPerMm * 4.8, lenPx + pxPerMm * 28, pxPerMm * 7.8);
-        }
-
         ctx.strokeStyle = '#0f172a';
         ctx.fillStyle = '#0f172a';
-        ctx.lineWidth = Math.max(1, pxPerMm * 0.25);
+        ctx.lineWidth = Math.max(1, pxPerMm * 0.24);
 
         // Baseline
         ctx.beginPath();
@@ -2353,24 +2372,24 @@
         for (let mm = 0; mm <= 50; mm += 5) {
           const tx = barX + mm * pxPerMm;
           const isCm = mm % 10 === 0;
-          const tickH = isCm ? pxPerMm * 2.4 : pxPerMm * 1.3;
+          const tickH = isCm ? pxPerMm * 2.2 : pxPerMm * 1.2;
           ctx.moveTo(tx, barY);
           ctx.lineTo(tx, barY - tickH);
         }
         ctx.stroke();
 
         // Numbers 0..5
-        const numFont = Math.max(8, Math.round(pxPerMm * 1.9));
+        const numFont = Math.max(8, Math.round(pxPerMm * 1.75));
         ctx.font = `600 ${numFont}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         for (let cm = 0; cm <= 5; cm++) {
-          ctx.fillText(`${cm}`, barX + cm * 10 * pxPerMm, barY + pxPerMm * 0.5);
+          ctx.fillText(`${cm}`, barX + cm * 10 * pxPerMm, barY + pxPerMm * 0.45);
         }
 
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText('5cm (배율 확인용)', barX + lenPx + pxPerMm * 2.5, barY - pxPerMm * 0.6);
+        ctx.fillText('5cm (100% 배율 확인)', barX + lenPx + pxPerMm * 2.2, barY - pxPerMm * 0.5);
         ctx.restore();
       }
 
@@ -2387,136 +2406,180 @@
         canvas.height = pagePxH;
         const ctx = canvas.getContext('2d');
 
-        // 1. Paper white background
+        // 1. Paper pure white background
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, pagePxW, pagePxH);
 
         const mPx = L.margin * pxPerMm;
-        const pPxW = L.printW * pxPerMm;
-        const pPxH = L.printH * pxPerMm;
+        const swPx = L.stepX * pxPerMm;  // Visible image width (Sw)
+        const shPx = L.stepY * pxPerMm;  // Visible image height (Sh)
+        const ovPx = L.overlap * pxPerMm; // Glue tab width (G)
 
-        // 2. Clipped printable content
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(mPx, mPx, pPxW, pPxH);
-        ctx.clip();
+        // Glue tabs exist ONLY on interior right (c < C - 1) and interior bottom (r < R - 1)
+        const hasRightTab = (col < L.cols - 1) && (L.overlap > 0);
+        const hasBottomTab = (row < L.rows - 1) && (L.overlap > 0);
 
-        ctx.fillStyle = state.bgColor;
-        ctx.fillRect(mPx, mPx, pPxW, pPxH);
+        const x0 = mPx;
+        const y0 = mPx;
+        const xVisEnd = mPx + swPx;
+        const yVisEnd = mPx + shPx;
+        const xTabEnd = xVisEnd + (hasRightTab ? ovPx : 0);
+        const yTabEnd = yVisEnd + (hasBottomTab ? ovPx : 0);
+        const visRect = { x: x0, y: y0, w: swPx, h: shPx };
 
         const tilePosterX = col * L.stepX;
         const tilePosterY = row * L.stepY;
+        const isBleedMode = state.glueMode === 'bleed';
+
+        // 2. Render Image (Mode A: strict clip to [M, M+Sw]x[M, M+Sh]; Mode B: extend +G into glue tabs)
+        const imgClipW = isBleedMode ? (xTabEnd - x0) : swPx;
+        const imgClipH = isBleedMode ? (yTabEnd - y0) : shPx;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x0, y0, imgClipW, imgClipH);
+        ctx.clip();
+
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(x0, y0, imgClipW, imgClipH);
 
         drawTransformedSource(
           ctx,
           src,
-          mPx + (L.imgCenterX - tilePosterX) * pxPerMm,
-          mPx + (L.imgCenterY - tilePosterY) * pxPerMm,
+          x0 + (L.imgCenterX - tilePosterX) * pxPerMm,
+          y0 + (L.imgCenterY - tilePosterY) * pxPerMm,
           L.drawW * pxPerMm,
           L.drawH * pxPerMm,
           L.rot
         );
+        ctx.restore();
 
-        // 3. Glue Area Hatching on right & bottom interior overlap strips
-        if (state.optGlueHatch && L.overlap > 0) {
-          const ovPx = L.overlap * pxPerMm;
-          if (col < L.cols - 1) {
-            drawGlueAreaStrip(ctx, mPx + pPxW - ovPx, mPx, ovPx, pPxH, true, pxPerMm);
+        // 3. Glue Tab Hatching & Label (Strictly outside visible image [M, M+Sw]x[M, M+Sh])
+        if (state.optGlueHatch && (hasRightTab || hasBottomTab)) {
+          if (hasRightTab) {
+            drawGlueTabStrip(ctx, xVisEnd, y0, ovPx, shPx, true, pxPerMm, isBleedMode);
           }
-          if (row < L.rows - 1) {
-            const bottomW = col < L.cols - 1 ? pPxW - ovPx : pPxW;
-            drawGlueAreaStrip(ctx, mPx, mPx + pPxH - ovPx, bottomW, ovPx, false, pxPerMm);
+          if (hasBottomTab) {
+            drawGlueTabStrip(ctx, x0, yVisEnd, swPx, ovPx, false, pxPerMm, isBleedMode);
+          }
+          if (hasRightTab && hasBottomTab) {
+            // Bottom-right glue corner
+            ctx.save();
+            ctx.fillStyle = isBleedMode ? 'rgba(255, 255, 255, 0.42)' : '#ffffff';
+            ctx.fillRect(xVisEnd, yVisEnd, ovPx, ovPx);
+            ctx.strokeStyle = isBleedMode ? 'rgba(100, 116, 139, 0.36)' : 'rgba(148, 163, 184, 0.52)';
+            ctx.lineWidth = Math.max(1, pxPerMm * 0.2);
+            ctx.beginPath();
+            ctx.moveTo(xVisEnd, yVisEnd);
+            ctx.lineTo(xTabEnd, yTabEnd);
+            ctx.moveTo(xTabEnd, yVisEnd);
+            ctx.lineTo(xVisEnd, yTabEnd);
+            ctx.stroke();
+            ctx.restore();
           }
         }
 
-        // 4. Overlap Dashed Lines
-        if (state.optOverlapLines && L.overlap > 0) {
-          const ovPx = L.overlap * pxPerMm;
+        // 4. Join / Align Dashed Lines (ONLY on glue tab boundaries x=M+Sw / y=M+Sh, never cutting into image)
+        if (state.optOverlapLines && (hasRightTab || hasBottomTab)) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)';
-          ctx.lineWidth = Math.max(1, pxPerMm * 0.26);
-          ctx.setLineDash([pxPerMm * 2.5, pxPerMm * 2]);
-          if (col > 0) {
-            ctx.beginPath(); ctx.moveTo(mPx + ovPx, mPx); ctx.lineTo(mPx + ovPx, mPx + pPxH); ctx.stroke();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = Math.max(1, pxPerMm * 0.24);
+          ctx.setLineDash([pxPerMm * 2.2, pxPerMm * 1.8]);
+
+          if (hasRightTab) {
+            ctx.beginPath();
+            ctx.moveTo(xVisEnd, y0);
+            ctx.lineTo(xVisEnd, yTabEnd);
+            ctx.stroke();
           }
-          if (col < L.cols - 1) {
-            ctx.beginPath(); ctx.moveTo(mPx + pPxW - ovPx, mPx); ctx.lineTo(mPx + pPxW - ovPx, mPx + pPxH); ctx.stroke();
+          if (hasBottomTab) {
+            ctx.beginPath();
+            ctx.moveTo(x0, yVisEnd);
+            ctx.lineTo(xTabEnd, yVisEnd);
+            ctx.stroke();
           }
-          if (row > 0) {
-            ctx.beginPath(); ctx.moveTo(mPx, mPx + ovPx); ctx.lineTo(mPx + pPxW, mPx + ovPx); ctx.stroke();
+
+          // Outer margin hint labels ("맞춤선") so user clearly distinguishes Join Line from Cut Line
+          ctx.setLineDash([]);
+          const hintFont = Math.max(7.5, Math.round(pxPerMm * 1.55));
+          ctx.font = `600 ${hintFont}px sans-serif`;
+          ctx.fillStyle = '#475569';
+          if (hasRightTab && mPx >= pxPerMm * 4.5) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('▼ 맞춤선', xVisEnd, y0 - pxPerMm * 1.8);
           }
-          if (row < L.rows - 1) {
-            ctx.beginPath(); ctx.moveTo(mPx, mPx + pPxH - ovPx); ctx.lineTo(mPx + pPxW, mPx + pPxH - ovPx); ctx.stroke();
+          if (hasBottomTab && mPx >= pxPerMm * 4.5) {
+            ctx.save();
+            ctx.translate(x0 - pxPerMm * 2.0, yVisEnd);
+            ctx.rotate(-Math.PI / 2);
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('▼ 맞춤선', 0, 0);
+            ctx.restore();
           }
           ctx.restore();
         }
-        ctx.restore();
 
-        // 5. Crop Marks
-        if (state.optCropMarks) {
+        // 5. Outer Crop / Cut Marks (L-shaped solid lines strictly in outer margin with 1.5mm gap)
+        if (state.optCropMarks && mPx >= pxPerMm * 2.5) {
           ctx.save();
-          ctx.strokeStyle = '#334155';
-          ctx.lineWidth = Math.max(1, pxPerMm * 0.24);
-          const len = Math.max(pxPerMm * 3, Math.min(mPx * 0.78, pxPerMm * 6));
-          const gap = mPx >= pxPerMm * 2 ? pxPerMm * 0.9 : 0;
-          const corners = [
-            { x: mPx, y: mPx, dx: -1, dy: -1 },
-            { x: mPx + pPxW, y: mPx, dx: 1, dy: -1 },
-            { x: mPx, y: mPx + pPxH, dx: -1, dy: 1 },
-            { x: mPx + pPxW, y: mPx + pPxH, dx: 1, dy: 1 }
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = Math.max(1, pxPerMm * 0.25);
+          const gap = pxPerMm * 1.5;
+          const len = Math.max(pxPerMm * 2.2, Math.min(mPx - gap - pxPerMm * 0.5, pxPerMm * 5.5));
+          const cutCorners = [
+            { x: x0,      y: y0,      dx: -1, dy: -1 },
+            { x: xTabEnd, y: y0,      dx:  1, dy: -1 },
+            { x: x0,      y: yTabEnd, dx: -1, dy:  1 },
+            { x: xTabEnd, y: yTabEnd, dx:  1, dy:  1 }
           ];
-          for (const pt of corners) {
+          for (const pt of cutCorners) {
             ctx.beginPath();
-            if (mPx >= pxPerMm * 2) {
-              ctx.moveTo(pt.x + pt.dx * gap, pt.y);
-              ctx.lineTo(pt.x + pt.dx * (gap + len), pt.y);
-              ctx.moveTo(pt.x, pt.y + pt.dy * gap);
-              ctx.lineTo(pt.x, pt.y + pt.dy * (gap + len));
-            } else {
-              ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - pt.dx * pxPerMm * 4, pt.y);
-              ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x, pt.y - pt.dy * pxPerMm * 4);
-            }
+            ctx.moveTo(pt.x + pt.dx * gap, pt.y);
+            ctx.lineTo(pt.x + pt.dx * (gap + len), pt.y);
+            ctx.moveTo(pt.x, pt.y + pt.dy * gap);
+            ctx.lineTo(pt.x, pt.y + pt.dy * (gap + len));
             ctx.stroke();
           }
           ctx.restore();
         }
 
-        // 6. Registration Marks (4 corners of printable boundary)
+        // 6. Registration Marks (Exact visible image 4 corners, clipped strictly outside visible image)
         if (state.optRegMarks) {
-          drawRegistrationMark(ctx, mPx, mPx, pxPerMm);
-          drawRegistrationMark(ctx, mPx + pPxW, mPx, pxPerMm);
-          drawRegistrationMark(ctx, mPx, mPx + pPxH, pxPerMm);
-          drawRegistrationMark(ctx, mPx + pPxW, mPx + pPxH, pxPerMm);
+          drawOuterRegistrationMark(ctx, x0,      y0,      pxPerMm, visRect);
+          drawOuterRegistrationMark(ctx, xVisEnd, y0,      pxPerMm, visRect);
+          drawOuterRegistrationMark(ctx, x0,      yVisEnd, pxPerMm, visRect);
+          drawOuterRegistrationMark(ctx, xVisEnd, yVisEnd, pxPerMm, visRect);
         }
 
-        // 7. 5cm Calibration Ruler
+        // 7. Bottom Margin Area (Strictly below yTabEnd: never overlaps image or glue tab)
+        const bottomSpacePx = pagePxH - yTabEnd;
         const pageNum = row * L.cols + col + 1;
+
         if (state.optCalibBar && (state.calibScope === 'all' || pageNum === 1)) {
-          drawCalibrationBar5cm(ctx, mPx, pPxW, pPxH, pagePxW, pagePxH, pxPerMm);
+          if (bottomSpacePx >= pxPerMm * 5.5) {
+            const barY = yTabEnd + Math.min(bottomSpacePx * 0.58, pxPerMm * 5.2);
+            drawCalibrationBar5cm(ctx, x0, barY, pxPerMm);
+          } else if (mPx >= pxPerMm * 5.5) {
+            // Fallback to top margin if bottom margin is tight
+            drawCalibrationBar5cm(ctx, x0, mPx - pxPerMm * 2.8, pxPerMm);
+          }
         }
 
-        // 8. Page Label
-        if (state.optPageLabels) {
+        // 8. Page Number Label (Strictly in bottom margin, right-aligned to xTabEnd)
+        if (state.optPageLabels && bottomSpacePx >= pxPerMm * 4.0) {
           const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
-          const labelText = `R${row + 1}-C${col + 1} (${pageNum}/${L.totalPages}) | ${L.paperName} ${orientKo}`;
-          const fontSize = Math.max(10, Math.round(pxPerMm * 2.2));
+          const modeShort = isBleedMode ? 'Bleed' : '빈탭';
+          const labelText = `R${row + 1}-C${col + 1} (${pageNum}/${L.totalPages}) | ${L.paperName} ${orientKo} · ${modeShort}`;
+          const fontSize = Math.max(9, Math.round(pxPerMm * 2.0));
           ctx.save();
           ctx.font = `600 ${fontSize}px sans-serif`;
-          if (L.margin >= 5) {
-            ctx.fillStyle = '#334155';
-            ctx.textAlign = 'right';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(labelText, mPx + pPxW, mPx + pPxH + mPx * 0.55);
-          } else {
-            const tw = ctx.measureText(labelText).width;
-            const pad = pxPerMm * 1.4;
-            ctx.fillStyle = 'rgba(255,255,255,0.86)';
-            ctx.fillRect(mPx + pPxW - tw - pad * 2.4, mPx + pPxH - fontSize - pad * 1.6, tw + pad * 2, fontSize + pad * 1.2);
-            ctx.fillStyle = '#0f172a';
-            ctx.textAlign = 'right';
-            ctx.textBaseline = 'bottom';
-            ctx.fillText(labelText, mPx + pPxW - pad * 1.4, mPx + pPxH - pad * 0.7);
-          }
+          ctx.fillStyle = '#334155';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          const labelY = yTabEnd + Math.min(bottomSpacePx * 0.54, pxPerMm * 5.0);
+          ctx.fillText(labelText, xTabEnd, labelY);
           ctx.restore();
         }
 
@@ -2542,14 +2605,15 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${Math.round(headH * 0.34)}px sans-serif`;
-        ctx.fillText('PosterSplit Pro v2.0 — 분할 인쇄 배치 안내도', 36, Math.round(headH * 0.48));
+        ctx.fillText('PosterSplit Pro v2.1 — 분할 인쇄 배치 안내도', 36, Math.round(headH * 0.48));
 
         const activeCount = getActiveTilesList().length;
         const orientKo = L.orientation === 'landscape' ? '가로' : '세로';
+        const modeKo = state.glueMode === 'bleed' ? '이미지 확장(Bleed)' : '빈 풀칠탭';
         ctx.fillStyle = '#94a3b8';
         ctx.font = `500 ${Math.round(headH * 0.19)}px sans-serif`;
         ctx.fillText(
-          `용지: ${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)  |  분할: ${L.cols}×${L.rows} (출력 ${activeCount}/${L.totalPages}장)  |  완성 크기: ${(L.totalW/10).toFixed(1)}×${(L.totalH/10).toFixed(1)}cm  |  여백 ${L.margin}mm · 겹침 ${L.overlap}mm`,
+          `용지: ${L.paperName} ${orientKo} (${Math.round(L.paperW)}×${Math.round(L.paperH)}mm)  |  분할: ${L.cols}×${L.rows} (출력 ${activeCount}/${L.totalPages}장)  |  완성 크기: ${(L.totalW/10).toFixed(1)}×${(L.totalH/10).toFixed(1)}cm  |  여백 ${L.margin}mm · 풀칠탭 ${L.overlap}mm (${modeKo})`,
           36,
           Math.round(headH * 0.80)
         );
@@ -2589,8 +2653,8 @@
             idx++;
             const tx = ox + c * L.stepX * scale;
             const ty = oy + r * L.stepY * scale;
-            const tw = L.printW * scale;
-            const th = L.printH * scale;
+            const tw = L.stepX * scale;
+            const th = L.stepY * scale;
             const skipped = isTileSkipped(r, c);
             const isBlankAuto = state.optSkipBlank && state.blankTiles.has(tileKey(r, c));
 
@@ -2623,10 +2687,10 @@
         }
 
         ctx.fillStyle = '#334155';
-        ctx.font = '600 14px sans-serif';
+        ctx.font = '600 13.5px sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(
-          '※ 인쇄 시 [실제 크기 / 100%]로 출력 후 1페이지 5cm 눈금자를 자로 확인하세요. 우측·하단 빗금(풀칠/GLUE) 영역에 풀을 발라 정렬 십자선에 맞춰 붙이세요.',
+          '※ [실제 크기 / 100%] 인쇄 후 1페이지 5cm 눈금자 확인. 각 용지의 좌측·상단 실선 재단선을 자른 뒤, 이전 페이지의 점선(맞춤선)과 풀칠탭에 정확히 맞춰 붙이세요.',
           36,
           targetH - 28
         );
@@ -3700,6 +3764,14 @@
         // Print Guides & Tile Selection
         dom.marginRange.addEventListener('input', (e) => { state.margin = parseInt(e.target.value, 10); dom.marginVal.textContent = `${state.margin} mm`; onGeomChange(); });
         dom.overlapRange.addEventListener('input', (e) => { state.overlap = parseInt(e.target.value, 10); dom.overlapVal.textContent = `${state.overlap} mm`; onGeomChange(); });
+        dom.glueModeSeg.addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          dom.glueModeSeg.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.glueMode = btn.dataset.gmode;
+          renderPreview(false);
+        });
         dom.optCropMarks.addEventListener('change', (e) => { state.optCropMarks = e.target.checked; renderPreview(false); });
         dom.optRegMarks.addEventListener('change', (e) => { state.optRegMarks = e.target.checked; renderPreview(false); });
         dom.optOverlapLines.addEventListener('change', (e) => { state.optOverlapLines = e.target.checked; renderPreview(false); });
